@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#112644">
-<meta name="description" content="바닷가 버거부터 야시장 반반 피자까지. 손님과 영어로 대화하고 주문을 완성하는 24일간의 섬 여행.">
+<meta name="description" content="버거베이 미국편. 영어로 주문을 받거나 직접 손님이 되어 보세요. 가게 9곳에서 보내는 36일간의 여행.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23112644'/%3E%3Cpath fill='%23ffc64c' d='M4 14Q4 5 16 5T28 14ZM4 22H28Q28 27 22 27H10Q4 27 4 22'/%3E%3Cpath stroke='%2378f3a5' stroke-width='3' d='M3 16H29'/%3E%3Cpath stroke='%23ec6651' stroke-width='3' d='M4 20H28'/%3E%3C/svg%3E">
-<title>버거베이 RV2 · 해변과 야시장</title>
+<title>버거베이 RV3 · 미국편</title>
 <style>
 :root{--ink:#10213e;--deep:#09162d;--gold:#ffdb53;--mint:#78f3d1;--paper:#fff;--muted:#b9cfe8;--edge:#07162d;--face:"Segoe UI","Malgun Gothic",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
@@ -324,7 +324,8 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
 .route{display:flex;gap:8px;margin:0 0 13px}
 .route button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;padding:9px 4px;background:#1b3b5e;border:1px solid #456886;border-radius:10px}
 .route button[aria-pressed=true]{background:#125751;border-color:var(--mint)}
-.route button:last-child[aria-pressed=true]{background:#423766;border-color:#f3c773}
+.route button:nth-child(2)[aria-pressed=true]{background:#423766;border-color:#f3c773}
+.route button:last-child[aria-pressed=true]{background:#713552;border-color:#feacb3}
 .route span{color:#b9d4e7;font-size:14px}
 .route button[aria-pressed=true] span{color:#ffec9d}
 .night .view .sparkle{animation-duration:1.25s}
@@ -402,6 +403,106 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
  .game[data-shop="3"] #repairs:not([hidden]) + .bins .bin{height:32px;flex-direction:row;justify-content:center;padding:0}
  .game[data-shop="3"] #repairs:not([hidden]) + .bins canvas{display:none}
  .game[data-shop="3"] #repairs:not([hidden]) + .bins .qty{position:static;min-width:0;font-size:12px;line-height:1.3}
+}
+.game[data-shop="6"]{--stripe:#237551;--tile:#14636b}
+.game[data-shop="7"]{--stripe:#bb344d;--tile:#26567a}
+.game[data-shop="8"]{--stripe:#2475ab;--tile:#814357}
+.road .awning{background:repeating-linear-gradient(to right,var(--stripe) 0 4%,#f4fffc 4% 8%);border-color:var(--ink)}
+.road .kitchen{background-color:var(--tile);box-shadow:inset 0 4px #d7f9ff,inset 0 8px #79aec4,inset 0 12px #17475f}
+.road #ferry{background:#9df3dd;color:#112d45;border-color:#e7fffc}
+.road .ingredients{background:#0e1f38ab}
+.road .bin .label{font-size:16px;gap:4px}
+.road .bin small{font-size:12px}
+.road .sizes button{padding-inline:9px}
+.road.exchange #answer{display:grid;gap:3px}
+#answer span{color:#3e5571}
+.road #repairs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+.road #repairs button{flex:none}
+.episode{display:flex;align-items:center;gap:10px;margin-bottom:14px;color:#b9d4e7;font-size:14px}
+.episode select{min-width:0;flex:1;border:1px solid #547da0;border-radius:9px;font:inherit;font-weight:800;padding:9px 7px;background:#183753;color:white}
+.episode span{white-space:nowrap}
+.roleScene{background:#153553;padding:16px;border-radius:15px;border:1px solid #487693}
+.clerk{display:flex;align-items:flex-end;gap:16px;background:repeating-linear-gradient(90deg,#a52d46 0 5%,#fff 5% 10%) top / 100% 12px no-repeat,#2a667a;border-radius:10px;border-bottom:5px solid #89d4cd;padding:24px 14px 0 6px}
+.clerk canvas{width:23%;height:auto;max-width:120px}
+.ask{background:white;color:var(--ink);padding:12px 15px 15px;border-radius:14px;position:relative;flex:1;margin-bottom:14px;line-height:1.3;box-shadow:0 4px #173752}
+.ask:before{content:"";position:absolute;right:99%;bottom:15px;border:8px solid transparent;border-right:13px solid white}
+.ask div{display:flex;align-items:center;justify-content:space-between;margin-bottom:5px;color:#08736d;font-weight:800}
+.ask strong{color:inherit}
+.ask b{font-size:21px;word-break:normal}
+.ask small{display:block;margin-top:6px;color:#14534f;font-size:15px}
+#translate{font-size:14px;border:1px solid #a7c4db;background:#e6f2fb;color:#234668;padding:6px 10px}
+.roleGoal{display:flex;align-items:baseline;gap:10px;margin:17px 0 12px;font-size:17px}
+.roleGoal strong{white-space:nowrap;color:var(--mint);font-size:14px}
+.roleScene .reply{background:#21496e;border-color:#678ead;min-height:54px;font-size:18px;padding:12px}
+.roleScene .reply:disabled{background:#592d47;border-color:#bc6987}
+.roleScene:has(:disabled) .roleNote{color:#ffcdcb}
+.roleNote{font-size:15px;color:#bcdfed}
+.roleNote b{display:block;color:var(--mint)}
+#chartBody .endActions{margin:8px 0 10px}
+#chartBody .endActions button{flex:1}
+#chartBody .line b{display:block;margin-block:4px}
+@media(max-width:1000px){
+ .road .bin small{display:none}
+ .road .bin .label{font-size:15px}
+}
+@media(max-width:760px),(orientation:landscape) and (max-height:520px){
+ .road .sizes button{font-size:13px;padding-inline:7px}
+ .road .bin .label{font-size:clamp(13px,3.8vw,15px)}
+ .road.exchange #answer{font-size:13px;line-height:1.2}
+ .road .ingredients{font-size:12px;line-height:1.35}
+ .road #repairs button{padding:5px 7px}
+ .roleScene{padding:10px}
+ .ask{padding:8px 10px 10px;margin-bottom:10px}
+ .ask b{font-size:18px}
+ .clerk{padding:18px 8px 0 4px;gap:11px}
+ .roleGoal{font-size:15px;margin:12px 0;gap:7px}
+ .roleScene .reply{padding:10px;font-size:16px;gap:6px}
+ .episode{gap:6px;font-size:13px;margin-bottom:9px}
+ .roleNote{font-size:14px}
+ .route button{flex-direction:column;gap:1px;line-height:1.3;padding:6px 1px}
+ .tab{font-size:13px;white-space:nowrap;padding-inline:1px}
+ .tabs{gap:4px}
+ .road .pier button{padding-inline:5px}
+}
+@media(max-width:385px){
+ .episode{margin-bottom:6px}
+ .roleScene{padding:7px}
+ .roleScene .reply{margin-bottom:6px}
+ .road .sizes{gap:3px;flex-direction:row}
+ .road .sizes button{font-size:12px;padding-inline:5px}
+ .road #vessel{grid-template-columns:39% 1fr}
+ .road .pier{font-size:12px;gap:3px;padding-inline:3px}
+ .road .pier button{font-size:12px;padding-inline:4px;gap:1px}
+ .road #location b{margin-right:3px}
+}
+@media(orientation:portrait) and (max-height:660px){
+ .road:is(.exchange,.talking,:has(#meaning:not([hidden]))) .view{min-height:0;padding:22px 6px 8px}
+ .road:is(.exchange,.talking,:has(#meaning:not([hidden]))) .visitor{z-index:1;inset:26px auto auto 16px;width:37px;height:34px}
+ .road:is(.exchange,.talking,:has(#meaning:not([hidden]))) .quoteHead{padding-left:42px}
+ .road:is(.exchange,.talking,:has(#meaning:not([hidden]))) .bubble:before,.road:is(.exchange,.talking,:has(#meaning:not([hidden]))) .bubble:after{display:none}
+ .road .bubble{padding:4px 8px 7px}
+ .road #answer,.road #meaning{margin-top:3px;padding-block:2px;line-height:1.2}
+ .road #speech{margin-top:3px;font-size:16px}
+ .road .bin,.road #repairs:not([hidden]) + .bins .bin{height:54px}
+ .road .sizes button{min-height:32px}
+ .road #vessel .dish{height:63px}
+ .road .foot{padding:5px 8px}
+ .road #message{font-size:13px}
+ .road #repairs:not([hidden]) + .bins .bin{height:42px;padding-bottom:5px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ .roleScene{display:grid;grid-template-columns:41% 1fr;grid-template-rows:auto auto auto 1fr;gap:5px 10px}
+ .clerk{grid-row:1/5}
+ .roleGoal,.roleScene .reply{margin:0}
+ .roleScene .reply{min-height:39px;padding:6px;font-size:15px}
+ .clerk canvas{display:none}
+ .ask{align-self:flex-start;margin-top:5px}
+ .ask:before{display:none}
+ .roleNote{font-size:13px}
+ .road .sizes button{min-height:31px;padding:4px 7px}
+ .road .bubble{padding:5px 8px 7px}
+ .road #meaning{margin-top:3px;padding-block:2px;line-height:1.25}
+ .road .view:has(#meaning:not([hidden])) #speech{font-size:16px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}#paid{bottom:55%}}
 </style>
@@ -490,10 +591,14 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
     <p><b>반반 피자</b>치즈는 기본이에요. Left와 Right를 바꿔 가며 올리세요. 양쪽에 얹을 땐 한쪽씩 선택하세요.</p>
     <p><b>라멘</b>면과 국물은 기본이에요. Mild는 순한 맛, Spicy는 매운맛이에요.</p>
     <p><b>꼬치</b>왼쪽부터 차례로 꽂으세요. Salt는 소금, Sauce는 소스예요.</p>
-    <p><b>Extra</b>같은 재료를 두 번 누르면 두 배, 세 번째엔 빠져요.</p>
+    <p><b>샌드위치</b>White는 흰빵, Wheat는 통밀빵이에요. 고기와 채소를 골라요.</p>
+    <p><b>부리토 볼</b>밥을 고르세요. 두 고기를 한 번씩 누르면 반반이에요. 과카몰리는 이 가게에서 1달러 추가예요.</p>
+    <p><b>다이너</b>달걀 두 개가 기본이에요. Scrambled는 풀어서, Sunny side up은 뒤집지 않고 한쪽만 익혀요.</p>
+    <p><b>Extra</b>평소보다 더, double은 두 배예요. 이 게임에선 둘 다 두 번 누르세요. 세 번째엔 빠져요.</p>
+    <p><b>손님 모드</b>이번엔 직접 영어로 주문하세요. 네 번 답하면 한 장면이 끝나요. 영업 시간과 매출은 그대로예요.</p>
   </div>
   <p>한 명당 $5. 뜻을 안 보고 한 번에 맞히면 연속 성공 횟수만큼 팁을 받아요. 세 번 연속 성공할 때마다 3초를 더 드려요.</p>
-  <p>해변과 야시장은 어느 쪽부터든 시작할 수 있어요. 연습도 8명을 다 받으면 다음 날이 열려요. 복습은 영어 수첩 기록만 바뀌어요. 영업을 마치면 이 브라우저에 저장돼요.</p>
+  <p>섬 지도에서 해변, 야시장, 미국편 중 어디부터든 시작하세요. 연습도 8명을 다 받으면 다음 날이 열려요. 영업을 마치면 이 브라우저에 저장돼요.</p>
   <p><strong>키보드</strong>　1~6 재료 · 1, 2 대답 · Space 접시나 용기 전환 · Enter 건네기 · Backspace 되돌리기 · H 뜻 보기 · Esc 쉬기</p>
   <div class="row"><button class="action hot" id="resume" autofocus>계속하기</button></div>
   <div class="row"><button class="action" id="restart">처음부터</button><button class="action" id="switch"></button></div>
@@ -509,7 +614,7 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
 <dialog id="atlas" aria-labelledby="chartTitle">
   <div class="mast">
     <div class="mastline"><h2 id="chartTitle">버거베이</h2><div id="balance"></div><button class="quiet" id="back">돌아가기</button></div>
-    <div class="tabs"><button class="tab">섬 지도</button><button class="tab">가게 단장</button><button class="tab">영어 수첩</button></div>
+    <div class="tabs"><button class="tab">섬 지도</button><button class="tab">가게 단장</button><button class="tab">영어 수첩</button><button class="tab">손님 모드</button></div>
   </div>
   <div class="waterfront"><canvas id="island" width="336" height="93" aria-label="바다 위 버거 가게, 카페, 아이스크림 가게"></canvas></div>
   <div id="chartBody"></div>
@@ -557,9 +662,9 @@ const orders = [
   ],
   [
     ["Cheese and tomato. Actually, scratch the tomato. Add bacon.","치즈랑 토마토요. 아, 토마토는 취소하고 베이컨 넣어 주세요.","scratch the tomato","방금 말한 토마토는 취소","12"],
-    ["Bacon and onions, please. Wait, make that bacon and pickles.","베이컨이랑 양파요. 잠깐, 베이컨이랑 피클로 바꿀게요.","make that …","방금 주문을 …로 바꿀게요","25"],
+    ["Pickles instead of onions, please. Keep the bacon.","양파 대신 피클을 넣어 주세요. 베이컨은 그대로요.","keep the bacon","베이컨은 빼지 말고 그대로 넣어 주세요.","25"],
     ["Lettuce, tomato and cheese. On second thought, no cheese.","양상추, 토마토, 치즈요. 다시 생각해 보니 치즈는 뺄게요.","on second thought","다시 생각해 보니","34"],
-    ["Pickles and bacon. Actually, could you put the bacon on the side?","피클과 베이컨요. 아, 베이컨은 따로 담아 주실래요?","actually","앞말을 고칠 때 쓰는 ‘아, 그런데’","5","2"]
+    ["Just the bacon, please. The pickles can go on the burger.","베이컨만 따로 주세요. 피클은 버거에 넣어 주세요.","just the bacon","따로 달라는 건 베이컨뿐이에요. 피클은 버거에 넣어요.","5","2"]
   ],
   [
     ["Double the bacon. Add lettuce. Onions on the side, not pickles.","버거엔 베이컨 두 배와 양상추요. 따로 담을 건 피클 말고 양파예요.","onions, not pickles","피클이 아니라 양파","223","6"],
@@ -589,7 +694,7 @@ const cafe = [
   ],[
     ["A regular tea with two slices of lemon, please.","보통 사이즈 차에 레몬 두 조각 부탁해요.","two slices","두 조각","266"],
     ["Large coffee. Two pumps of syrup and a splash of milk.","큰 커피에 시럽 두 번, 우유는 살짝 넣어 주세요.","two pumps","시럽 펌프를 두 번 눌러요","1344","L"],
-    ["Regular iced tea with extra ice. Nothing else.","보통 아이스티에 얼음을 두 배로요. 다른 건 넣지 마세요.","extra ice","여기서는 얼음 두 번","255"],
+    ["Regular iced tea with extra ice. Nothing else.","보통 아이스티에 얼음을 넉넉히요. 다른 건 넣지 마세요.","extra ice","얼음을 더 달라는 뜻이에요. 여기선 두 번 눌러요.","255"],
     ["A large iced coffee, double the milk, one pump of syrup.","큰 아이스커피요. 우유는 두 배로, 시럽은 한 번만요.","one pump","시럽 한 번","13345","L"]
   ],[
     ["Can I have a large iced coffee with milk?","큰 아이스커피에 우유 넣어 주실래요?","iced coffee","커피에 얼음을 넣어요","135","L"],
@@ -602,20 +707,20 @@ const cafe = [
     ["Regular tea with syrup. Swap the tea for coffee.","보통 차에 시럽 넣어 주세요. 차를 커피로 바꿀게요.","swap A for B","A를 빼고 B로 바꿔요","14"],
     ["A large iced tea. Instead of syrup, add extra lemon.","큰 아이스티에 시럽 대신 레몬 두 조각 넣어 주세요.","extra lemon","레몬을 한 조각 더","2566","L"]
   ],[
-    ["Make that a large tea with milk, not a regular.","보통 말고 큰 사이즈로 바꿀게요. 차에 우유 넣어 주세요.","make that a large","큰 사이즈로 바꿀게요","23","L"],
-    ["Regular coffee with milk. Actually, make it black.","보통 커피에 우유요. 아, 그냥 블랙으로 할게요.","make it black","우유는 빼 주세요","1"],
-    ["Large iced tea. On second thought, make it hot. Keep the lemon.","큰 아이스티요. 다시 생각해 보니 따뜻한 게 좋겠어요. 레몬은 넣어 주세요.","keep the lemon","레몬은 그대로 넣어요","26","L"],
-    ["Regular iced coffee with syrup. Scratch the syrup. Just milk.","보통 아이스커피에 시럽요. 아, 시럽 말고 우유만 넣어 주세요.","scratch the syrup","시럽은 취소할게요","135"]
+    ["Yes, a large tea with milk, please.","네, 큰 사이즈 차에 우유 넣어 주세요.","a large tea","차 한 잔을 큰 사이즈로 주문했어요.","23","L"],
+    ["Thanks. Just a regular black coffee, then.","감사해요. 그럼 보통 사이즈 블랙커피 한 잔 주세요.","black coffee","우유나 크림을 넣지 않은 커피예요.","1"],
+    ["Thanks. A large hot tea with lemon, please.","감사해요. 큰 사이즈로 따뜻한 차에 레몬을 넣어 주세요.","with lemon","레몬을 넣어 주세요.","26","L"],
+    ["None, thanks. Just a regular iced coffee with milk.","시럽은 안 넣을게요. 보통 아이스커피에 우유만 넣어 주세요.","None, thanks.","시럽을 얼마나 넣을지 물었으니 한 번도 넣지 말라는 뜻이에요.","135"]
   ],[
     ["A regular iced tea with lemon and a pump of syrup.","보통 아이스티에 레몬이랑 시럽 한 번 넣어 주세요.","a pump of syrup","시럽을 한 번","2456"],
-    ["Large iced coffee. Extra ice, milk, and no syrup.","큰 아이스커피에 얼음은 두 배로, 우유도 넣고 시럽은 빼 주세요.","extra ice","얼음은 두 번","1355","L"],
+    ["A large iced coffee with milk and extra ice. No syrup.","큰 아이스커피에 우유랑 얼음 넉넉히요. 시럽은 빼 주세요.","extra ice","얼음을 더 달라는 뜻이에요. 여기선 두 번 눌러요.","1355","L"],
     ["Regular hot coffee. Double the syrup, not the milk. One splash of milk is fine.","보통 따뜻한 커피요. 시럽만 두 배, 우유는 한 번이면 돼요.","double the syrup","시럽만 두 번","1344"],
     ["Large tea over ice. Two slices of lemon and no syrup.","큰 차에 얼음 넣고, 레몬 두 조각요. 시럽은 빼 주세요.","no syrup","시럽은 빼요","2566","L"]
   ],[
     ["A large iced tea, two pumps of syrup and extra lemon.","큰 아이스티요. 시럽은 두 번, 레몬은 두 조각 주세요.","two pumps of syrup","시럽을 두 번","244566","L"],
     ["Regular iced coffee with milk. Two pumps of syrup. Actually, just one.","보통 아이스커피에 우유요. 시럽 두 번… 아, 한 번만요.","just one","앞에서 말한 시럽을 한 번만","1345"],
-    ["A large iced coffee with extra ice and double the syrup, but hold the milk.","큰 아이스커피요. 얼음과 시럽은 두 배씩, 우유는 빼 주세요.","hold the milk","우유를 빼요","14455","L"],
-    ["Large iced tea with lemon and syrup. Make it a regular and leave out the syrup. Extra ice!","큰 레몬 아이스티에 시럽요. 보통 사이즈로 바꾸고 시럽은 뺄게요. 얼음은 두 배로요!","make it a regular","보통 사이즈로 바꿔요","2556"]
+    ["A large iced coffee with extra ice and double the syrup, but hold the milk.","큰 아이스커피요. 얼음은 넉넉하게, 시럽은 두 배로요. 우유는 빼 주세요.","hold the milk","우유를 빼요","14455","L"],
+    ["Large iced tea with lemon and syrup. Make it a regular and leave out the syrup. Extra ice!","큰 레몬 아이스티에 시럽이요. 보통 사이즈로 바꾸고 시럽은 뺄게요. 얼음은 넉넉히요!","make it a regular","보통 사이즈로 바꿔요","2556"]
   ]
 ];
 const iceCream = [
@@ -632,23 +737,23 @@ const iceCream = [
   ],[
     ["Two scoops of strawberry in a cone.","딸기 두 스쿱을 콘에 담아 주세요.","two scoops of","같은 맛 두 스쿱","33"],
     ["Two scoops in a cup, one vanilla and one mint.","컵에 두 스쿱요. 바닐라와 민트 하나씩요.","one … and one …","두 가지 맛을 하나씩","14","C"],
-    ["Double chocolate in a cone, with a cherry.","콘에 초콜릿 두 스쿱이랑 체리 하나요.","double chocolate","여기서는 초콜릿 두 스쿱","226"],
-    ["A cup with two scoops of vanilla and extra sprinkles.","컵에 바닐라 두 스쿱과 스프링클 두 번 부탁해요.","extra sprinkles","스프링클 두 번","1155","C"]
+    ["Two scoops of chocolate in a cone, with a cherry.","콘에 초콜릿 두 스쿱이랑 체리 하나요.","two scoops of chocolate","초콜릿 맛을 두 스쿱 담아 주세요.","226"],
+    ["A cup with two scoops of vanilla and extra sprinkles.","컵에 바닐라 두 스쿱이랑 스프링클 넉넉히 부탁해요.","extra sprinkles","스프링클을 더 달라는 뜻이에요. 여기선 두 번 눌러요.","1155","C"]
   ],[
     ["Vanilla on the bottom, chocolate on top. In a cone.","콘에 바닐라를 아래에, 초콜릿을 위에 올려 주세요.","on the bottom","맨 아래에","12","",true],
     ["Mint on top of chocolate, please. In a cup.","컵에 초콜릿부터 담고 위에 민트를 올려 주세요.","A on top of B","B부터 담고 A를 올려요","24","C",true],
     ["Strawberry under vanilla in a cone. Add a cherry.","콘에 딸기가 아래, 바닐라가 위예요. 체리도 주세요.","A under B","A가 아래, B가 위","316","",true],
     ["In a cup, chocolate first, then strawberry. Add sprinkles.","컵에 초콜릿 먼저, 딸기는 그 위에요. 스프링클도 주세요.","first … then …","먼저 … 그다음 …","235","C",true]
   ],[
-    ["A mint cone instead of vanilla. Add sprinkles.","바닐라 대신 민트 콘에 스프링클도 주세요.","instead of vanilla","바닐라 대신","45"],
+    ["A mint cone instead of vanilla. Add sprinkles.","바닐라 대신 민트로 한 스쿱, 콘에 담고 스프링클도 뿌려 주세요.","instead of vanilla","바닐라 대신","45"],
     ["A cup of strawberry ice cream. A cherry rather than sprinkles.","컵에 딸기 아이스크림요. 스프링클 말고 체리 하나요.","rather than","… 말고","36","C"],
     ["A scoop each of mint and chocolate in a cone. Swap the mint for vanilla.","콘에 민트랑 초콜릿 한 스쿱씩요. 민트는 바닐라로 바꿔 주세요.","a scoop each","각각 한 스쿱","12"],
     ["A cone with a scoop of strawberry. Give me two cherries instead of one.","콘에 딸기 한 스쿱이요. 체리는 하나 말고 두 개 주세요.","two instead of one","하나 대신 두 개","366"]
   ],[
-    ["A vanilla cone with sprinkles. Actually, put it in a cup.","바닐라 콘에 스프링클요. 아, 컵에 담아 주세요.","put it in a cup","컵으로 바꿔요","15","C"],
-    ["A cup with two scoops of mint. Make that one mint and one chocolate.","컵에 민트 두 스쿱요. 민트랑 초콜릿 하나씩으로 바꿀게요.","make that …","방금 주문을 바꿔요","24","C"],
-    ["A strawberry cone with a cherry. Wait, make that two cherries.","딸기 콘에 체리 하나요. 잠깐, 체리는 두 개로 해 주세요.","make that two","두 개로 바꿀게요","366"],
-    ["A cup of vanilla with sprinkles and a cherry. Actually, lose the sprinkles.","컵에 바닐라랑 스프링클, 체리요. 아, 스프링클은 빼 주세요.","lose the sprinkles","스프링클은 빼 주세요","16","C"]
+    ["A cup, please. Vanilla with sprinkles.","컵이요. 바닐라에 스프링클 뿌려 주세요.","a cup, please","콘이 아니라 컵으로 골랐어요.","15","C"],
+    ["Mint and chocolate, please. One scoop of each in a cup.","민트랑 초콜릿이요. 한 스쿱씩 컵 하나에 담아 주세요.","one scoop of each","각각 한 스쿱씩이라는 뜻이에요.","24","C"],
+    ["Yes, two cherries on a strawberry cone, please.","네, 딸기 아이스크림을 콘에 담고 체리 두 개 올려 주세요.","two cherries","체리는 모두 두 개예요.","366"],
+    ["Just the sprinkles. I'll have vanilla in a cup with a cherry.","스프링클만 빼 주세요. 컵에 바닐라랑 체리 하나요.","just the sprinkles","빼 달라고 한 건 스프링클뿐이에요.","16","C"]
   ],[
     ["One scoop each of chocolate and strawberry in a cup. Add both toppings.","컵에 초콜릿과 딸기 한 스쿱씩요. 토핑은 두 가지 다요.","both toppings","스프링클과 체리 둘 다","2356","C"],
     ["A cone, please. Two scoops of mint with sprinkles and a cherry.","콘에 민트 두 스쿱, 스프링클이랑 체리 하나요.","with sprinkles","스프링클을 뿌려서","4456"],
@@ -656,7 +761,7 @@ const iceCream = [
     ["Chocolate under strawberry, in a cone. Double the sprinkles.","콘에 초콜릿이 아래, 딸기가 위예요. 스프링클은 두 배로요.","under strawberry","딸기 아래에","2355","",true]
   ],[
     ["Two scoops in a cup. Chocolate on the bottom, vanilla on top. Finish with a cherry.","컵에 두 스쿱요. 초콜릿이 아래, 바닐라가 위예요. 마지막에 체리 하나요.","finish with","마지막에 올려요","216","C",true],
-    ["A cone with mint on top of strawberry. Extra sprinkles and one cherry.","콘에 딸기 먼저, 민트가 위예요. 스프링클 두 번이랑 체리 하나요.","mint on top of strawberry","딸기 위에 민트","34556","",true],
+    ["A cone with mint on top of strawberry. Extra sprinkles and one cherry.","콘에 딸기 먼저, 민트가 위예요. 스프링클은 넉넉히, 체리는 하나요.","mint on top of strawberry","딸기 위에 민트","34556","",true],
     ["A cup, please. Two scoops of chocolate and one of mint. Both toppings, please.","컵에 초콜릿 두 스쿱과 민트 한 스쿱요. 토핑 둘 다 주세요.","one of mint","민트는 한 스쿱","22456","C"],
     ["One scoop of each flavor in a cup. Hold the mint. Add sprinkles and two cherries.","컵에 모든 맛을 한 스쿱씩요. 민트만 빼 주세요. 스프링클과 체리 두 개도요.","each flavor","각각의 맛을 하나씩","123566","C"]
   ]
@@ -669,11 +774,11 @@ const conversations = [
     ["Do you have anything cold without milk?","우유가 안 들어가는 시원한 음료 있어요?","How about an iced coffee, black?","우유 없는 아이스커피는 어떠세요?","How about a hot coffee with milk?","우유를 넣은 따뜻한 커피는요?","cold와 without milk를 둘 다 확인하세요."],
     ["Can I get the next size up?","한 사이즈 더 큰 걸로 될까요?","Sure. Would you like a large?","네. 큰 사이즈로 드릴까요?","Sure. Would you like a smaller one?","네. 더 작은 걸로 드릴까요?","size up은 한 단계 크게 해 달라는 말이에요."]
   ],[
-    ["I'm taking this on the bus. Can I get a spoon instead of a cone?","버스에서 먹을 거예요. 콘 대신 숟가락을 줄 수 있어요?","Of course. I'll get you a cup and spoon.","그럼요. 컵과 숟가락을 드릴게요.","Sure. I'll use a waffle cone.","네. 와플 콘에 담을게요.","instead of a cone은 콘 말고 달라는 뜻이에요."],
-    ["I picked the wrong container. Can I switch?","용기를 잘못 골랐어요. 바꿀 수 있나요?","Of course. A cup or a cone?","물론이죠. 컵인가요, 콘인가요?","What flavor would you like instead?","대신 어떤 맛을 드릴까요?","container는 맛이 아니라 담는 용기예요."]
+    ["Could I get that in a cup instead of a cone?","콘 대신 컵에 담아 주실래요?","Of course. I'll get you a cup and spoon.","그럼요. 컵과 숟가락을 드릴게요.","Sure. I'll use a waffle cone.","네. 와플 콘에 담을게요.","instead of a cone은 콘 대신이라는 뜻이에요."],
+    ["Does it have to come in a cone?","꼭 콘으로만 주문해야 하나요?","No, you can get a cup. Which would you like?","아뇨, 컵도 돼요. 어느 쪽으로 드릴까요?","Yes, we only have cones.","네, 콘만 있어요.","여기선 콘과 컵 중에 고를 수 있어요."]
   ],[
-    ["Could you leave out one of the toppings?","토핑 하나를 빼 주실래요?","Sure. Which one should I leave out?","네. 어떤 걸 빼 드릴까요?","Which one should I double?","어떤 걸 두 배로 넣어 드릴까요?","leave out은 넣지 말라는 말이에요."],
-    ["Can I swap one topping for another?","토핑 하나를 다른 걸로 바꿀 수 있나요?","Of course. What would you like instead?","그럼요. 대신 뭘 드릴까요?","So you'd like the same toppings?","그럼 같은 토핑을 원하시나요?","swap은 원래 것을 다른 것으로 바꾼다는 뜻이에요."]
+    ["Could you leave out one of the toppings?","토핑 하나를 빼 주실래요?","Sure. What would you like on your burger?","그럼요. 버거에는 뭘 넣어 드릴까요?","Which one should I double?","어떤 걸 두 배로 넣어 드릴까요?","leave out은 넣지 말라는 말이에요."],
+    ["Can I swap out the onions on my bacon burger?","베이컨 버거에 들어가는 양파를 다른 걸로 바꿀 수 있을까요?","Of course. What would you like instead?","그럼요. 대신 뭘 넣어 드릴까요?","Extra onions, right?","양파를 더 넣으시고요?","swap out은 다른 것으로 교체한다는 말이에요."]
   ],[
     ["I'm cutting back on sugar. Can I get it unsweetened?","설탕을 줄이고 있어요. 달지 않게 해 주실래요?","Sure, I'll skip the syrup.","네. 시럽은 뺄게요.","Sure, I'll add extra syrup.","네. 시럽을 더 넣을게요.","unsweetened는 단맛을 더하지 말라는 뜻이에요."],
     ["Wait, I forgot to ask. Can I have my coffee black?","잠깐, 깜빡했어요. 블랙으로 해 주실 수 있나요?","No problem. I'll leave out the milk.","네. 우유는 뺄게요.","No problem. I'll add some milk.","네. 우유를 넣을게요.","black coffee에는 우유가 들어가지 않아요."]
@@ -691,13 +796,13 @@ const conversations = [
     ["Can I get an extra cherry?","체리를 하나 더 주실 수 있어요?","Sure. Two cherries in total?","그럼요. 모두 두 개 맞죠?","Sure. No cherries at all?","네. 체리는 하나도 없이요?","an extra cherry는 원래 하나에 하나 더예요."]
   ],[
     ["Can I have it without bacon?","베이컨 없이도 되나요?","Sure, I'll leave it out.","네. 베이컨을 빼 드릴게요.","Sure, I'll put the bacon back in.","네. 베이컨을 다시 넣을게요.","without bacon은 베이컨 없이 달라는 뜻이에요."],
-    ["Can I get one topping on a separate plate?","토핑 하나를 다른 접시에 줄 수 있어요?","Sure. Which one goes on the side?","네. 뭘 따로 드릴까요?","So everything goes on the burger?","그러면 전부 버거에 넣을까요?","a separate plate는 버거와 따로 담는 접시예요."]
+    ["I'd like pickles and bacon. Can I get one of those on the side?","피클이랑 베이컨을 넣고 싶은데, 둘 중 하나는 따로 받을 수 있을까요?","Sure. Which one would you like on the side?","네. 어떤 걸 따로 드릴까요?","So both on the side?","그럼 둘 다 따로 드릴까요?","one of those는 방금 말한 두 가지 중 하나예요."]
   ],[
     ["Could I have that with no added sugar?","설탕을 넣지 않고 해 주실래요?","Sure. No syrup, then.","네. 그러면 시럽은 빼 드릴게요.","Sure. Two pumps of syrup, then.","네. 그러면 시럽은 두 번 넣을게요.","no added sugar니까 단 시럽은 빼세요."],
     ["Can I change how sweet it is?","단맛을 조절할 수 있을까요?","Sure. How much syrup would you like?","네. 시럽 얼마나 넣어 드릴까요?","How much ice would you like?","얼음 얼마나 넣어 드릴까요?","단맛을 바꾸려면 시럽 양을 물어보세요."]
   ],[
     ["Could you skip the fruit topping?","과일 토핑을 빼 주실래요?","Sure, no cherry.","그럼요. 체리는 뺄게요.","Sure, I'll add a cherry.","네. 체리를 하나 넣을게요.","과일 토핑은 체리예요. skip은 빼 달라는 말이에요."],
-    ["Can I change just the toppings and keep the same flavor?","맛은 그대로 두고 토핑만 바꿀 수 있어요?","Sure. Which topping should I remove?","네. 어떤 토핑을 뺄까요?","Which flavor should I replace?","어떤 맛을 바꿔 드릴까요?","keep the same flavor니까 맛은 그대로예요."]
+    ["Could you leave one of the toppings off my vanilla sundae?","바닐라 선데에 토핑 하나를 빼 주실래요?","Sure. Which topping should I remove?","네. 어떤 토핑을 뺄까요?","Which flavor should I replace?","어떤 맛을 바꿔 드릴까요?","바꿀 건 맛이 아니라 토핑이에요."]
   ]
 ];
 const nightThemes=['왼쪽과 오른쪽','순한 맛과 매운맛','왼쪽부터 꽂기','전체와 반쪽','빼 주세요','처음과 끝','두 배로','대신 넣기','사이에 끼우기','주문 변경','이것만 빼고','야시장 마감'];
@@ -764,9 +869,9 @@ const nightOrders = [
   ],
   [
     ["Double pepperoni on the left, mushrooms on the right.","왼쪽엔 페퍼로니 두 배, 오른쪽엔 버섯이요.","double pepperoni","페퍼로니 두 배","11","2"],
-    ["Extra olives on the right. Corn on the left.","오른쪽엔 올리브를 두 배로, 왼쪽엔 옥수수요.","extra olives","올리브를 더 많이 · 여기선 두 번","6","33"],
+    ["Extra olives on the right. Corn on the left.","오른쪽엔 올리브를 넉넉히, 왼쪽엔 옥수수요.","extra olives","올리브를 더 많이 · 여기선 두 번","6","33"],
     ["Twice the mushrooms on the left. Onions and peppers on the right.","왼쪽엔 버섯 두 배, 오른쪽엔 양파랑 피망이요.","twice the …","…을 두 배로","22","45"],
-    ["Pepperoni on both halves, and extra corn on the left.","페퍼로니는 양쪽 반 다, 왼쪽엔 옥수수를 두 배로 올려 주세요.","extra corn","옥수수를 두 번","166","1"],
+    ["Pepperoni on both halves, and extra corn on the left.","페퍼로니는 양쪽 다, 왼쪽엔 옥수수를 넉넉히 올려 주세요.","extra corn","옥수수를 더 많이 · 여기선 두 번","166","1"],
     ["Onions on the left, a double helping of peppers on the right.","왼쪽엔 양파, 오른쪽엔 피망 두 배요.","a double helping","두 배 분량","4","55"],
     ["Mushrooms and olives on the left. Double the onions on the right.","왼쪽엔 버섯과 올리브, 오른쪽엔 양파를 두 배로 주세요.","double the onions","양파를 두 배로","23","44"],
     ["Two portions of pepperoni on the right, please. Peppers and corn on the left.","오른쪽엔 페퍼로니 두 번 분량, 왼쪽엔 피망이랑 옥수수 주세요.","two portions of","두 번 분량","56","11"],
@@ -789,7 +894,7 @@ const nightOrders = [
     ["A pepper, then two pieces of beef. Sauce on it.","피망 하나, 그다음 소고기 두 조각이요. 소스 발라 주세요.","two pieces of","두 조각","322","1"],
     ["Shrimp first, with a mushroom after each shrimp. Two shrimp in total. Sauce.","새우부터요. 새우 뒤마다 버섯을 하나씩, 새우는 모두 두 개예요. 소스 발라 주세요.","after each","…마다 바로 뒤에","1616","1"],
     ["Two onions in the middle, with a pepper on each end. Sauce.","가운데에 양파 두 개, 양쪽 끝엔 피망이요. 소스 발라 주세요.","two onions in the middle","가운데에 양파 두 개","3443","1"],
-    ["Beef, corn, shrimp, and another beef at the end. With salt.","소고기, 옥수수, 새우 순서에 맨 끝에 소고기를 하나 더요. 소금으로요.","another … at the end","맨 끝에 하나 더","2512","0"],
+    ["Beef, corn, shrimp, and another piece of beef at the end. With salt.","소고기, 옥수수, 새우 순서에 맨 끝에 소고기 한 조각 더요. 소금으로요.","another piece of beef","소고기 한 조각 더","2512","0"],
     ["Five pieces. Shrimp in the center, a mushroom on each side of it, and onions on the ends. Sauce.","다섯 조각이에요. 가운데 새우, 그 양옆에 버섯, 양쪽 끝엔 양파요. 소스 발라 주세요.","on each side of it","그 양옆에","46164","1"]
   ],
   [
@@ -798,8 +903,8 @@ const nightOrders = [
     ["Double pepperoni on the right. On second thought, just one. Corn on the left.","오른쪽엔 페퍼로니 두 배요. 다시 생각해 보니 하나만요. 왼쪽엔 옥수수요.","on second thought","다시 생각해 보니","6","1"],
     ["Olives on both halves. Scratch the olives on the left. Onions there instead.","올리브는 양쪽 반 다요. 아, 왼쪽 올리브는 취소하고 거기엔 양파로요.","scratch …","…은 취소","4","3"],
     ["Corn and peppers on the left, mushrooms on the right. Actually, switch the halves.","왼쪽엔 옥수수랑 피망, 오른쪽엔 버섯이요. 아, 왼쪽과 오른쪽을 바꿔 주세요.","switch the halves","왼쪽과 오른쪽을 맞바꾸다","2","56"],
-    ["Pepperoni and onions on the left, mushrooms on the right. Hold on, add olives to the right too.","왼쪽엔 페퍼로니랑 양파, 오른쪽엔 버섯이요. 잠깐만요, 오른쪽에 올리브도 올려 주세요.","hold on","잠깐만요","14","23"],
-    ["Peppers on the right. Wait, make it extra peppers. Pepperoni on the left.","오른쪽엔 피망이요. 잠깐, 피망은 두 배로 해 주세요. 왼쪽엔 페퍼로니요.","make it extra …","…을 두 배로 해 주세요","1","55"],
+    ["Olives, please. So that's pepperoni and onions on the left, mushrooms and olives on the right.","올리브요. 그러니까 왼쪽은 페퍼로니와 양파, 오른쪽은 버섯과 올리브로 주세요.","So that's …","마지막에 주문 전체를 확인한 거예요. 올리브는 오른쪽에 한 번만 올려요.","14","23"],
+    ["Peppers on the right. Actually, extra peppers, please. Pepperoni on the left.","오른쪽엔 피망이요. 아, 피망은 넉넉하게요. 왼쪽엔 페퍼로니요.","extra peppers","피망을 평소보다 더 달라는 뜻이에요. 여기선 두 번 눌러요.","1","55"],
     ["Corn on both halves and olives on the left. Actually, no corn on the right. Put onions there.","옥수수는 양쪽 반 다, 왼쪽엔 올리브도요. 아, 오른쪽 옥수수는 빼고 거기엔 양파를 올려 주세요.","put … there","거기에 …을 올리다","36","4"]
   ],
   [
@@ -834,8 +939,8 @@ const nightChats = [
     ["Can I pick the order of the pieces?","꼬치 재료 순서를 골라도 돼요?","Of course. What goes first?","물론이죠. 뭘 먼저 꽂을까요?","Sure. I'll mix them up.","네. 섞어서 꽂을게요.","pick the order는 순서를 고른다는 뜻이에요."],
     ["Can I get sauce instead of salt?","소금 말고 소스로 해 줄 수 있어요?","Sure. Sauce it is.","그럼요. 소스로 할게요.","Sure. Extra salt, then.","네. 그럼 소금을 더 뿌릴게요.","instead of salt는 소금 말고라는 뜻이에요."]
   ],[
-    ["My kids want to share. Can both halves have corn?","아이들이랑 나눠 먹을 거예요. 양쪽 반 다 옥수수 올릴 수 있어요?","Sure. Corn on both sides.","그럼요. 양쪽 다 옥수수 올릴게요.","Sure. Corn on the left only.","네. 왼쪽에만 옥수수 올릴게요.","both halves는 왼쪽과 오른쪽 모두예요."],
-    ["Can one half have just one topping?","반쪽에는 토핑 하나만 올려도 돼요?","Sure. Which topping on that half?","그럼요. 그쪽엔 뭘 올릴까요?","Sure. I'll add three toppings.","네. 토핑 세 개 올릴게요.","just one topping은 토핑 하나만이라는 뜻이에요."]
+    ["My kids want to share. Can both halves have corn?","아이들이 나눠 먹고 싶대요. 양쪽 다 옥수수를 올릴 수 있나요?","Sure. Corn on both halves.","그럼요. 양쪽 다 옥수수 올릴게요.","Sure. Corn on the left only.","네. 왼쪽에만 옥수수 올릴게요.","both halves는 왼쪽과 오른쪽 모두예요."],
+    ["Can we do a different topping on each half?","양쪽에 서로 다른 토핑을 올릴 수 있나요?","Sure. What goes on each half?","그럼요. 어느 쪽에 뭘 올릴까요?","The same topping on both halves?","양쪽에 똑같은 토핑이요?","different는 서로 다르다는 말이에요."]
   ],[
     ["Garlic is too strong for me. Can you leave it out?","마늘은 저한테 너무 세요. 빼 주실래요?","Sure, no garlic.","네. 마늘은 뺄게요.","Sure, extra garlic.","네. 마늘을 더 넣을게요.","leave it out은 빼 달라는 말이에요."],
     ["Can I get just two toppings?","토핑 두 가지만 넣어도 돼요?","Sure. Which two would you like?","그럼요. 어떤 두 가지로 할까요?","Sure. I'll add all six.","네. 여섯 가지 다 넣을게요.","just two toppings는 토핑 두 가지만이라는 뜻이에요."]
@@ -859,9 +964,291 @@ const nightChats = [
     ["I want lots of seaweed and garlic. Is double okay?","김이랑 마늘을 많이 먹고 싶어요. 두 배로 돼요?","Sure. Double both of them.","그럼요. 둘 다 두 배로 넣을게요.","Sure. Double the noodles.","네. 면을 두 배로 할게요.","김과 마늘을 둘 다 두 배로 넣어 달라는 말이에요."]
   ],[
     ["I might change my mind halfway. Is that okay?","주문하다가 마음이 바뀔 수도 있어요. 괜찮아요?","No problem. Just tell me the changes.","괜찮아요. 바뀐 걸 말씀해 주세요.","Sorry, no changes allowed.","죄송해요. 변경은 안 돼요.","change my mind는 마음을 바꾼다는 뜻이에요."],
-    ["I'm sharing this with a friend. Can both ends match?","친구랑 나눠 먹을 거예요. 양쪽 끝을 똑같이 해 줄 수 있어요?","Sure. Same piece on both ends.","그럼요. 양쪽 끝에 같은 재료를 꽂을게요.","Sure. Different pieces on each end.","네. 양쪽 끝을 다르게 할게요.","match는 똑같이 맞춘다는 뜻이에요."]
+    ["I'm sharing this with a friend. Can both ends match?","친구랑 나눠 먹을 거예요. 양쪽 끝을 똑같이 해 줄 수 있어요?","Sure. Same thing on both ends.","그럼요. 양쪽 끝에 같은 재료를 꽂을게요.","Something different on each end?","양쪽 끝에 다른 걸 꽂을까요?","match는 똑같이 맞춘다는 뜻이에요."]
   ]
 ];
+const DELI=6,BOWL=7,DINER=8;
+const roadThemes=['빵 고르기','밥 고르기','달걀 익히기','토핑 더하기','고기와 콩','사이드 고르기','빼고 바꾸기','추가 요금','내 몫 주문하기','점심시간','두 가지 고기','주말 브런치'];
+const roadOrders=[
+  [
+    ["Hi! Can I get a turkey sandwich on wheat with lettuce and tomato?","안녕하세요! 칠면조 샌드위치를 통밀빵에 양상추랑 토마토 넣어서 주세요.","on wheat","샌드위치 빵을 통밀빵으로 고를 때 써요.","145",1],
+    ["White, please. And can you add cheese?","흰빵으로요. 치즈도 넣어 주실래요?","White, please.","빵을 물어봤으니 white bread를 줄여서 답해요.","23",0],
+    ["I'll have turkey and cheese on white, please.","흰빵에 칠면조와 치즈를 넣어 주세요.","I'll have …","메뉴를 고르고 주문할 때 쓰는 ‘…로 할게요’예요.","13",0],
+    ["Just ham on wheat. No mayo, thanks.","통밀빵에 햄만요. 마요네즈는 괜찮아요.","just ham","햄만 넣어 달라는 말이에요.","2",1],
+    ["Can I do a veggie sandwich on wheat? Lettuce, tomato and cheese.","통밀빵에 채소 샌드위치로 할게요. 양상추, 토마토, 치즈 넣어 주세요.","Can I do …?","여기서 do는 ‘만들다’가 아니라 메뉴를 고르는 말이에요.","453",1],
+    ["Turkey, lettuce and mayo, please.","칠면조랑 양상추, 마요네즈요.","mayo","mayonnaise를 줄여서 불러요.","146",0],
+    ["I'll take ham and cheese on wheat with a little mayo.","통밀빵에 햄이랑 치즈요. 마요네즈도 조금만 발라 주세요.","a little mayo","조금만 달라는 뜻이에요. 이 가게에선 한 번 눌러요.","236",1],
+    ["A turkey sandwich on white with tomato and mayo. That's it, thanks.","흰빵에 칠면조, 토마토, 마요네즈요. 이상이에요.","That's it.","더 주문할 건 없다는 말이에요.","156",0]
+  ],[
+    ["Can I get a chicken bowl with white rice and black beans?","흰쌀밥에 닭고기랑 검은콩 넣은 볼 하나 주세요.","a chicken bowl","여기서는 밥 위에 닭고기와 고른 재료를 담은 한 그릇이에요.","13",0],
+    ["Brown rice, please. And some salsa.","현미밥으로요. 살사도 넣어 주세요.","brown rice","현미밥이에요. white rice는 흰쌀밥이에요.","24",1],
+    ["I'll do brown rice, chicken and cheese.","현미밥에 닭고기랑 치즈로 할게요.","I'll do …","주문대에서 고른 걸 편하게 말하는 표현이에요.","16",1],
+    ["White rice with steak and guac, please.","흰쌀밥에 스테이크랑 과카몰리 주세요.","guac","아보카도로 만든 guacamole을 줄여 부르는 말이에요.","25",0],
+    ["A veggie bowl, please. Brown rice, black beans and salsa.","채소 볼 하나요. 현미밥에 검은콩이랑 살사 넣어 주세요.","a veggie bowl","고기 없이 주문하는 볼이에요. 넣을 재료는 뒤에 나와요.","34",1],
+    ["Yes, black beans. And cheese, please.","네, 검은콩이요. 치즈도 부탁해요.","And cheese, please.","이미 고른 재료에 치즈를 더해 달라는 말이에요.","136",0],
+    ["Can I have steak over brown rice with black beans?","현미밥 위에 스테이크랑 검은콩 올려 주세요.","over brown rice","현미밥 위에 얹어서 달라는 말이에요.","23",1],
+    ["White rice, chicken, salsa and guac. That's all, thanks.","흰쌀밥에 닭고기, 살사, 과카몰리요. 그게 다예요.","That's all, thanks.","주문을 마칠 때 써요.","145",0]
+  ],[
+    ["Two eggs, scrambled, with bacon and toast, please.","달걀 두 개는 스크램블로, 베이컨하고 토스트도 주세요.","scrambled","달걀을 풀어서 저어 가며 익혀 주세요.","13",0],
+    ["Sunny side up, please.","뒤집지 않고 한쪽만 익혀 주세요.","sunny side up","노른자가 위로 보이게 한쪽만 익힌 달걀 프라이예요.","24",1],
+    ["I'll have scrambled eggs with a side of fruit.","스크램블드에그에 과일을 곁들여 주세요.","a side of fruit","과일을 곁들임 메뉴로 주문하는 말이에요.","6",0],
+    ["Can I get two eggs sunny side up and some toast?","달걀 두 개는 한쪽만 익혀 주시고 토스트도 주세요.","some toast","토스트를 달라는 뜻이에요. 장수는 정하지 않았어요.","3",1],
+    ["Scrambled eggs and sausage. No toast for me, thanks.","스크램블드에그랑 소시지요. 저는 토스트는 괜찮아요.","No … for me.","저는 …은 안 받을게요.","2",0],
+    ["Bacon, please. And could I get some fruit, too?","베이컨으로요. 과일도 좀 주실래요?","Could I get …, too?","이미 주문한 것에 하나 더 부탁할 때 써요.","16",1],
+    ["Pancakes and scrambled eggs, please.","팬케이크랑 스크램블드에그 주세요.","pancakes","여기선 팬케이크 한 접시예요. 복수형이라도 두 접시는 아니에요.","5",0],
+    ["I'll go with two eggs sunny side up, bacon and hash browns.","한쪽만 익힌 달걀 두 개에 베이컨이랑 해시브라운으로 할게요.","I'll go with …","고른 메뉴를 말할 때 쓰는 ‘…로 할게요’예요.","14",1]
+  ],[
+    ["Turkey on wheat, please. Can you put lettuce and mayo on that?","통밀빵에 칠면조요. 양상추랑 마요네즈도 넣어 주실래요?","on that","방금 주문한 샌드위치에 넣어 달라는 말이에요.","146",1],
+    ["Yes, please. Lettuce and tomato, too.","네, 넣어 주세요. 양상추랑 토마토도요.","Yes, please.","치즈를 권했으니 치즈도 넣어 달라는 답이에요.","2345",0],
+    ["I'll do turkey and ham on wheat. Just mayo on that.","통밀빵에 칠면조랑 햄이요. 그 외엔 마요네즈만요.","just mayo on that","앞서 고른 고기는 그대로 두고 마요네즈만 추가해요.","126",1],
+    ["Could I get cheese, lettuce and tomato on white? No meat.","흰빵에 치즈, 양상추, 토마토요. 고기는 빼 주세요.","no meat","햄과 칠면조는 둘 다 빼요.","345",0],
+    ["A ham sandwich on wheat with two slices of cheese.","통밀빵 햄 샌드위치에 치즈 두 장 넣어 주세요.","two slices of cheese","얇게 썬 치즈 두 장이에요.","233",1],
+    ["Lettuce, tomato and a little mayo. That'll do it.","양상추, 토마토, 마요네즈 조금이요. 그게 다예요.","That'll do it.","더 넣을 것 없이 이대로면 된다는 뜻이에요.","13456",0],
+    ["Ham on white with mayo. Can I get extra lettuce?","흰빵에 햄과 마요네즈요. 양상추 넉넉히 넣어 주실래요?","extra lettuce","양상추를 평소보다 더 달라는 말이에요. 여기선 두 번 눌러요.","2644",0],
+    ["Can you make me a turkey and cheese on wheat with tomato?","통밀빵에 칠면조, 치즈, 토마토를 넣어 주실래요?","a turkey and cheese","가게에서 sandwich를 생략하고 속 재료로 부른 거예요.","135",1]
+  ],[
+    ["Chicken bowl with brown rice, black beans and cheese, please.","현미밥에 닭고기, 검은콩, 치즈 주세요.","with …","뒤에 나오는 재료를 함께 넣어요.","136",1],
+    ["No beans, thanks. Just salsa and cheese.","콩은 됐어요. 더 넣을 건 살사와 치즈뿐이에요.","No beans, thanks.","정중히 거절하는 말이라 콩을 넣지 않아요.","246",0],
+    ["Can I get double chicken with white rice and salsa?","흰쌀밥에 닭고기를 두 배로 넣고 살사도 주세요.","double chicken","닭고기만 두 배로 달라는 뜻이에요.","114",0],
+    ["Brown rice and black beans with guac. No meat today.","현미밥과 검은콩에 과카몰리요. 오늘은 고기 없이요.","No meat today.","닭고기도 스테이크도 넣지 않아요.","35",1],
+    ["I'll have steak, brown rice, black beans and salsa.","스테이크에 현미밥, 검은콩, 살사로 할게요.","I'll have …","고기부터 말해도 밥과 나머지 재료를 함께 고를 수 있어요.","234",1],
+    ["Chicken, please. And can I get guac on that?","닭고기로요. 과카몰리도 올려 주실래요?","on that","이 그릇에 함께 올려 달라는 뜻이에요.","135",0],
+    ["Could you do a bowl with just white rice, black beans and cheese?","흰쌀밥이랑 검은콩, 치즈만 넣어서 한 그릇 주실래요?","with just …","나열한 것만 넣어요.","36",0],
+    ["I'll take a chicken bowl. Brown rice, salsa, guac and cheese.","치킨 볼로 할게요. 현미밥에 살사, 과카몰리, 치즈요.","chicken bowl","첫마디에서 닭고기를 이미 골랐어요.","1456",1]
+  ],[
+    ["Two eggs sunny side up, with sausage and a side of pancakes.","한쪽만 익힌 달걀 두 개에 소시지랑 팬케이크를 곁들여 주세요.","a side of pancakes","팬케이크도 곁들여 달라는 말이에요.","25",1],
+    ["Hash browns, please. Can I add toast?","해시브라운으로요. 토스트도 추가해 주실래요?","Can I add …?","아까 고른 메뉴를 바꾸는 게 아니라 추가하는 거예요.","143",0],
+    ["Scrambled eggs, please. Just fruit and toast with those.","스크램블드에그요. 곁들일 건 과일하고 토스트만요.","with those","those는 먼저 말한 달걀을 가리켜요.","63",0],
+    ["Bacon and pancakes with two eggs sunny side up.","베이컨이랑 팬케이크에 한쪽만 익힌 달걀 두 개 주세요.","with two eggs","달걀 두 개가 기본 한 접시라 따로 추가하지 않아요.","15",1],
+    ["Can I get scrambled eggs with sausage instead of bacon? Toast, too.","스크램블드에그에 베이컨 대신 소시지요. 토스트도 주세요.","instead of bacon","베이컨은 빼고 앞에 말한 소시지를 넣어요.","23",0],
+    ["Yes, please. And a side of hash browns.","네, 주세요. 해시브라운도 곁들여 주세요.","a side of …","곁들일 음식을 더 주문할 때 써요.","634",1],
+    ["I'll take scrambled eggs with pancakes and fruit. No meat.","스크램블드에그에 팬케이크랑 과일이요. 고기는 빼고요.","No meat.","베이컨과 소시지는 안 먹겠다는 말이에요.","56",0],
+    ["Eggs sunny side up. Bacon and sausage, but no toast.","달걀은 한쪽만 익혀 주세요. 베이컨이랑 소시지는 둘 다, 토스트는 빼고요.","bacon and sausage","둘 중 하나가 아니라 둘 다 주문했어요.","12",1]
+  ],[
+    ["Can I get a turkey sandwich on white? Lettuce and tomato, hold the mayo.","흰빵에 칠면조, 양상추, 토마토요. 마요네즈는 빼 주세요.","hold the mayo","마요네즈를 넣지 말아 주세요.","145",0],
+    ["Wheat, thanks. And no tomato, please.","통밀빵으로요. 토마토는 빼 주세요.","no tomato","앞서 말한 햄과 양상추는 그대로예요.","24",1],
+    ["Ham and cheese on white. Actually, could I get that on wheat?","흰빵에 햄이랑 치즈요. 아, 빵을 통밀빵으로 바꿔 주실래요?","get that on wheat","속은 그대로 두고 빵만 통밀빵으로 바꿔요.","23",1],
+    ["I'll do turkey on wheat with lettuce and cheese. Skip the tomato.","통밀빵에 칠면조, 양상추, 치즈요. 토마토는 빼 주세요.","skip the tomato","토마토를 빼 달라는 뜻이에요.","143",1],
+    ["A ham sandwich on white. Tomato instead of lettuce, and some mayo.","흰빵에 햄이요. 양상추 대신 토마토, 마요네즈도 넣어 주세요.","tomato instead of lettuce","토마토는 넣고 양상추는 빼요.","256",0],
+    ["No, thanks. Just lettuce and mayo.","아뇨, 괜찮아요. 양상추랑 마요네즈만 더 넣어 주세요.","No, thanks.","직원이 권한 치즈는 거절했어요. 칠면조는 그대로예요.","146",1],
+    ["Turkey and ham on white with cheese. No veggies, no mayo.","흰빵에 칠면조, 햄, 치즈요. 채소와 마요네즈는 빼 주세요.","veggies","채소를 편하게 이르는 말이에요. 여기선 양상추와 토마토예요.","123",0],
+    ["Could you leave the cheese off my turkey sandwich? Wheat, lettuce, tomato and mayo.","칠면조 샌드위치에 치즈는 빼 주실래요? 통밀빵에 양상추, 토마토, 마요네즈요.","leave the cheese off","치즈를 올리지 말아 달라는 뜻이에요.","1456",1]
+  ],[
+    ["I'll have a steak bowl with brown rice, salsa and cheese. No beans.","현미밥에 스테이크, 살사, 치즈 부탁해요. 콩은 빼고요.","No beans.","검은콩은 넣지 않아요.","246",1],
+    ["That's fine. Add the guac, please.","괜찮아요. 과카몰리도 올려 주세요.","That's fine.","여기서는 추가 요금을 내도 좋다는 뜻이에요.","145",0],
+    ["Chicken over brown rice, black beans and salsa. Hold the cheese.","현미밥에 닭고기, 검은콩, 살사요. 치즈는 빼 주세요.","hold the cheese","치즈는 넣지 마세요.","134",1],
+    ["Can I get a bowl with double steak, white rice and guac?","흰쌀밥에 스테이크 두 배, 과카몰리도 넣어 주실래요?","double steak","스테이크를 두 배로 주문했어요.","225",0],
+    ["Brown rice, black beans, salsa and cheese. I'll pass on the guac.","현미밥에 검은콩, 살사, 치즈요. 과카몰리는 안 할게요.","I'll pass on …","무엇을 안 받을지 말할 때 써요.","346",1],
+    ["In that case, no guac. Just add salsa.","그럼 과카몰리는 빼고 살사만 더 넣어 주세요.","In that case, …","방금 들은 조건을 보고 ‘그렇다면’ 하고 답하는 말이에요.","234",0],
+    ["Can I get chicken, black beans and cheese over white rice? Extra cheese, please.","흰쌀밥에 닭고기랑 검은콩, 치즈요. 치즈는 넉넉하게요.","extra cheese","치즈를 더 달라는 말이에요. 이 가게에선 두 번 눌러요.","1366",0],
+    ["Steak on brown rice. Black beans, salsa and guac. That's it.","현미밥에 스테이크요. 검은콩, 살사, 과카몰리까지요.","That's it.","이제 더 넣을 건 없어요.","2345",1]
+  ],[
+    ["For me, two eggs scrambled, bacon and hash browns.","저는 스크램블드에그에 베이컨이랑 해시브라운이요.","For me, …","여럿이 주문할 때 자기 몫을 말하는 표현이에요.","14",0],
+    ["Sunny side up. And I'll take fruit instead of toast.","한쪽만 익혀 주세요. 토스트 대신 과일로 할게요.","fruit instead of toast","토스트 대신 과일을 곁들이세요.","26",1],
+    ["I'll have scrambled eggs with toast and two orders of bacon.","스크램블드에그에 토스트랑 베이컨 두 인분 주세요.","two orders of bacon","베이컨 두 줄이 아니라 두 인분이에요.","113",0],
+    ["Two eggs sunny side up with pancakes. Can I add fruit to that?","한쪽만 익힌 달걀 두 개에 팬케이크요. 과일도 추가할게요.","add … to that","방금 주문한 것에 더 달라는 말이에요.","56",1],
+    ["Scrambled for me, with sausage, hash browns and toast.","저는 스크램블로요. 소시지, 해시브라운, 토스트도 주세요.","Scrambled for me.","달걀을 어떻게 해 드릴지 물을 때 짧게 답할 수 있어요.","243",0],
+    ["Both, actually. And some toast, please.","둘 다 주세요. 토스트도 부탁해요.","Both, actually.","둘 중 고르라는 질문에 둘 다 원한다고 답했어요.","123",1],
+    ["Can I get pancakes with scrambled eggs and a side of bacon?","팬케이크에 스크램블드에그랑 베이컨을 곁들여 주실래요?","a side of bacon","베이컨 한 인분을 곁들여 달라는 뜻이에요.","51",0],
+    ["I'll take two eggs sunny side up, hash browns, toast and fruit. No bacon.","한쪽만 익힌 달걀 두 개에 해시브라운, 토스트, 과일이요. 베이컨은 빼 주세요.","I'll take …","여기서 take는 메뉴를 고르는 말이에요. 포장은 to go예요.","436",1]
+  ],[
+    ["Turkey and ham on wheat, please. Lettuce, tomato and mayo. No cheese.","통밀빵에 칠면조와 햄, 양상추, 토마토, 마요네즈요. 치즈는 빼 주세요.","No cheese.","마지막에 말한 치즈는 빼 주세요.","12456",1],
+    ["Just lettuce and tomato. I'm good on mayo.","양상추랑 토마토만 더 넣어 주세요. 마요네즈는 괜찮아요.","I'm good on mayo.","여기서는 마요네즈가 필요 없다는 편한 말투예요.","1345",0],
+    ["Can I do double turkey on wheat with cheese and mayo?","통밀빵에 칠면조는 두 배로, 치즈랑 마요네즈도 넣어 주실래요?","double turkey","칠면조만 두 배로 넣어요.","1136",1],
+    ["Ham, cheese and tomato on white. Could you add lettuce, too?","흰빵에 햄, 치즈, 토마토요. 양상추도 넣어 주실래요?","too","여기서는 앞서 말한 재료에 더해 달라는 뜻이에요.","2354",0],
+    ["I'll have the turkey on white with lettuce, tomato and cheese. Make that wheat.","흰빵에 칠면조, 양상추, 토마토, 치즈요. 빵은 통밀빵으로 바꿀게요.","Make that wheat.","빵 종류만 바꾸고 앞서 고른 속은 그대로 둬요.","1453",1],
+    ["Yes, please. And a little mayo, too.","네, 넣어 주세요. 마요네즈도 조금만요.","a little mayo","마요네즈를 조금만 발라 달라는 말이에요. 한 번 눌러요.","1236",0],
+    ["Ham and cheese on wheat with lettuce and extra tomato. No mayo, please.","통밀빵에 햄과 치즈, 양상추 넣고 토마토는 넉넉히요. 마요네즈는 빼 주세요.","extra tomato","토마토를 평소보다 더 달라는 뜻이에요. 여기선 두 번 눌러요.","23554",1],
+    ["Can I get turkey and ham on white with all the fixings? Cheese, lettuce, tomato, mayo.","흰빵에 칠면조랑 햄이요. 치즈, 양상추, 토마토, 마요네즈까지 다 넣어 주세요.","all the fixings","곁들일 걸 전부 달라는 말이에요. 여기선 뒤에 말한 네 가지예요.","123456",0]
+  ],[
+    ["Can I get half chicken, half steak? White rice and black beans.","닭고기와 스테이크 반반이요. 흰쌀밥에 검은콩도 주세요.","half chicken, half steak","이 가게에선 고기 두 종류를 한 번씩 고르면 반반이에요.","123",0],
+    ["Brown rice. Black beans, salsa and cheese, please.","현미밥에 검은콩, 살사, 치즈 넣어 주세요.","brown rice","고기는 처음 고른 대로 반반이에요.","12346",1],
+    ["I'll do chicken over white rice with salsa, cheese and guac. No beans.","흰쌀밥에 닭고기, 살사, 치즈, 과카몰리요. 콩은 빼 주세요.","I'll do …","카운터에서 고른 메뉴를 말하는 편한 표현이에요.","1465",0],
+    ["Steak bowl with brown rice, please. Salsa, cheese and double black beans.","현미밥에 스테이크요. 살사와 치즈를 넣고 검은콩은 두 배로 주세요.","double black beans","검은콩만 두 배예요.","23346",1],
+    ["Can we do half steak and half chicken with guac and salsa over brown rice?","현미밥에 스테이크와 닭고기 반반, 과카몰리랑 살사도 넣어 주실래요?","Can we do …?","주문한 조합이 가능한지 물을 때도 써요.","2154",1],
+    ["Just chicken, thanks. Black beans and guac, too.","닭고기만요. 검은콩이랑 과카몰리도 주세요.","just chicken","고기는 닭고기 한 종류만 고른다는 뜻이에요.","135",0],
+    ["White rice, steak, black beans, guac and cheese. I'll skip the salsa.","흰쌀밥에 스테이크, 검은콩, 과카몰리, 치즈요. 살사는 뺄게요.","I'll skip …","그건 안 넣겠다는 뜻이에요.","2356",0],
+    ["I'll take a bowl with brown rice, half chicken and half steak. All four toppings, please.","현미밥에 닭고기와 스테이크 반반이요. 토핑 네 종류 다 주세요.","all four toppings","고기 외에 검은콩, 살사, 과카몰리, 치즈까지 전부예요.","123456",1]
+  ],[
+    ["Can I get scrambled eggs, bacon, toast and a side of fruit?","스크램블드에그에 베이컨, 토스트, 과일도 곁들여 주실래요?","a side of fruit","과일 한 접시도 함께 주문했어요.","136",0],
+    ["Sunny side up. And can I get bacon instead of sausage?","한쪽만 익혀 주세요. 소시지 대신 베이컨으로 바꿀 수 있을까요?","bacon instead of sausage","소시지는 빼고 베이컨을 주세요. 팬케이크는 그대로예요.","51",1],
+    ["Two eggs sunny side up, sausage and toast. Make that two orders of toast.","달걀 두 개는 한쪽만 익혀 주시고 소시지랑 토스트요. 토스트는 두 인분으로 할게요.","two orders of toast","토스트를 두 인분 달라는 말이에요.","233",1],
+    ["I'll have the scrambled eggs with hash browns and pancakes. Could I add bacon?","스크램블드에그에 해시브라운이랑 팬케이크요. 베이컨도 추가할게요.","Could I add …?","먼저 주문한 것에 하나 더 부탁하는 말이에요.","451",0],
+    ["Sunny side up for me. Fruit instead of hash browns, and sausage and toast, please.","저는 한쪽만 익혀 주세요. 해시브라운 대신 과일, 소시지와 토스트도 주세요.","instead of hash browns","해시브라운은 빼고 그 자리에 과일을 넣어요.","623",1],
+    ["Yes, please. That'll be it.","네, 주세요. 그게 다예요.","That'll be it.","방금 권한 메뉴까지 받고 주문을 마친다는 뜻이에요.","256",0],
+    ["Scrambled eggs, both bacon and sausage, and hash browns. Hold the toast.","스크램블드에그에 베이컨, 소시지 둘 다, 해시브라운도요. 토스트는 빼 주세요.","both … and …","베이컨과 소시지를 둘 다 달라는 말이에요.","124",0],
+    ["Two eggs sunny side up, bacon, hash browns and pancakes. Oh, and a side of fruit!","한쪽만 익힌 달걀 두 개에 베이컨, 해시브라운, 팬케이크요. 아, 과일도 주세요!","Oh, and …","잊었던 걸 마지막에 덧붙일 때 써요.","1456",1]
+  ]
+];
+const roadChats=[
+  [
+    ["Can I get a ham sandwich?","햄 샌드위치 하나 주세요.","Sure. White or wheat?","네. 흰빵으로 드릴까요, 통밀빵으로 드릴까요?","Turkey, right?","칠면조 맞죠?","주문한 건 ham이에요. 빵 종류를 물어보세요."],
+    ["Could I get a sandwich on white?","샌드위치 하나 흰빵으로 해 주실 수 있어요?","Sure. What would you like on it?","네. 뭘 넣어 드릴까요?","On wheat?","통밀빵으로요?","on white는 흰빵으로 해 달라는 뜻이에요."]
+  ],[
+    ["I'll have a steak bowl.","스테이크 볼로 할게요.","White or brown rice?","흰쌀밥과 현미밥 중 뭘로 드릴까요?","Chicken, right?","닭고기 맞죠?","스테이크를 골랐으니 밥 종류를 물어보세요."],
+    ["Chicken and white rice, please.","닭고기에 흰쌀밥 주세요.","Any beans?","콩도 넣어 드릴까요?","Steak and white rice?","스테이크에 흰쌀밥이요?","고기는 chicken이에요. 콩도 넣을지 물어보세요."]
+  ],[
+    ["Two eggs with sausage and hash browns, please.","달걀 두 개에 소시지랑 해시브라운 부탁해요.","How would you like your eggs?","달걀은 어떻게 익혀 드릴까요?","Bacon and toast, right?","베이컨이랑 토스트 맞죠?","사이드는 이미 골랐어요. 달걀을 어떻게 익힐지 물어보세요."],
+    ["Two eggs sunny side up. What are my meat options?","달걀은 한쪽만 익혀 주시고요. 고기는 뭐가 있어요?","Bacon or sausage.","베이컨이나 소시지요.","Toast or pancakes.","토스트나 팬케이크요.","meat는 고기예요. 베이컨과 소시지 중에서 안내하세요."]
+  ],[
+    ["Ham on white, please.","흰빵에 햄 주세요.","Would you like cheese on that?","치즈도 넣어 드릴까요?","Ham on wheat, right?","통밀빵에 햄 맞죠?","white는 흰빵이에요. 이미 고른 빵을 바꾸지 마세요."],
+    ["Turkey and cheese on white, please.","흰빵에 칠면조와 치즈요.","What else would you like on it?","또 뭘 넣어 드릴까요?","No cheese, right?","치즈는 빼고요?","치즈를 골랐어요. 더 넣을 게 있는지 물어보세요."]
+  ],[
+    ["Steak and white rice for me.","저는 스테이크에 흰쌀밥이요.","Black beans with that?","검은콩도 넣어 드릴까요?","Brown rice with chicken?","현미밥에 닭고기요?","고기는 스테이크, 밥은 흰쌀밥이에요."],
+    ["White rice and black beans. What kind of meat do you have?","흰쌀밥이랑 검은콩이요. 고기는 뭐가 있어요?","Chicken or steak.","닭고기나 스테이크요.","Salsa or cheese.","살사나 치즈요.","고기 종류를 물었어요."]
+  ],[
+    ["Scrambled eggs and bacon. What sides do you have?","스크램블드에그에 베이컨이요. 사이드는 뭐가 있어요?","Hash browns, toast, pancakes or fruit.","해시브라운, 토스트, 팬케이크, 과일이요.","Scrambled or sunny side up.","스크램블이나 한쪽만 익힌 프라이요.","sides는 달걀과 함께 먹는 메뉴예요."],
+    ["Two eggs sunny side up and some fruit.","달걀은 한쪽만 익혀 주시고 과일도 주세요.","Would you like toast with that?","토스트도 드릴까요?","Two scrambled eggs and fruit?","스크램블드에그랑 과일이요?","sunny side up은 한쪽만 익힌 프라이예요."]
+  ],[
+    ["Ham and lettuce, please. What kind of bread do you have?","햄이랑 양상추요. 빵은 뭐가 있나요?","White or wheat.","흰빵과 통밀빵이 있어요.","Turkey or ham.","칠면조나 햄이요.","bread는 빵이에요. 고기 종류가 아니에요."],
+    ["Can I get turkey on wheat?","통밀빵에 칠면조 넣어 주세요.","Sure. Any cheese?","네. 치즈도 넣어 드릴까요?","Turkey on white?","흰빵에 칠면조요?","wheat는 통밀빵이에요. Any cheese?는 치즈도 넣을지 묻는 말이에요."]
+  ],[
+    ["Chicken, white rice and salsa. Is guac extra?","닭고기, 흰쌀밥, 살사요. 과카몰리는 추가 요금이 있나요?","Yes, it's a dollar more.","네, 1달러 추가예요.","No, it's included.","아뇨, 기본으로 들어가요.","이 가게의 과카몰리는 1달러 추가예요. Is it extra?는 요금을 물어요."],
+    ["Steak, white rice and black beans. How much is the guac?","스테이크, 흰쌀밥, 검은콩이요. 과카몰리는 얼마예요?","It's an extra dollar.","1달러 추가예요.","It's free.","무료예요.","이 가게의 과카몰리 추가 요금은 1달러예요."]
+  ],[
+    ["I'll have the two eggs with sausage and toast.","저는 달걀 두 개에 소시지랑 토스트요.","How do you want your eggs?","달걀은 어떻게 익혀 드릴까요?","Bacon and toast?","베이컨이랑 토스트요?","소시지를 주문했어요. 달걀 익히는 방법을 확인하세요."],
+    ["Two eggs sunny side up. What kind of meat can I get?","달걀은 한쪽만 익혀 주세요. 고기는 뭘 고를 수 있어요?","Bacon or sausage?","베이컨으로 드릴까요, 소시지로 드릴까요?","Fruit or hash browns?","과일로 드릴까요, 해시브라운으로 드릴까요?","meat는 여기서 베이컨과 소시지예요."]
+  ],[
+    ["A turkey and cheese on white, please.","흰빵에 칠면조와 치즈요.","What else can I put on there?","또 뭘 넣어 드릴까요?","No cheese on that?","치즈는 안 넣으시고요?","치즈는 이미 주문했어요. 더 넣을 재료를 물어보세요."],
+    ["Can you do turkey and ham on white?","흰빵에 칠면조랑 햄 둘 다 넣어 주실 수 있나요?","Sure. Want cheese on that?","그럼요. 치즈도 넣어 드릴까요?","Sure. Just turkey on wheat?","네. 통밀빵에 칠면조만요?","흰빵에 두 가지 고기를 다 달라고 했어요."]
+  ],[
+    ["Can I split the meat half chicken, half steak?","고기를 닭고기랑 스테이크 반반으로 해도 돼요?","Sure. Which rice would you like?","그럼요. 밥은 뭘로 드릴까요?","Double steak, right?","스테이크 두 배 맞죠?","half … half …는 두 종류를 반씩 섞는 거예요."],
+    ["White rice, please. What are my options for meat?","흰쌀밥이요. 고기는 뭘 고를 수 있나요?","Chicken, steak or half and half.","닭고기, 스테이크, 아니면 반반이요.","White or brown rice.","흰쌀밥이나 현미밥이요.","밥은 이미 정했어요. 고기 종류를 안내하세요."]
+  ],[
+    ["Two eggs with pancakes and sausage, please.","달걀 두 개에 팬케이크랑 소시지요.","How would you like those eggs?","달걀은 어떻게 해 드릴까요?","Just the pancakes?","팬케이크만요?","팬케이크만 주문한 게 아니에요. 달걀 익힘을 물어보세요."],
+    ["Scrambled eggs, sausage and pancakes.","스크램블드에그에 소시지랑 팬케이크요.","Would you like fruit with that?","과일도 드릴까요?","Just eggs and bacon?","달걀에 베이컨만요?","소시지와 팬케이크를 골랐어요. 과일을 추가할지 물어보세요."]
+  ]
+];
+
+const scenes=[
+  ["델리 · 포장 주문",[
+    ["Hi! What can I get for you?","안녕하세요! 뭘 드릴까요?","칠면조 샌드위치 하나를 주문하세요.","Can I get a turkey sandwich?","Can I get a ham sandwich?","햄 샌드위치를 주문했어요.","Can I get …?는 카운터에서 주문을 시작할 때 써요."],
+    ["White or wheat?","흰빵으로 드릴까요, 통밀빵으로 드릴까요?","통밀빵으로 고르세요.","Wheat, please.","White, please.","흰빵으로 골랐어요.","빵 종류만 짧게 답해도 돼요."],
+    ["What would you like on it?","속에 뭘 넣어 드릴까요?","양상추와 토마토만 추가하세요.","Just lettuce and tomato, please.","Lettuce, tomato and mayo, please.","마요네즈도 추가했어요.","just는 그것만 달라는 말이에요."],
+    ["For here or to go?","여기서 드세요, 포장해 가세요?","포장해 달라고 하세요.","To go, please.","For here, thanks.","여기서 먹겠다는 말이에요.","to go는 포장, for here는 매장에서 먹는다는 뜻이에요."]
+  ]],
+  ["부리토 볼 · 재료 고르기",[
+    ["What can I get started for you?","어떤 걸로 준비해 드릴까요?","부리토가 아니라 볼로 주문하세요.","I'll do a bowl, please.","I'll have a burrito, please.","토르티야에 말아 주는 부리토를 골랐어요.","I'll do …는 메뉴를 고르는 편한 말투예요."],
+    ["White or brown rice?","흰쌀밥과 현미밥 중 뭘로 드릴까요?","흰쌀밥을 조금만 달라고 하세요.","Just a little white rice, please.","Extra white rice, please.","흰쌀밥을 넉넉히 달라고 했어요.","a little은 조금, extra는 평소보다 더예요."],
+    ["Black beans or pinto beans?","검은콩과 핀토콩 중 뭘로 드릴까요?","콩은 아예 빼세요.","No beans, thanks.","A little of each, please.","두 가지를 조금씩 달라고 했어요.","선택지를 줘도 No …, thanks.로 거절할 수 있어요."],
+    ["What kind of protein would you like?","주재료는 무엇으로 드릴까요?","닭고기와 스테이크를 반반씩 고르세요.","Can I do half chicken, half steak?","Can I get double chicken?","닭고기만 두 배로 주문했어요.","여기서 protein은 닭고기처럼 고르는 주재료예요."]
+  ]],
+  ["다이너 · 아침 식사",[
+    ["Morning! Can I start you off with something to drink?","좋은 아침이에요! 음료부터 드릴까요?","커피를 한 잔 주문하세요.","Coffee would be great, thanks.","Just water for now, thanks.","지금은 물만 달라고 했어요.","… would be great는 제안을 반갑게 받아들이는 말이에요."],
+    ["Cream or sugar?","크림이나 설탕 드릴까요?","둘 다 받지 말고 블랙으로 드세요.","Neither, thanks. I take it black.","Just a little cream, please.","크림을 조금 달라고 했어요.","neither는 둘 다 아니라는 뜻이에요."],
+    ["Ready to order?","주문하시겠어요?","달걀 두 개와 베이컨을 주문하세요.","I'll have two eggs with bacon.","I'll take two eggs with sausage.","베이컨 대신 소시지를 주문했어요.","I'll have …는 테이블에서 주문할 때도 자연스러워요."],
+    ["How would you like your eggs?","달걀은 어떻게 익혀 드릴까요?","뒤집지 말고 한쪽만 익혀 달라고 하세요.","Sunny side up, please.","Over easy, please.","뒤집어서 반대쪽도 살짝 익혀 달라고 했어요.","sunny side up은 노른자가 위로 보이게 한쪽만 익혀요."]
+  ]],
+  ["델리 · 취향대로 부탁하기",[
+    ["What are we having today?","오늘은 뭘로 드릴까요?","흰빵에 햄과 치즈를 주문하세요.","Ham and cheese on white, please.","Ham and cheese on wheat, please.","통밀빵을 골랐어요.","빵 종류 앞에는 on을 써요."],
+    ["Want that toasted?","구워 드릴까요?","굽지 말아 달라고 하세요.","No, thanks. I'm good.","Yes, just lightly, please.","살짝 구워 달라고 했어요.","권유에 I'm good이라고 답하면 지금 상태로 괜찮다는 뜻이에요."],
+    ["Any mayo on that?","마요네즈 넣어 드릴까요?","마요네즈는 넣지 말고 따로 받으세요.","Could I get it on the side?","Just a little on the sandwich.","샌드위치에 조금 발라 달라고 했어요.","it은 직원이 방금 물어본 마요네즈예요."],
+    ["Anything else?","또 필요한 거 있으세요?","반으로 잘라 달라고 하세요.","Could you cut it in half?","Could you wrap it up whole?","자르지 말고 통째로 포장해 달라고 했어요.","cut it in half는 두 조각으로 잘라 달라는 말이에요."]
+  ]],
+  ["부리토 볼 · 추가 요금",[
+    ["Mild or hot salsa?","순한 살사랑 매운 살사 중에 어떤 걸로 드릴까요?","순한 살사를 고르세요.","The mild one, please.","The hot one, please.","매운 살사를 골랐어요.","mild는 순한 맛, hot은 매운맛이에요."],
+    ["Would you like guac?","과카몰리 드릴까요?","고르기 전에 추가 요금이 있는지 물어보세요.","Is that extra?","Can I get extra guac?","과카몰리를 더 많이 달라고 했어요.","Is that extra?는 돈이 더 드는지 묻는 말이에요."],
+    ["It's a dollar more. Is that okay?","1달러 추가예요. 괜찮으세요?","돈을 더 내지 않도록 과카몰리를 거절하세요.","I'll pass, thanks.","That's fine. Go ahead.","추가 요금을 내고 넣어 달라고 했어요.","I'll pass는 이번에는 안 하겠다는 말이에요."],
+    ["Cheese or sour cream?","치즈나 사워크림 드릴까요?","둘 다 조금씩 부탁하세요.","A little of both, please.","Just cheese, please.","치즈만 주문했어요.","both는 두 가지 모두예요."]
+  ]],
+  ["다이너 · 사이드 바꾸기",[
+    ["What sounds good today?","오늘은 뭐가 당기세요?","팬케이크와 스크램블드에그로 정하세요.","I'll go with pancakes and scrambled eggs.","Just the pancakes, please.","팬케이크만 주문했어요.","I'll go with …는 고민하다가 메뉴를 정할 때도 써요."],
+    ["That comes with hash browns.","해시브라운이 같이 나와요.","해시브라운 대신 과일로 바꿀 수 있는지 물어보세요.","Could I get fruit instead?","Could I get fruit, too?","원래 메뉴에 과일도 추가로 요청했어요.","instead는 대신, too는 그것도 달라는 뜻이에요."],
+    ["Sure. Anything else with that?","그럼요. 같이 드실 게 더 있나요?","베이컨을 추가하세요.","A side of bacon, please.","No, that'll be it.","이대로 주문을 마쳤어요.","a side of …는 곁들임 메뉴 한 인분이에요."],
+    ["How do you like your bacon?","베이컨은 어떻게 구워 드릴까요?","바삭하게 부탁하세요.","Nice and crispy, please.","Not too crispy, please.","너무 바삭하지 않게 해 달라고 했어요.","nice and crispy는 맛있게 바삭한 상태를 말해요."]
+  ]],
+  ["드라이브스루 · 세트 주문",[
+    ["Hi, what can I get you?","안녕하세요, 뭘 드릴까요?","치즈버거에서 양파만 빼 달라고 하세요.","Can I get a cheeseburger, no onions?","Can I get a cheeseburger, no pickles?","양파가 아니라 피클을 뺐어요.","메뉴 뒤에 no onions를 짧게 붙일 수 있어요."],
+    ["Just the sandwich, or the combo?","버거만 드릴까요, 세트로 드릴까요?","감자튀김과 음료가 딸린 세트로 고르세요.","The combo, please.","Just the sandwich, thanks.","버거 단품을 골랐어요.","패스트푸드점에서는 버거를 sandwich라고도 불러요."],
+    ["What would you like to drink with that?","음료는 뭘로 드릴까요?","콜라에 얼음을 조금만 넣어 달라고 하세요.","A Coke with light ice, please.","A Coke with no ice, please.","얼음을 아예 빼 달라고 했어요.","light ice는 얼음을 적게 넣어 달라는 주문이에요."],
+    ["Anything else for you?","더 주문하실 게 있나요?","추가 없이 주문을 마치세요.","That'll do it, thanks.","Can I add a shake?","셰이크를 추가했어요.","That'll do it.은 이걸로 충분하다는 말이에요."]
+  ]],
+  ["카페 · 우유와 시럽",[
+    ["What can I make for you?","어떤 음료로 드릴까요?","중간 크기 라테를 주문하세요.","Could I get a medium latte?","Could I get a large latte?","큰 사이즈를 주문했어요.","음료 앞에 크기를 붙여 주문해요."],
+    ["Hot or iced?","따뜻하게 드릴까요, 아이스로 드릴까요?","차갑게 주문하세요.","Iced, please.","Hot, please.","따뜻하게 주문했어요.","iced는 얼음을 넣은 음료예요."],
+    ["Is whole milk okay?","일반 우유로 괜찮으세요?","일반 우유 대신 오트밀크를 부탁하세요.","Could you make that with oat milk instead?","Whole milk is fine, thanks.","일반 우유로 괜찮다고 했어요.","make that with …는 재료를 지정할 때 써요."],
+    ["Any syrup in there?","시럽 넣어 드릴까요?","바닐라 시럽을 딱 한 번만 넣어 달라고 하세요.","Just one pump of vanilla, please.","No syrup, thanks.","시럽을 넣지 말라고 했어요.","one pump는 시럽 펌프를 한 번 누른 양이에요."]
+  ]],
+  ["다이너 · 식사 마치기",[
+    ["How is everything?","음식은 어떠세요?","맛있다고 하고 냅킨을 더 부탁하세요.","Great, thanks. Could we get some more napkins?","Great, thanks. We're all set.","더 필요한 게 없다고 했어요.","Could we get …?는 일행을 대신해 부탁할 때 좋아요."],
+    ["Can I get you a refill on that coffee?","커피 더 따라 드릴까요?","더 마시지 않겠다고 하세요.","No, I'm good. Thanks.","Sure, just a little more.","조금만 더 달라고 했어요.","I'm good은 이 상황에서 정중한 거절이에요."],
+    ["Are you still working on that?","아직 드시고 계세요?","아직 먹고 있으니 치우지 않도록 하세요.","Yes, I'm still working on it.","I'm done. You can take it.","다 먹었으니 치워도 된다고 했어요.","여기서 working on it은 음식을 아직 먹고 있다는 뜻이에요."],
+    ["Can I get you anything else?","더 필요한 게 있으세요?","계산서를 부탁하세요.","Just the check, please.","Could we see the dessert menu?","디저트 메뉴를 요청했어요.","미국 식당에서 check는 계산서예요."]
+  ]],
+  ["피자집 · 전화 주문",[
+    ["Thanks for calling. Pickup or delivery?","전화해 주셔서 감사합니다. 찾으러 오세요, 배달해 드릴까요?","직접 찾으러 간다고 하세요.","Pickup, please.","Delivery, please.","배달을 골랐어요.","pickup은 매장으로 직접 찾으러 가는 거예요."],
+    ["What can I get you?","뭘로 드릴까요?","큰 피자 한 판에 페퍼로니를 반쪽에만 올려 달라고 하세요.","One large pizza with pepperoni on half, please.","One large pepperoni pizza, please.","피자 전체에 페퍼로니를 주문했어요.","on half는 한쪽 반에만 올려 달라는 말이에요."],
+    ["What about the other half?","나머지 반은 어떻게 해 드릴까요?","다른 토핑 없이 치즈만 남기세요.","Just cheese on that half, thanks.","Mushrooms on that half, please.","버섯을 추가했어요.","the other half는 나머지 절반이에요."],
+    ["That'll be about twenty minutes.","20분 정도 걸려요.","알겠다고 하고 주문을 마치세요.","Sounds good. See you then.","Could we make that an hour instead?","한 시간 뒤로 바꿀 수 있냐고 물었어요.","Sounds good.은 제안한 시간이나 조건에 동의하는 말이에요."]
+  ]],
+  ["델리 · 주문 바로잡기",[
+    ["So that's ham on wheat?","통밀빵에 햄이죠?","빵은 맞지만 햄이 아니라 칠면조라고 정정하세요.","Turkey, actually. Wheat is right.","Ham, but on white, please.","고기는 그대로 두고 흰빵으로 바꿨어요.","actually로 잘못 들은 부분만 부드럽게 정정할 수 있어요."],
+    ["Got it. Lettuce and tomato?","알겠습니다. 양상추랑 토마토 드릴까요?","토마토만 빼세요.","Lettuce is good. Hold the tomato.","Just tomato, no lettuce.","양상추를 빼고 토마토만 넣었어요.","Hold the tomato.는 토마토를 빼 달라는 뜻이에요."],
+    ["Mayo on the sandwich?","마요네즈를 발라 드릴까요?","아주 조금만 발라 달라고 하세요.","Just a little, please.","On the side, please.","마요네즈를 따로 달라고 했어요.","앞에 나온 말이 분명하면 양만 말해도 돼요."],
+    ["Want to make that a combo?","세트로 바꾸시겠어요?","샌드위치만 주문하세요.","No, just the sandwich, thanks.","Sure. What drinks do you have?","세트로 바꾸고 음료 종류를 물었어요.","just the sandwich는 단품만 달라는 말이에요."]
+  ]],
+  ["브런치 · 남은 음식과 계산",[
+    ["Can I clear these plates?","이 접시들 치워 드릴까요?","남은 음식을 싸 갈 상자를 하나 요청하세요.","Could I get a box for this, please?","Sure, we're finished with everything.","다 먹었으니 치워도 된다고 했어요.","a box는 남은 음식을 가져갈 용기예요."],
+    ["One box or two?","상자 하나 드릴까요, 두 개 드릴까요?","하나면 충분하다고 하세요.","One's plenty, thanks.","Two would be great.","두 개를 달라고 했어요.","One's plenty.는 하나로도 충분하다는 말이에요."],
+    ["Will that be on one check?","계산서 한 장으로 드릴까요?","각자 계산하고 싶다고 하세요.","Could we get separate checks?","Yes, all together, please.","전부 한 번에 계산하겠다고 했어요.","separate checks는 각자 계산할 수 있게 나눈 계산서예요."],
+    ["Would you like a receipt?","영수증 드릴까요?","영수증을 받지 않겠다고 하세요.","No, thanks. I'm all set.","Yes, a paper copy, please.","종이 영수증을 요청했어요.","I'm all set.은 더 필요한 게 없다는 말이에요."]
+  ]]
+];
+let sceneIndex,turn=0,misses=[];
+function customer(body){
+  sceneIndex??=Math.max(0,profile.scenes.indexOf(0));
+  const [,lines]=scenes[sceneIndex];
+  const options=scenes.map(([name],i)=>`<option value="${i}" ${sceneIndex===i?'selected':''}>${i+1}. ${name}${['',' · 완료',' · 만점'][profile.scenes[i]]}</option>`).join('');
+  body.innerHTML=`<div class="episode"><select aria-label="주문 장면">${options}</select><span>${profile.scenes.filter(Boolean).length} / ${scenes.length}편 완료</span></div>`;
+  function begin(i){
+    sceneIndex=i;turn=0;misses=[];customer(body);atlas.scrollTop=0;
+  }
+  body.querySelector('select').onchange=e=>begin(Number(e.target.value));
+  if(turn===lines.length){
+    const next=profile.scenes.indexOf(0);
+    body.insertAdjacentHTML('beforeend',`<div class="barline"><strong>${misses.length?'주문 완료':'한 번에 성공!'}</strong><span class="stars">첫 시도 ${turn-misses.length} / ${turn}</span></div>
+      <div class="endActions"><button class="action" id="again">다시 연습</button><button class="action hot" id="nextScene">${next<0?'다른 장면':'다음 미션'}</button></div>
+      ${lines.map(([q,ko,,a,,,tip],i)=>`<div class="line">${misses.includes(i)?'<span class="tag">다시 답한 표현</span>':''}<em lang="en">${q}</em>${ko}<b lang="en">${a}</b><div class="why">${tip}</div></div>`).join('')}
+      <div class="saved">${$('#saveAlert').hidden?'이 브라우저에 기록을 저장했어요.':'저장할 수 없어 현재 창에서만 유지돼요.'}</div>`);
+    $('#again').onclick=()=>begin(sceneIndex);
+    $('#nextScene').onclick=()=>begin(next<0?(sceneIndex+1)%scenes.length:next);
+    return;
+  }
+  const [q,ko,intent,answer,other,why]=lines[turn];
+  const choices=[answer,other];
+  if((sceneIndex+turn+q.length)%2)choices.reverse();
+  const retry=misses.includes(turn);
+  const last=lines[turn-1];
+  body.insertAdjacentHTML('beforeend',`<div class="roleScene">
+      <div class="clerk"><canvas width="112" height="100" aria-hidden="true"></canvas>
+        <div class="ask"><div><strong>직원</strong><button id="translate" aria-expanded="false">뜻 보기</button></div>
+        <b lang="en">${q}</b><small hidden>${ko}</small></div></div>
+      <div class="roleGoal"><strong>내 차례 ${turn+1}/${lines.length}</strong>${intent}</div>
+      ${choices.map((a,i)=>`<button class="reply" ${retry&&a===other?'disabled':''}><kbd aria-hidden="true">${i+1}</kbd><span lang="en">${a}</span></button>`).join('')}
+      <div class="roleNote" role="status">${retry?`${why} 다시 골라 보세요.`:last?`<b>방금 한 말 · <span lang="en">${last[3]}</span></b> ${last[6]}`:'손님이 되어 상황에 맞는 답을 고르세요. 영업 시간은 멈춰 있어요.'}</div>
+    </div>`);
+  guest(sceneIndex%names.length,retry?'sad':turn?'happy':'idle',body.querySelector('canvas'));
+  $('#translate').onclick=e=>{
+    const word=body.querySelector('.ask small');
+    word.hidden=!word.hidden;
+    e.currentTarget.textContent=word.hidden?'뜻 보기':'뜻 닫기';
+    e.currentTarget.setAttribute('aria-expanded',String(!word.hidden));
+  };
+  body.querySelectorAll('.reply').forEach((button,i)=>button.onclick=()=>{
+    if(choices[i]!==answer){
+      misses.push(turn);button.disabled=true;
+      body.querySelector('.roleNote').textContent=why+' 다시 골라 보세요.';
+      guest(sceneIndex%names.length,'sad',body.querySelector('canvas'));
+      return;
+    }
+    if(++turn===lines.length){
+      profile.scenes[sceneIndex]=Math.max(profile.scenes[sceneIndex],misses.length?1:2);
+      save();
+    }
+    customer(body);atlas.scrollTop=0;
+  });
+}
+
 const PIZZA=3,RAMEN=4,SKEWER=5;
 const shops=[
   {name:'파도 버거',menu:orders,food,choices:['버거','옆 접시'],tip:'빵과 패티는 기본이에요. on the side는 따로 담으세요.'},
@@ -869,19 +1256,23 @@ const shops=[
   {name:'별빛 스쿱',menu:iceCream,food:[['Vanilla','바닐라'],['Chocolate','초코'],['Strawberry','딸기'],['Mint','민트'],['Sprinkles','스프링클'],['Cherry','체리']],choices:['Cone 콘','Cup 컵'],tip:'콘이나 컵을 골라요. 먼저 고른 맛이 아래로 가요.'},
   {name:'반반 피자',food:[['Pepperoni','페퍼로니'],['Mushrooms','버섯'],['Olives','올리브'],['Onions','양파'],['Peppers','피망'],['Corn','옥수수']],choices:['Left 왼쪽','Right 오른쪽'],tip:'치즈는 기본이에요. 왼쪽과 오른쪽을 따로 눌러 토핑을 올려요.'},
   {name:'달빛 라멘',food:[['Egg','달걀'],['Pork','돼지고기'],['Corn','옥수수'],['Seaweed','김'],['Sprouts','숙주'],['Garlic','마늘']],choices:['Mild 순한 맛','Spicy 매운맛'],tip:'국물의 맵기를 고르고 토핑을 올리세요.'},
-  {name:'불꽃 꼬치',food:[['Shrimp','새우'],['Beef','소고기'],['Pepper','피망'],['Onion','양파'],['Corn','옥수수'],['Mushroom','버섯']],choices:['Salt 소금','Sauce 소스'],tip:'왼쪽부터 주문 순서대로 꽂고 양념을 고르세요.'}
+  {name:'불꽃 꼬치',food:[['Shrimp','새우'],['Beef','소고기'],['Pepper','피망'],['Onion','양파'],['Corn','옥수수'],['Mushroom','버섯']],choices:['Salt 소금','Sauce 소스'],tip:'왼쪽부터 주문 순서대로 꽂고 양념을 고르세요.'},
+  {name:'브루클린 델리',food:[['Turkey','칠면조'],['Ham','햄'],['Cheese','치즈'],['Lettuce','양상추'],['Tomato','토마토'],['Mayo','마요네즈']],choices:['White 흰빵','Wheat 통밀빵'],tip:'빵을 고른 뒤 속을 채우세요. 손님 모드에선 직접 주문해요.'},
+  {name:'부리토 볼',food:[['Chicken','닭고기'],['Steak','스테이크'],['Black beans','검은콩'],['Salsa','살사'],['Guac','과카몰리'],['Cheese','치즈']],choices:['White 흰쌀','Brown 현미'],tip:'밥을 고르세요. 닭고기와 스테이크를 한 번씩 누르면 반반이에요.'},
+  {name:'선라이즈 다이너',food:[['Bacon','베이컨'],['Sausage','소시지'],['Toast','토스트'],['Hash browns','해시브라운'],['Pancakes','팬케이크'],['Fruit','과일']],choices:['Scrambled','Sunny side up'],tip:'달걀 두 개가 기본이에요. 풀어서 익히거나 뒤집지 않고 한쪽만 익혀요.'}
 ];
 const beachThemes=['첫 영업','크기와 온도','컵과 콘','재료 교체','시럽 양 조절','한 스쿱씩','주문 변경','뜨겁게 바꾸기','위와 아래','딱 하나만 빼고','마지막 정정','불꽃 축제'];
-const regions=['해변','야시장'],span=beachThemes.length;
-const themes=beachThemes.concat(nightThemes);
+const regions=['해변','야시장','미국편'],span=beachThemes.length;
+const themes=beachThemes.concat(nightThemes,roadThemes);
 const regionOf=d=>Math.floor(d/span);
 const shopOf=d=>regionOf(d)*3+d%3;
 const lessons=themes.map((_,day)=>{
-  const shop=shopOf(day),night=day>=span;
-  const chats=night?nightChats[day-span]:conversations[day];
+  const shop=shopOf(day),region=regionOf(day),local=day%span;
+  const chats=[conversations,nightChats,roadChats][region][local];
+  const menu=region===0?null:region===1?nightOrders[local]:roadOrders[local];
   return names.map((_,id)=>({
     id,day,shop,code:day*names.length+id,
-    order:night?nightOrders[day-span][id]:shops[shop].menu[id][Math.floor(day/3)],
+    order:menu?menu[id]:shops[shop].menu[id][Math.floor(day/3)],
     talk:id===1?chats[0]:id===5?chats[1]:null
   }));
 });
@@ -891,10 +1282,10 @@ const equipment=[
   ['등대 시계',80,'도전 시간이 60초에서 68초로 늘어나요.'],
   ['축제 조명',160,'천막에 불을 켜요. 마지막 손님을 한 번에 맞히면 $20을 더 받아요.']
 ];
-const saveKey='burgerbay.island.v2';
+const saveKey='burgerbay.island.v3';
 function load(){
   let data={};
-  try{data=JSON.parse(localStorage.getItem(saveKey)??localStorage.getItem('burgerbay.island.v1'))||{}}
+  try{data=JSON.parse(localStorage.getItem(saveKey)??localStorage.getItem('burgerbay.island.v2')??localStorage.getItem('burgerbay.island.v1'))||{}}
   catch{$('#saveAlert').hidden=false}
   const field=(key,n,max)=>Array.from({length:n},(_,i)=>{
     const value=data[key]?.[i];
@@ -902,7 +1293,8 @@ function load(){
   });
   return {
     stars:field('stars',lessons.length,3),notes:field('notes',catalog.length,2),
-    owned:field('owned',equipment.length,1),relaxed:data.relaxed===true,region:data.region===1?1:0,
+    scenes:field('scenes',scenes.length,2),
+    owned:field('owned',equipment.length,1),relaxed:data.relaxed===true,region:[0,1,2].includes(data.region)?data.region:data.stars?0:2,
     coins:Number.isSafeInteger(data.coins)&&data.coins>=0?data.coins:0,
     date:Number.isInteger(data.date)?data.date:0,record:Number.isSafeInteger(data.record)&&data.record>=0?data.record:0
   };
@@ -921,12 +1313,14 @@ function progress(){
   return profile.stars.filter(Boolean).length;
 }
 function continueIn(region){
-  const d=frontier(region);
-  if(d<(region+1)*span)return d;
-  return progress()===lessons.length?-1:frontier(1-region);
+  for(let i=0;i<regions.length;i++){
+    const r=(region+i)%regions.length,d=frontier(r);
+    if(d<(r+1)*span)return d;
+  }
+  return -1;
 }
 function nextShift(){
-  return (day+1)%span?day+1:continueIn(1-regionOf(day));
+  return (day+1)%span?day+1:continueIn(regionOf(day)+1);
 }
 function today(){
   const d=new Date();
@@ -970,6 +1364,460 @@ function painter(canvas) {
   }
   return {g,box,oval,poly};
 }
+const roadFoodKit=(()=>{
+const ink='#17223b',teal='#0b5560';
+const rng=seed=>{let s=seed>>>0||1;return()=>((s=Math.imul(s,1664525)+1013904223>>>0)/4294967296)};
+const clean=list=>{const used={};return(Array.isArray(list)?list:[]).filter(id=>Number.isInteger(id)&&id>=1&&id<=6&&(used[id]=(used[id]||0)+1)<=2)};
+const wob=(x,a,f,ph)=>Math.round(a*Math.sin(x*f+ph));
+
+function dome(p,c,x,y,rx,ry){
+  for(let j=-ry;j<=0;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    p.box(c,x-s,y+j,s*2+1,1);
+  }
+}
+function lower(p,c,x,y,rx,ry){
+  for(let j=0;j<=ry;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    p.box(c,x-s,y+j,s*2+1,1);
+  }
+}
+function blob(p,x,y,rx,ry,e,f,l,d){
+  p.oval(e,x,y,rx,ry);
+  p.oval(d,x,y,Math.max(rx-1,0),Math.max(ry-1,0));
+  p.oval(f,x-1,y-1,Math.max(rx-2,0),Math.max(ry-2,0));
+  if(l&&rx>=4&&ry>=3)p.oval(l,x-Math.round(rx*.3),y-Math.round(ry*.4),Math.max(Math.round(rx*.4),1),Math.max(Math.round(ry*.25),0));
+}
+function slab(p,x,y,w,h,e,f,l,d){
+  const {box}=p;
+  box(e,x+1,y,w-2,h);box(e,x,y+1,w,h-2);
+  box(d,x+1,y+1,w-2,h-2);
+  box(f,x+1,y+1,w-2,h-3);
+  if(l)box(l,x+2,y+1,w-4,1);
+}
+function strip(p,o){
+  for(let x=o.x0;x<=o.x1;x++){
+    const ya=o.y+wob(x,o.amp,o.fr,o.ph),yb=o.y+o.h+wob(x,o.amp2??o.amp,o.fr*1.3,o.ph+1.7);
+    if(x===o.x0||x===o.x1){p.box(o.e,x,ya+1,1,yb-ya-2);continue}
+    p.box(o.e,x,ya,1,yb-ya);
+    p.box(o.f,x,ya+1,1,yb-ya-3);
+    p.box(o.l,x,ya+1,1,1);
+    p.box(o.d,x,yb-2,1,1);
+  }
+}
+function union(p,list,e,f,d,l){
+  list.forEach(([x,y,rx,ry])=>p.oval(e,x,y,rx+1,ry+1));
+  list.forEach(([x,y,rx,ry])=>p.oval(d,x,y,rx,ry));
+  list.forEach(([x,y,rx,ry])=>p.oval(f,x-1,y-1,rx-1,ry-1));
+  if(l)list.forEach(([x,y,rx,ry])=>p.oval(l,x-Math.round(rx*.3),y-Math.round(ry*.4),Math.max(Math.round(rx*.35),1),Math.max(Math.round(ry*.2),0)));
+}
+function frill(p,x,y,rx,ry,lobes,ph,e,f,l,d,v){
+  const pts=(k,off)=>{
+    const a=[];
+    for(let i=0;i<44;i++){
+      const t=i/44*Math.PI*2,w=1+.17*Math.sin(t*lobes+ph);
+      a.push(Math.round(x+Math.cos(t)*rx*k*w),Math.round(y+off+Math.sin(t)*ry*k*w));
+    }
+    return a;
+  };
+  p.poly(e,...pts(1,0));p.poly(d,...pts(.9,0));p.poly(f,...pts(.85,-1));p.poly(l,...pts(.5,-2));
+  p.box(v,x-1,y-Math.round(ry*.6),1,Math.round(ry*1.1));
+  for(let i=1;i<=3;i++){
+    const dy=Math.round(ry*(.5-i*.22));
+    p.box(v,x-1-Math.round(rx*.14*i),dy+y,Math.round(rx*.12*i)+1,1);
+    p.box(v,x+1,dy+y,Math.round(rx*.12*i)+1,1);
+  }
+}
+function scatter(p,x,y,rx,ry,seed,sx,sy,draw){
+  const r=rng(seed),list=[],rows=Math.max(1,Math.floor(2*ry/sy)),dy=2*ry/rows;
+  for(let a=0;a<rows;a++){
+    const j=-ry+dy*(a+.5),half=rx*Math.sqrt(Math.max(0,1-j*j/((ry+.3)**2)));
+    const cols=Math.max(1,Math.floor(2*half/sx)),dx=2*half/cols;
+    for(let b=0;b<cols;b++){
+      const i=-half+dx*(b+.5)+(a%2?dx*.25:-dx*.25);
+      list.push([Math.round(x+i+(r()-.5)*sx*.5),Math.round(y+j+(r()-.5)*sy*.5),r()]);
+    }
+  }
+  list.sort((a,b)=>a[1]-b[1]).forEach(([a,b,q])=>draw(p,a,b,q));
+}
+
+/* ---------- breads ---------- */
+const BREAD=[
+  {e:'#6b3a14',c:'#e0a04a',cl:'#f6c878',cd:'#b87a2c',m:'#fff1cf',ml:'#ffffff',md:'#e6d19c',dot:'#e6d19c'},
+  {e:'#3e2210',c:'#7e4c25',cl:'#a8703a',cd:'#5c3418',m:'#c99556',ml:'#e0b574',md:'#a8743a',dot:'#7e4c25'}
+];
+function breadBottom(p,b,y,wheat){
+  const {box}=p;
+  slab(p,26,y,85,11,b.e,b.c,b.cl,b.cd);
+  box(b.m,29,y+3,79,5);box(b.ml,29,y+3,79,1);box(b.md,29,y+7,79,1);
+  for(let x=33;x<105;x+=7)box(b.dot,x+x%3,y+4+x%2*2,1,1);
+  if(wheat)for(let x=36;x<106;x+=11)box('#f0d9a0',x,y+5,2,1);
+}
+function breadTop(p,b,y,wheat){
+  const {box}=p;
+  dome(p,b.e,68,y+9,43,9);
+  dome(p,b.cd,68,y+9,42,8);
+  dome(p,b.c,68,y+8,41,7);
+  slab(p,26,y+9,85,8,b.e,b.c,null,b.cd);
+  box(b.m,29,y+12,79,3);box(b.ml,29,y+12,79,1);box(b.md,29,y+14,79,1);
+  box(b.cl,42,y+2,24,1);box(b.cl,36,y+3,5,2);box(b.cl,67,y+3,6,1);
+  if(wheat){
+    for(const [a,c] of [[48,5],[58,3],[70,6],[80,4],[90,7],[40,7],[63,8],[96,5],[76,2]]){
+      box('#f6e0a8',a,y+c,3,1);box('#5c3418',a+1,y+c+1,2,1);
+    }
+  }else{
+    for(const [a,c] of [[50,4],[62,5],[78,4],[88,6],[44,6]])box('#fff2d0',a,y+c,2,1);
+  }
+  for(let x=33;x<105;x+=7)box(b.dot,x+x%3,y+13+x%2,1,1);
+}
+
+/* ---------- sandwich layers ---------- */
+const THICK={1:5,2:5,3:4,4:7,5:6,6:4};
+const LAYER={
+  1:(p,y,k,t)=>{
+    const o=k%2?-3:2;
+    strip(p,{x0:24+o,x1:108+o,y,h:t,amp:1,fr:.45,ph:k,e:'#6b4a3a',f:'#e9c19a',l:'#fbe3cb',d:'#c48c64'});
+    for(let x=32+o;x<104;x+=9)p.box('#b97a54',x,y+2,3,1);
+    p.box('#fff1dc',40+o,y+1,6,1);p.box('#fff1dc',78+o,y+1,5,1);
+  },
+  2:(p,y,k,t)=>{
+    const o=k%2?2:-3;
+    strip(p,{x0:23+o,x1:107+o,y,h:t,amp:1.4,fr:.55,ph:k+2,amp2:1.6,e:'#7a2338',f:'#f2808f',l:'#ffb6bb',d:'#cb4f6c'});
+    for(let x=30+o;x<104;x+=12){p.box('#ffd0d0',x,y+2,5,1);p.box('#ffe6e0',x+1,y+1,3,1)}
+    p.box('#7a2338',(k%2?24+o:104+o),y+3,3,4);p.box('#cb4f6c',(k%2?25+o:105+o),y+3,1,3);
+  },
+  3:(p,y,k,t)=>{
+    slab(p,27,y,83,t,'#8a4a0c','#ffc42a','#ffe88a','#e0900f');
+    const m=k%2?1:-1,ex=m>0?27:110;
+    p.poly('#8a4a0c',ex-m*5,y+1,ex+m*3,y+3,ex+m*1,y+9,ex-m*7,y+4);
+    p.poly('#ffc42a',ex-m*5,y+2,ex+m*2,y+4,ex+m*0,y+8,ex-m*6,y+4);
+    p.box('#e0900f',ex-m*5,y+5,1,1);
+    p.box('#ffe88a',40,y+1,4,1);p.box('#fff4bc',80,y+1,3,1);
+  },
+  4:(p,y,k,t)=>{
+    strip(p,{x0:21,x1:113,y,h:t,amp:2,fr:.62,ph:k*1.7,amp2:2,e:'#1b5a2c',f:'#68c548',l:'#b7ee72',d:'#349a3a'});
+    for(let x=27;x<110;x+=10){p.box('#a4e467',x+k%3*2,y+3,5,1);p.box('#2f8035',x+4+k%3*2,y+t-3,3,1)}
+  },
+  5:(p,y,k,t)=>{
+    const o=k%2?4:0;
+    for(let i=0;i<3;i++){
+      const x=29+i*27+o;
+      slab(p,x,y,26,t,'#6e1420','#e5412f','#ff8a6a','#b5232c');
+      p.box('#ff9a52',x+3,y+2,20,t-4);
+      for(const s of [5,10,15,19])p.box('#fff0a8',x+s,y+2,1,1);
+      p.box('#ffb46a',x+9,y+3,1,1);p.box('#ffb46a',x+17,y+3,1,1);
+    }
+  },
+  6:(p,y,k,t)=>{
+    strip(p,{x0:28,x1:108,y,h:t,amp:.8,fr:.5,ph:k,e:'#b09a52',f:'#fff3c0',l:'#ffffff',d:'#e8d68e'});
+    for(const [x,len] of [[36+k%3*5,4],[62-k%3*3,6],[90,5]]){
+      p.box('#b09a52',x,y+3,3,len);p.box('#fff3c0',x+1,y+3,1,len-1);p.box('#fff3c0',x,y+len+2,3,1);
+      p.box('#b09a52',x,y+len+3,3,1);
+    }
+  }
+};
+function sandwich(p,layers,target){
+  const {box,oval}=p,ids=clean(layers),b=BREAD[target===1?1:0],wheat=target===1,more=ids.length<=3?4:ids.length<=6?3:ids.length<=9?2:1;
+  oval(teal,70,106,62,5);
+  oval(ink,68,102,64,8);oval('#cdbb98',68,102,63,7);oval('#fff5de',68,101,62,6);oval('#e9dcc0',68,103,50,3);
+  box('#c8283c',24,100,3,1);box('#c8283c',109,100,3,1);
+  box(ink,26,99,85,2);
+  breadBottom(p,b,89,wheat);
+  let cur=89;
+  ids.forEach((id,i)=>{
+    const t=THICK[id]+more,y=cur-t+1;
+    LAYER[id](p,y,i,t);
+    cur=y;
+  });
+  breadTop(p,b,cur-16,wheat);
+}
+
+/* ---------- patches (bowl contents and icons) ---------- */
+const PATCH={
+  1:(p,x,y,rx,ry,s)=>scatter(p,x,y,rx,ry,s,9,6,(p,a,b,q)=>{
+    slab(p,a-4,b-3,9,7,'#5a2c0c',q>.5?'#d9923a':'#e8a448','#f8c870','#a85a1c');
+    p.box('#7a3a10',a-2,b-1,1,1);p.box('#7a3a10',a-1,b,1,1);p.box('#7a3a10',a+1,b,1,1);p.box('#7a3a10',a+2,b+1,1,1);
+  }),
+  2:(p,x,y,rx,ry,s)=>scatter(p,x,y,rx,ry,s,14,7,(p,a,b,q)=>{
+    blob(p,a,b,7,3,'#3a1810',q>.5?'#8a4224':'#7a3820','#b2623a','#5e2a16');
+    p.oval('#e8808a',a,b,4,1);p.box('#f7a7a8',a-3,b,3,1);
+    p.box('#2a100a',a-5,b-2,1,1);p.box('#2a100a',a+4,b-2,1,1);
+  }),
+  3:(p,x,y,rx,ry,s)=>scatter(p,x,y,rx,ry,s,6,4,(p,a,b,q)=>{
+    blob(p,a,b,3,2,'#0d0b1a','#2d2644','#8a7ec0','#171229');
+    if(q>.5)p.box('#8a7ec0',a-1,b-1,1,1);
+  }),
+  4:(p,x,y,rx,ry,s)=>{
+    blob(p,x,y,rx,ry,'#6a0f1c','#c8242c','#ef5a46','#9a1424');
+    scatter(p,x,y,rx-2,ry-2,s,5,4,(p,a,b,q)=>{
+      if(q<.5){p.box('#8a1220',a-1,b-1,4,3);p.box('#f2503c',a-1,b-1,3,2);p.box('#ff9a78',a-1,b-1,1,1)}
+      else if(q<.7){p.box('#2a7a30',a,b,3,2);p.box('#58c050',a,b,2,1)}
+      else if(q<.85){p.box('#f4dcee',a,b,3,2);p.box('#ffffff',a,b,1,1)}
+      else{p.box('#2a7a30',a-1,b,4,3);p.box('#5ec455',a,b+1,2,1)}
+    });
+  },
+  5:(p,x,y,rx,ry,s)=>{
+    blob(p,x,y,rx,ry,'#2c4a14','#8cc23e','#cdee74','#5a8a26');
+    scatter(p,x,y,rx-3,ry-3,s,6,4,(p,a,b,q)=>{
+      p.oval('#4e8420',a,b+1,2,1);p.oval(q>.5?'#bfe45e':'#a6d44c',a,b,2,1);
+      if(q>.82){p.box('#e8503a',a,b,2,2)}
+      else if(q<.1)p.box('#f6f2c0',a,b,2,1);
+    });
+  },
+  6:(p,x,y,rx,ry,s)=>scatter(p,x,y,rx,ry,s,4,3,(p,a,b,q)=>{
+    const dir=q<.5;
+    for(let i=0;i<3;i++){
+      const px=a+(dir?i*2:4-i*2),py=b+i;
+      p.box('#c9780f',px,py+1,2,2);p.box(q<.25||q>.75?'#ffe070':'#ffbe30',px,py,2,2);
+    }
+  })
+};
+
+/* ---------- shop 6 icons ---------- */
+function slice6(p,x,y,rx,ry,e,f,l,d){blob(p,x,y,rx,ry,e,f,l,d)}
+const ICON6=[null,
+  p=>{for(const [x,y] of [[-29,3],[0,-3],[29,3]]){
+    slice6(p,x,y,13,9,'#6b4a3a','#efc7a2','#fbe3cc','#cf9468');
+    p.oval('#e2ab7e',x,y+1,11,6);p.oval('#f5d3b4',x-1,y,10,5);
+    p.box('#b87a52',x-8,y-1,13,1);p.box('#b87a52',x-3,y+1,12,1);p.box('#fff1dc',x-7,y-4,5,1);p.box('#fff1dc',x+4,y+3,3,1);
+  }},
+  p=>{for(const [x,y] of [[-29,3],[0,-3],[29,3]]){
+    blob(p,x,y,14,9,'#7a2338','#ffd9d0','#fff0e8','#e8a8a8');
+    p.oval('#cb4f6c',x,y+1,11,6);p.oval('#f2808f',x-1,y,10,5);p.oval('#ff9fa8',x-2,y-1,7,3);
+    p.box('#ffd0d0',x-6,y-3,4,1);p.box('#cb4f6c',x+1,y+3,6,1);p.box('#cb4f6c',x-7,y+1,3,1);
+  }},
+  p=>{for(const [x,y] of [[-28,0],[0,-2],[28,1]]){
+    slab(p,x-11,y-9,23,19,'#8a4a0c','#ffc42a','#ffe88a','#e0900f');
+    p.poly('#8a4a0c',x+3,y-9,x+12,y-9,x+12,y);
+    p.poly('#ffe88a',x+4,y-8,x+11,y-8,x+11,y-1);
+    p.oval('#e0900f',x-5,y+3,2,1);p.oval('#e0900f',x+3,y+5,1,1);p.box('#fff4bc',x-8,y-6,5,1);
+  }},
+  p=>{
+    frill(p,-27,2,16,12,5,0,'#1b5a2c','#68c548','#b7ee72','#349a3a','#a4e467');
+    frill(p,27,2,16,12,6,2,'#1b5a2c','#68c548','#b7ee72','#349a3a','#a4e467');
+    frill(p,0,-2,18,14,5,1,'#1b5a2c','#68c548','#b7ee72','#349a3a','#a4e467');
+  },
+  p=>{for(const [x,y] of [[-29,2],[29,2],[0,-2]]){
+    blob(p,x,y,12,12,'#6e1420','#e5412f','#ff8a6a','#b5232c');
+    p.oval('#f2603f',x,y,9,9);
+    for(const [a,b] of [[-5,-3],[5,-3],[-6,3],[6,3],[0,6],[0,-6]]){p.oval('#ffa65a',x+a,y+b,2,2);p.box('#fff0a8',x+a,y+b,1,1)}
+    p.oval('#ffe2b8',x,y,2,2);p.box('#ff8a6a',x-6,y-8,4,1);
+  }},
+  p=>{
+    const dollop=(x,y)=>{
+      blob(p,x,y+7,13,6,'#a8934a','#fff3c0','#ffffff','#e0cd86');
+      blob(p,x,y+1,9,5,'#a8934a','#fff7d2','#ffffff','#e6d490');
+      blob(p,x,y-5,5,4,'#a8934a','#fffbe4','#ffffff','#ecdc9c');
+      p.box('#a8934a',x,y-11,2,2);p.box('#fffbe4',x,y-10,1,1);p.box('#a8934a',x-1,y-9,4,1);
+    };
+    dollop(-29,3);dollop(29,3);dollop(0,0);
+  }
+];
+
+/* ---------- shop 7 icons ---------- */
+const ICON7=[null,
+  p=>PATCH[1](p,0,0,43,16,11),
+  p=>{for(const [x,y] of [[-25,3],[25,3],[0,-2]]){
+    blob(p,x,y,15,9,'#3a1810','#8a4224','#b2623a','#5e2a16');
+    p.oval('#d8606c',x,y+1,10,5);p.oval('#e8808a',x-1,y,9,4);p.box('#f7a7a8',x-6,y-2,6,1);
+    for(let i=-10;i<=8;i+=6){p.box('#2a100a',x+i,y-7,1,2);p.box('#2a100a',x+i+1,y-5,1,2);p.box('#2a100a',x+i+2,y-3,1,2)}
+  }},
+  p=>PATCH[3](p,0,0,40,14,5),
+  p=>PATCH[4](p,0,0,42,16,7),
+  p=>{
+    PATCH[5](p,-9,1,30,15,4);
+    p.poly(ink,23,-12,36,-10,33,-3,22,-4);p.poly('#e8b04a',24,-11,35,-9,32,-4,23,-5);p.box('#fff0b0',25,-10,7,1);
+    p.oval(ink,32,10,9,6);p.oval('#8cc23e',32,10,8,5);p.oval('#d8f08a',32,9,6,3);p.box('#f6f6c0',26,9,12,1);
+  },
+  p=>PATCH[6](p,0,0,40,14,3)
+];
+
+/* ---------- shop 6/7 dishes ---------- */
+function bowl(p,layers,target){
+  const {box,oval}=p,cx=68,cy=47,ids=clean(layers),brown=target===1;
+  oval(teal,70,104,52,5);
+  box(ink,cx-21,cy+47,43,9);box('#a8431f',cx-20,cy+47,41,8);box('#d9642f',cx-20,cy+47,26,4);
+  lower(p,ink,cx,cy,61,52);lower(p,'#a8431f',cx,cy,59,50);lower(p,'#d9642f',cx-2,cy,56,46);lower(p,'#ee8a45',cx-8,cy,44,34);
+  for(const [j0,c,h] of [[22,'#fff5de',3],[29,'#1a928b',3]]){
+    for(let j=j0;j<j0+h;j++){
+      const s=Math.round(59*Math.sqrt(1-(j/50.3)**2))-3;
+      if(c==='#fff5de')box(c,cx-s,cy+j,s*2+1,1);
+      else for(let x=-s;x<=s;x+=8)box(c,cx+x,cy+j,4,1);
+    }
+  }
+  oval(ink,cx,cy,62,31);oval('#fff5de',cx,cy,60,29);oval('#cdbb98',cx,cy+1,57,26);oval('#8a7550',cx,cy+2,55,24);
+  const R=brown?{d:'#9c6c38',m:'#c08e52',l:'#e6c488',g:'#6a4220'}:{d:'#d6cdb8',m:'#f1eadb',l:'#fffdf4',g:'#bcb094'};
+  oval(R.d,cx,cy+1,53,23);oval(R.m,cx-1,cy-1,51,21);oval(R.l,cx-6,cy-6,34,11);
+  const r=rng(9+target);
+  for(let i=0;i<(brown?170:120);i++){
+    const t=r()*Math.PI*2,u=Math.sqrt(r()),x=Math.round(cx+Math.cos(t)*u*48),y=Math.round(cy+Math.sin(t)*u*19);
+    box(R.g,x,y+1,3,1);box(R.l,x,y,3,1);
+    if(brown&&i%3===0)box(R.g,x+1,y,1,1);
+  }
+  const n=ids.length;
+  if(!n)return;
+  const pr=[0,40,30,24,21,18,16,15,14,13,13,12,12][n],pry=Math.round(pr*.5);
+  const ring=(m,a,b,st)=>Array.from({length:m},(_,i)=>{const t=st+i*Math.PI*2/m;return[Math.round(Math.cos(t)*a),Math.round(Math.sin(t)*b)]});
+  const outer=n===1?1:n<=6?n:Math.ceil(n*2/3),inner=n-outer;
+  const a=Math.max(0,48-pr),b=Math.max(0,19-pry);
+  let slots=outer===1?[[0,0]]:ring(outer,a,b,outer===2?Math.PI:outer%2?-Math.PI/2:-Math.PI/2+Math.PI/outer);
+  if(inner)slots=slots.concat(inner===1?[[0,0]]:ring(inner,a*.45,b*.45,-Math.PI/2+Math.PI/inner));
+  ids.map((id,i)=>({id,i,x:cx+slots[i][0],y:cy-3+slots[i][1]})).sort((u,v)=>u.y-v.y||u.i-v.i)
+    .forEach(({id,i,x,y})=>PATCH[id](p,x,y,pr,pry,id*977+i*31));
+}
+
+/* ---------- shop 8 ---------- */
+function bacon(p,x,y,r,k,h=Math.max(5,Math.round(r*.33)+1)){
+  for(let j=0;j<k;j++){
+    const yy=Math.round(y+(j-(k-1)/2)*(h+2)-h/2),sh=j%2?2:-2;
+    strip(p,{x0:x-r+sh,x1:x+r+sh,y:yy,h,amp:1.2,fr:.4,ph:j*2+x,e:'#5a1d14',f:'#cf4a30',l:'#f08a62',d:'#9a2c1c',amp2:1.2});
+    for(let i=x-r+sh+3;i<x+r+sh-3;i+=6)p.box('#f7d2ae',i,yy+Math.round(h/2)+wob(i,1.2,.4,j*2+x),4,1);
+  }
+}
+function sausage(p,x,y,r,k,ry=Math.max(4,Math.round(r*.3))){
+  for(let j=0;j<k;j++){
+    const yy=Math.round(y+(j-(k-1)/2)*(ry*2+2)),sh=j%2?2:-2;
+    blob(p,x+sh,yy,r,ry,'#4a1d12','#b8562e','#e48a54','#8a3a1e');
+    p.box('#f0a870',x+sh-r+4,yy-ry+2,r*2-8,1);
+    for(let i=x+sh-r+6;i<x+sh+r-3;i+=8)p.box('#6a2c14',i,yy-ry+3,1,ry-1);
+    p.box('#4a1d12',x+sh+r,yy-1,1,3);p.box('#4a1d12',x+sh-r-1,yy-1,1,3);
+  }
+}
+function toast(p,x,y,r,butter){
+  const h=Math.round(r*1.6),top=y-Math.round(h/2),lo=Math.round(r*.55);
+  const shape=(c,i)=>{
+    p.box(c,x-r+i,top+lo,r*2+1-i*2,h-lo-i);
+    p.oval(c,x-Math.round(r*.5),top+lo,Math.round(r*.5)+1-i,lo-i);
+    p.oval(c,x+Math.round(r*.5),top+lo,Math.round(r*.5)+1-i,lo-i);
+  };
+  shape(ink,0);shape('#a8651f',1);shape('#f0b860',3);
+  p.box('#f9d58a',x-r+4,top+lo+1,r*2-7,Math.max(2,Math.round(h*.3)));
+  p.box('#d99a42',x-r+4,y+Math.round(h*.18),r*2-7,2);p.box('#d99a42',x-2,top+lo+3,5,1);
+  for(const [a,b] of [[-.5,-.15],[.3,.25],[.1,-.3]])p.box('#c07a2c',x+Math.round(a*r),y+Math.round(b*r),2,1);
+  if(butter){p.box('#9a7314',x-3,y-3,8,6);p.box('#ffe88a',x-3,y-3,7,5);p.box('#fffbd0',x-3,y-3,4,1);p.box('#e7bc3a',x-1,y,5,1)}
+}
+function hash(p,x,y,r){
+  const w=r*2,h=Math.round(r*1.35);
+  slab(p,x-r,y-Math.round(h/2),w,h,'#6a3a10','#e8a53a','#ffd878','#b9701c');
+  const q=rng(x*7+y*3+r);
+  for(let i=0;i<r*2;i++){
+    const a=x-r+3+Math.floor(q()*(w-7)),b=y-Math.round(h/2)+2+Math.floor(q()*(h-5));
+    p.box(i%3?'#ffd060':'#a8601a',a,b,3,1);
+    if(i%4===0)p.box('#c98428',a+1,b+1,2,1);
+  }
+  p.box('#6a3a10',x-r+1,y+Math.round(h/2)-2,w-2,1);
+}
+function pancakes(p,x,y,r){
+  const k=r>=11?3:2,ry=Math.max(3,Math.round(r*.35)),th=Math.max(3,Math.round(r*.3));
+  for(let i=0;i<k;i++){
+    const yy=y+Math.round((k-1)*th/2)-i*th;
+    p.oval('#5c3412',x,yy+2,r,ry);p.oval('#c47f2c',x,yy+1,r-1,ry);
+    p.oval('#e8a95a',x,yy,r,ry);p.oval('#f4c878',x-1,yy-1,r-2,Math.max(ry-1,1));
+  }
+  const ty=y-Math.round((k-1)*th/2);
+  p.oval('#7a2a10',x,ty+1,Math.round(r*.78),Math.round(ry*.8));
+  p.oval('#b4481a',x,ty,Math.round(r*.74),Math.round(ry*.7));
+  p.box('#f08a3a',x-Math.round(r*.4),ty-Math.round(ry*.4),Math.round(r*.4),1);
+  for(const a of [-.5,.1,.55]){
+    const px=x+Math.round(a*r);
+    p.box('#7a2a10',px,ty+ry-1,2,4);p.box('#b4481a',px,ty+ry-1,1,3);
+  }
+  p.box('#9a7314',x-2,ty-3,6,4);p.box('#ffe88a',x-2,ty-3,5,3);p.box('#fffbd0',x-2,ty-3,3,1);
+}
+const berry=(p,a,b,rr)=>{
+  p.oval('#6e1420',a,b+1,rr,rr);p.oval('#e8303c',a,b,rr,rr);p.oval('#ff7a74',a-1,b-1,Math.max(rr-2,1),Math.max(rr-2,1));
+  p.box('#fff0a0',a-1,b+1,1,1);p.box('#fff0a0',a+1,b,1,1);
+  p.box('#2f8a3a',a-2,b-rr-1,5,2);p.box('#58c050',a-1,b-rr-1,2,1);
+};
+const banana=(p,a,b,rr)=>{
+  p.oval('#8a5a10',a,b,rr+1,rr+1);p.oval('#ffd84a',a,b,rr,rr);p.oval('#fff09a',a,b,Math.max(rr-2,1),Math.max(rr-2,1));
+  p.box('#d9a02a',a,b,1,1);
+};
+const blue=(p,a,b)=>{p.oval('#14183a',a,b,3,3);p.oval('#4a5cc8',a,b,2,2);p.box('#a8b4f4',a-1,b-1,1,1);p.box('#14183a',a,b,1,1)};
+const wedge=(p,a,b,rr)=>{
+  p.oval('#a8480c',a,b,rr+1,rr+1);p.oval('#ff9a1c',a,b,rr,rr);
+  for(let i=-rr+2;i<=rr-2;i+=3)p.box('#ffd070',a+i,b-1,1,rr-1);
+  p.oval('#ffb84a',a,b+rr-2,rr-2,1);
+};
+function fruit(p,x,y,r){
+  const s=Math.max(r*.45,4),big=r>=13,u=Math.round;
+  banana(p,u(x+r*.3),u(y-r*.28),u(s*.85));
+  if(big)wedge(p,u(x-r*.5),u(y-r*.2),u(s*.8));
+  berry(p,u(x-r*.2),u(y+r*.2),u(s*.8));
+  blue(p,u(x+r*.55),u(y+r*.3));blue(p,u(x+r*.15),u(y+r*.42));
+  if(big)blue(p,u(x-r*.7),u(y+r*.35));
+}
+const SIDE=[null,
+  (p,x,y,r)=>bacon(p,x,y,r,r>=13?2:1),
+  (p,x,y,r)=>sausage(p,x,y,r,r>=13?2:1),
+  (p,x,y,r)=>toast(p,x,y,r,true),
+  hash,pancakes,fruit
+];
+function scrambled(p,x,y,r){
+  const lumps=[[-.5,.1,.55,.45],[.45,.15,.58,.45],[0,-.3,.6,.4],[-.2,.35,.5,.35],[.6,-.15,.4,.35],[-.6,-.3,.35,.3]];
+  lumps.slice().sort((a,b)=>a[1]-b[1]).forEach(([a,b,c,d])=>{
+    blob(p,Math.round(x+a*r),Math.round(y+b*r),Math.round(c*r),Math.round(d*r),'#9a6414','#ffd84a','#fff4a8','#e3a420');
+  });
+  for(const [a,b] of [[-.6,-.1],[.1,-.35],[.5,.1],[-.2,.3],[.3,.4]]){
+    const px=Math.round(x+a*r),py=Math.round(y+b*r);
+    p.box('#fff8cc',px,py,2,1);p.box('#c98a14',px+2,py+2,2,1);
+  }
+  for(const [a,b] of [[-.3,.05],[.55,-.2],[.05,.38]])p.box('#3fa04a',Math.round(x+a*r),Math.round(y+b*r),2,1);
+}
+function sunny(p,x,y,r){
+  const u=Math.round,list=[[u(x-r*.3),u(y+r*.1),u(r*.72),u(r*.58)],[u(x+r*.35),u(y),u(r*.68),u(r*.6)],[x,u(y+r*.28),u(r*.78),u(r*.52)],[x,u(y-r*.22),u(r*.68),u(r*.48)]];
+  union(p,list,'#8d6a3a','#ffffff','#d8d0c0',null);
+  p.box('#e0c070',x-u(r*.7),y+u(r*.5),3,1);p.box('#e0c070',x+u(r*.55),y-u(r*.35),3,1);
+  const yr=Math.max(u(r*.38),3);
+  blob(p,x,u(y-r*.08),yr,yr,'#a8520c','#ffb11e','#ffe680','#e8820c');
+  p.box('#fff6c0',x-u(yr*.5),u(y-r*.08)-u(yr*.5),2,1);p.box('#fff6c0',x-u(yr*.5)-1,u(y-r*.08)-u(yr*.5)+1,1,1);
+}
+function plate8(p){
+  const {oval}=p;
+  oval(teal,70,64,64,45);
+  oval(ink,68,59,65,46);oval('#8fb8cc',68,59,64,45);oval('#f3fbff',68,58,63,44);oval('#cfe6f0',68,60,50,36);oval('#e8f5fb',68,59,49,34);
+}
+function breakfast(p,layers,target){
+  const ids=clean(layers),n=ids.length,sunnyUp=target===1;
+  plate8(p);
+  const r=[0,22,20,14,16,15,14,13,13,12,12,11,11][n],items=[];
+  let eggAt;
+  if(n<=3){
+    eggAt=[[40,44],[48,78]];
+    const ys=n===1?[62]:n===2?[44,78]:[34,60,86];
+    ids.forEach((id,i)=>items.push({id,x:93,y:ys[i],r}));
+  }else{
+    eggAt=[[54,65],[82,56]];
+    const a=52-r,b=38-Math.round(r*.7),st=-Math.PI/2+Math.PI/n;
+    ids.forEach((id,i)=>{const t=st+i*Math.PI*2/n;items.push({id,x:Math.round(68+Math.cos(t)*a),y:Math.round(60+Math.sin(t)*b),r})});
+  }
+  const egg=(sunnyUp?sunny:scrambled),er=n<=3?20:16;
+  const draws=items.map((it,i)=>({y:it.y,f:()=>SIDE[it.id](p,it.x,it.y,it.r)}));
+  draws.push({y:60,f:()=>eggAt.slice().sort((a,b)=>a[1]-b[1]).forEach(([x,y])=>egg(p,x,y,er))});
+  draws.sort((a,b)=>a.y-b.y).forEach(d=>d.f());
+}
+const ICON8=[null,
+  p=>bacon(p,0,0,43,3,9),
+  p=>sausage(p,0,0,40,3,5),
+  p=>{toast(p,-24,0,17,true);toast(p,24,0,17,false)},
+  p=>{hash(p,-23,3,19);hash(p,24,-1,19);hash(p,2,5,19)},
+  p=>{pancakes(p,-23,-2,19);pancakes(p,24,1,19)},
+  p=>{wedge(p,-33,-3,9);banana(p,-14,-6,8);banana(p,6,2,7);berry(p,24,-3,7);berry(p,36,5,5);blue(p,-24,9);blue(p,-6,10);blue(p,14,-9);blue(p,28,12);berry(p,-2,-3,6)}
+];
+
+function icon(p,shop,id){
+  const t=shop===6?ICON6:shop===7?ICON7:shop===8?ICON8:null;
+  if(t&&t[id])t[id](p);
+}
+function dish(p,shop,layers,target){
+  if(shop===6)sandwich(p,layers,target);
+  else if(shop===7)bowl(p,layers,target);
+  else if(shop===8)breakfast(p,layers,target);
+}
+return {icon,dish};
+})();
+function roadIcon(p,shop,id){roadFoodKit.icon(p,shop,id)}
+function roadDish(p,shop,layers,target){roadFoodKit.dish(p,shop,layers,target)}
 const nightKit=(()=>{
 const ink='#17223b';
 const clean=(table,list)=>{const used={};return list.filter(id=>table[id]&&(used[id]=(used[id]||0)+1)<=2)};
@@ -1341,7 +2189,7 @@ function nightIcon(p,shop,id){nightKit.icon(p,shop,id)}
 function nightDish(p,shop,dishes,target){nightKit.dish(p,shop,dishes,target)}
 function coast(phase) {
   const {box,oval,poly}=painter($('.sea'));
-  const night=shop>=PIZZA;
+  const night=currentRegion()===1;
   const [sky,haze,foam,sea,deep,rock,cloud] = night?[
     ['#483872','#f49682','#ffdc9f','#58578e','#293568','#473164','#b55b80'],
     ['#232d62','#985285','#ffcca4','#364679','#1b2957','#352b59','#583d71'],
@@ -1426,6 +2274,29 @@ function coast(phase) {
       }
     }
   }
+  if(shop>=DELI){
+    const tower=phase===2?'#21335c':'#376087',side=phase===2?'#362e54':'#527799';
+    for(let i=0;i<25;i++){
+      const x=i*19-4,y=26+(i*13+shop*7)%29;
+      box(side,x,y,17,68-y);box(tower,x+11,y,6,68-y);
+      if(i%3===1){box(tower,x+4,y-5,8,5);box(tower,x+7,y-12,2,8)}
+      for(let j=y+4;j<65;j+=6)for(let a=2;a<=9;a+=4)box(phase&&((j+i+a)%3)?'#ffe289':'#95cce3',x+a,j,2,3);
+    }
+    for(const x of [32,386]){
+      for(let i=-58;i<=58;i++){
+        const y=18+Math.round(34*(1-(1-Math.abs(i)/58)**2));
+        if(i%7===0)box('#802b46',x+i,y,1,62-y);
+        box('#f65f50',x+i,y,1,2);
+      }
+      for(const d of [-6,5]){
+        box('#79294b',x+d,13,5,64);box('#ec4648',x+d,13,3,61);box('#ffb698',x+d,13,1,61);
+        box('#ffdf82',x+d,12,4,2);
+      }
+      for(let y=18;y<60;y+=13)box('#de4946',x-4,y,12,4);
+    }
+    box('#722e4a',0,62,448,6);box('#ff8871',0,62,448,2);
+    for(let i=0;i<448;i+=17)box('#ffe57f',i,60,2,2);
+  }
   if(phase===2&&perks[2]){
     for(const [x,y,c] of [[53,27,'#ffd569'],[419,36,'#9dffec'],[159,22,'#ff9bc1']]){
       for(let i=0;i<14;i++)for(const r of [12,15,19]){
@@ -1450,7 +2321,7 @@ function coast(phase) {
       poly(shade,x,y,x+d*8,y+2,x+d*16,y+15,x+d*16,y+29,x+d*10,y+20,x+d*8,y+12,x+d*6,y+18);
     }
   }
-  palm(14,21,1);palm(446,17,-1);
+  if(shop<DELI){palm(14,21,1);palm(446,17,-1)}
   for(const x of [0,379]){
     for(let j=0;j<4;j++){
       const a=x+j*22;
@@ -1478,8 +2349,8 @@ function yacht(){
   poly('#ffe1a0',24,6,24,20,36,20);poly('#e9535f',3,21,43,21,36,25,9,25);
   box(ink,7,24,31,1);box('#ecfff9',0,25,42,1);
 }
-function guest(id,mood){
-  const {box,oval,poly}=painter($('#pet'));
+function guest(id,mood,canvas=$('#pet')){
+  const {box,oval,poly}=painter(canvas);
   const [fur,shade,patch,cloth,trim] = [
     ['#ffbb55','#dd7435','#fff4ce','#137cb1','#fff6da'],
     ['#424765','#2b2b48','#fff4dc','#ea4c58','#fad558'],
@@ -1805,7 +2676,8 @@ function sign(p,type,x,y,scale){
   if(type===0)burger(p,0,11,[3,4,1],false);
   if(type===1)drink(p,[1,3],0);
   if(type===2)chilled(p,[3,1,6],false);
-  if(type>=PIZZA)nightDish(p,type,type===PIZZA?[[1,3],[2,5]]:type===RAMEN?[[1,2,3,4],[]]:[[1,3,2,5],[]],0);
+  if(type>=DELI)roadDish(p,type,[1,3,4,5],type===DINER?1:0);
+  else if(type>=PIZZA)nightDish(p,type,type===PIZZA?[[1,3],[2,5]]:type===RAMEN?[[1,2,3,4],[]]:[[1,3,2,5],[]],0);
   p.g.restore();
 }
 function souvenir(canvas,i){
@@ -1843,12 +2715,13 @@ function lights(){
   }
 }
 function landscape(region){
+  $('#island').setAttribute('aria-label',shops.slice(region*3,region*3+3).map(s=>s.name).join(', '));
   const p=painter($('#island')),{box,oval,poly}=p;
   const end=region===1||progress()===lessons.length;
   box(end?'#322b5e':'#61c9f6',0,0,336,93);
   for(let j=0;j<4;j++)box((end?['#845180','#ce7b8b','#f8a966','#ffdb72']:['#72d7fb','#9be5fa','#b3eff9','#d8fbfc'])[j],0,11+j*7,336,8);
   oval('#fff9bc',270,19,12,12);
-  if(region){
+  if(region===1){
     oval('#483664',266,15,10,10);
     for(let k=0;k<30;k++)box('#fff2b3',k*87%336,2+k*7%14,2,1);
   }
@@ -1879,7 +2752,7 @@ function landscape(region){
         poly('#1b8664',a+4*d,b,a+4*d+s*9,b-2,a+4*d+s*14,b+8,a+4*d+s*8,b+4,a+4*d+s*6,b+9);
       }
     }
-    const color=open?['#e64b50','#1d9689','#c75da3','#d4404b','#3377a8','#704ca5'][type]:'#697088';
+    const color=open?['#e64b50','#1d9689','#c75da3','#d4404b','#3377a8','#704ca5','#237551','#bb344d','#2475ab'][type]:'#697088';
     box(ink,x-23,33,46,31);box(open?'#f9d692':'#9098a2',x-21,36,42,26);
     box('#364259',x-17,43,34,12);box(open?'#fff6cc':'#657584',x-15,44,30,10);
     box(color,x-25,55,50,6);box(ink,x-25,54,50,2);box('#ffedac',x-21,58,42,1);
@@ -1926,7 +2799,8 @@ const bins=food.map((_,i)=>{
 function counter(index){
   if(shop===index)return;
   shop=index;game.dataset.shop=index;
-  game.classList.toggle('night',shop>=PIZZA);
+  game.classList.toggle('night',currentRegion()===1);
+  game.classList.toggle('road',shop>=DELI);
   $('.stations').hidden=shop!==0;$('#vessel').hidden=shop===0;
   choiceButtons.forEach((b,i)=>b.textContent=shops[shop].choices[i]);
   bins.forEach((button,i)=>{
@@ -1938,6 +2812,7 @@ function counter(index){
     p.g.save();p.g.translate(47,shop?19:25);
     if(!shop)topping(p,i+1,0,0);
     else if(shop===1)cafeIcon(p,i+1);
+    else if(shop>=DELI)roadIcon(p,shop,i+1);
     else if(shop>=PIZZA)nightIcon(p,shop,i+1);
     else if(i<4)scoop(p,i+1,0,0,16);
     else if(i===4)sprinkles(p,0,0,32);
@@ -1949,13 +2824,13 @@ let day,shop,date,deck,pos,points,streak,longest,answers,timed,study,started,sta
 let dishes,target,log,assisted,mistake,lastPhrase,talking,badReply,rightButton;
 let remaining,since,frame,transition,lastSecond,limit;
 let mapRegion;
-function currentRegion(){return shop>=PIZZA?1:0}
+function currentRegion(){return Math.floor(shop/3)}
 function divided(){return shop===0||shop===PIZZA}
 function banner(){
   const label=study?'복습':day<0?'특선':`${day+1}일차`;
   $('#location').innerHTML=`<b>${label}</b>${shops[shop].name}`;
-  $('#mission').textContent=study?'뜻을 보지 않고 맞히면 복습 끝':day<0?'오늘의 특선 · 여섯 가게가 한꺼번에':`${themes[day]}  ·  ${day%span<2?`8명을 받으면 ${shops[shopOf(day+1)].name} 영업 가능`:`${day+1} / ${lessons.length}일`}`;
-  $('#ferry').textContent=regions[1-currentRegion()];
+  $('#mission').textContent=study?'뜻을 보지 않고 맞히면 복습 끝':day<0?'오늘의 특선 · 가게를 옮겨 가며 8명 받기':`${themes[day]}  ·  ${day%span<2?`8명을 받으면 ${shops[shopOf(day+1)].name} 영업 가능`:`${day+1} / ${lessons.length}일`}`;
+  $('#ferry').textContent=shop>=DELI?'손님 모드':regions[currentRegion()+1];
   $('#pending').textContent=missed().length||'';
 }
 function applyPerks(){
@@ -2026,7 +2901,7 @@ function tally(){
 function info(){
   mode.textContent=started||study?'게임 방법':timed?'시간 없이 연습':`${limit/1000}초 도전`;
   if(talking){
-    message.textContent=badReply?deck[pos].talk[6]:'손님에게 할 말을 고르세요. 대답을 들은 뒤 주문을 만드세요.';
+    message.textContent=badReply?deck[pos].talk[6]:shop===BOWL?'메뉴판 · 과카몰리 추가 $1. 손님에게 할 말을 고르세요.':'손님에게 할 말을 고르세요. 대답을 들은 뒤 주문을 만드세요.';
   }else if(mistake){
     const list=$('#repairs');
     message.innerHTML=list.hidden?'<b>주문과 같아요!</b> 이제 건네세요.':
@@ -2041,6 +2916,7 @@ function info(){
   }else{
     if(shop===SKEWER)message.innerHTML='<b>왼쪽부터</b> 차례대로 꽂으세요. 순서를 바꾸려면 되돌리기를 누르세요.';
     else if(shop===PIZZA)message.innerHTML=`지금은 <b>${target?'오른쪽':'왼쪽'}</b>에 올려요. 양쪽은 한쪽씩 눌러 주세요.`;
+    else if(shop===BOWL)message.innerHTML='고기를 한 번씩 고르면 <b>반반</b>이에요. Guac은 과카몰리예요.';
     else if(deck[pos].order[6])message.innerHTML='먼저 고른 맛이 <b>아래</b>로 가요. 위아래 순서를 확인하세요.';
     else if(lastPhrase)message.innerHTML=lastPhrase;
     else message.innerHTML='같은 재료를 <b>두 번 누르면 두 배</b>, 세 번 누르면 빠져요.';
@@ -2076,6 +2952,10 @@ function showMeaning(visible){
   meaning.hidden=!visible;
   const {talk,order}=deck[pos];
   meaning.textContent=talking?talk[1]:order[1];
+  if(!talking&&talk&&shop>=DELI){
+    $('#answer').innerHTML=`<span>${names[deck[pos].id]}: ${talk[visible?1:0]}</span>${visible?'나':'You'}: ${talk[visible?3:2]}`;
+    $('#answer').lang=visible?'ko':'en';
+  }
   if(talking)replyButtons.forEach((b,i)=>{
     const n=i===rightButton?2:4;
     b.innerHTML=`<kbd aria-hidden="true">${i+1}</kbd><span lang="en">${talk[n]}${visible?`<small lang="ko">${talk[n+1]}</small>`:''}</span>`;
@@ -2093,7 +2973,7 @@ function reply(i){
   }
   talking=false;game.classList.remove('talking');game.classList.add('exchange');
   $('#talk').hidden=true;$('#answer').hidden=false;
-  $('#answer').textContent='You: '+talk[2];
+  if(shop<DELI){$('#answer').textContent='You: '+talk[2];$('#answer').lang='en'}
   $('#ticket').textContent='주문 '+(pos+1);
   speech.textContent=order[0];
   guest(id,'happy');showMeaning(false);resumeTime();
@@ -2121,9 +3001,10 @@ function paint(){
     label.classList.toggle('halves',shop===PIZZA);
     if(shop===PIZZA){
       label.innerHTML=dishes.map((half,i)=>`<span><b>${i?'오른쪽':'왼쪽'}</b> ${describe(half)||'치즈'}</span>`).join('');
-    }else label.textContent=describe(dishes[0])||['','빈 잔','맛을 골라 주세요','','면 + 국물','왼쪽부터 꽂기'][shop];
+    }else label.textContent=describe(dishes[0])||['','빈 잔','맛을 골라 주세요','','면 + 국물','왼쪽부터 꽂기','속을 채워 주세요','토핑을 골라 주세요','달걀 두 개'][shop];
     const p=painter($('#vessel canvas'));
-    if(shop>=PIZZA)nightDish(p,shop,dishes,target);
+    if(shop>=DELI)roadDish(p,shop,dishes[0],target);
+    else if(shop>=PIZZA)nightDish(p,shop,dishes,target);
     else if(shop===1)drink(p,dishes[0],target);
     else chilled(p,dishes[0],target);
   }else stations.forEach((button,j)=>{
@@ -2287,13 +3168,13 @@ function finish(){
     profile.stars[day]=Math.max(profile.stars[day],stars);
     destination=nextShift();
     finale=newlyOpen&&progress()===lessons.length;
-    const unlock=destination<0?'24일 영업을 모두 마쳤어요. 내일은 새로운 특선 주문이 찾아와요!':
+    const unlock=destination<0?`${lessons.length}일 영업을 모두 마쳤어요. 손님 모드에서 직접 주문해 보세요!`:
       `${(day+1)%span===0?regions[regionOf(day)]+' 완주! ':''}다음 영업 · ${destination+1}일차 ${shops[shopOf(destination)].name}${newlyOpen&&progress()===3?' · 오늘의 특선도 열렸어요!':''}`;
     reward=`<span class="stars">${rating(stars)}</span>　${unlock}`;
   }else reward='같은 주문을 다시 받거나 시간 없이 연습해 보세요.';
   save();banner();
   report.classList.toggle('dialog-end',finale);
-  $('#headline').textContent=!complete?'영업시간 종료':study?'복습 완료!':finale?'해변과 야시장, 모두 완주!':!weak.length?'완벽한 영업!':'오늘 영업 끝!';
+  $('#headline').textContent=!complete?'영업시간 종료':study?'복습 완료!':finale?'해변, 야시장, 미국편 모두 완주!':!weak.length?'완벽한 영업!':'오늘 영업 끝!';
   $('#total').textContent=study?`${pos} / ${deck.length}명`:`${pos} / ${deck.length}명 · +$${points}`;
   $('#best').textContent=longest?'최고 '+longest+'연속 성공':'';
   $('#newBest').innerHTML=reward;
@@ -2334,7 +3215,7 @@ function mapPage(body){
   body.innerHTML=`<div class="route">${regions.map((name,i)=>`<button aria-pressed="${i===mapRegion}">${name} <span>${frontier(i)-span*i} / ${span}일</span></button>`).join('')}</div>
     <div class="barline"><strong>${completed} / ${lessons.length}일 완료</strong><span class="stars">★ ${total} / ${lessons.length*3}</span></div>
     <div class="itinerary"></div>
-    <button class="action festival" id="special" ${completed<3?'disabled':''}>${completed<3?'어느 지역이든 3일을 마치면 특선이 열려요':`오늘의 특선 · 여섯 가게에서 8명${profile.date===today()?' · 최고 $'+profile.record:''}`}</button>
+    <button class="action festival" id="special" ${completed<3?'disabled':''}>${completed<3?'어느 지역이든 3일을 마치면 특선이 열려요':`오늘의 특선 · 가게 8곳에서 한 명씩${profile.date===today()?' · 최고 $'+profile.record:''}`}</button>
     <p>한 판에 8명을 받으면 별 1개, 그중 6명 이상을 도움 없이 맞히면 2개. 시간 안에 8명 모두 한 번에 맞히면 3개예요.</p>`;
   body.querySelectorAll('.route button').forEach((b,i)=>b.onclick=()=>{mapRegion=i;page(0)});
   const grid=body.querySelector('.itinerary');
@@ -2352,7 +3233,7 @@ function mapPage(body){
   $('#special').onclick=()=>travel(-1);
 }
 function upgrades(body){
-  body.innerHTML='<p>영업으로 번 게임 속 돈으로 장만하세요. 여섯 가게 모두에 적용돼요.</p>';
+  body.innerHTML='<p>영업으로 번 게임 속 돈으로 장만하세요. 아홉 가게 모두에 적용돼요.</p>';
   equipment.forEach(([name,cost,desc],i)=>{
     const row=document.createElement('div');row.className='equipment';
     const owned=profile.owned[i];
@@ -2394,9 +3275,10 @@ function notebook(body){
 function page(tab){
   $('#balance').textContent=`보유 $${profile.coins}`;
   tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
-  $('.waterfront').hidden=tab===2;
-  if(tab!==2)landscape(mapRegion);
+  $('.waterfront').hidden=tab>=2;
+  if(tab<2)landscape(mapRegion);
   const body=$('#chartBody');body.replaceChildren();
+  if(tab===3){customer(body);atlas.scrollTop=0;return}
   [mapPage,upgrades,notebook][tab](body);
   if(started&&state==='chart'&&tab!==1){
     body.insertAdjacentHTML('afterbegin','<p class="brief">다른 영업이나 복습을 시작하면 지금 판의 매출은 저장되지 않아요.</p>');
@@ -2425,7 +3307,7 @@ choiceButtons.forEach((button,j)=>button.onclick=()=>select(j));
 replyButtons.forEach((button,i)=>button.onclick=()=>reply(i));
 tabs.forEach((button,i)=>button.onclick=()=>page(i));
 $('#chartBtn').onclick=()=>openChart(0);
-$('#ferry').onclick=()=>openChart(0,1-currentRegion());
+$('#ferry').onclick=()=>shop>=DELI?openChart(3):openChart(0,currentRegion()+1);
 $('#bookBtn').onclick=()=>openChart(2);
 $('#fromReport').onclick=()=>openChart(1);
 $('#back').onclick=leaveChart;
@@ -2444,7 +3326,12 @@ document.addEventListener('click',e=>{
   if(e.detail&&e.target.closest('button')===document.activeElement)document.activeElement.blur();
 },true);
 document.addEventListener('keydown',e=>{
-  if(e.altKey||e.ctrlKey||e.metaKey||state!=='play')return;
+  if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(atlas.open&&/^[12]$/.test(e.key)&&!(e.target instanceof HTMLSelectElement)){
+    if(!e.repeat)atlas.querySelectorAll('.roleScene .reply')[Number(e.key)-1]?.click();
+    return;
+  }
+  if(state!=='play')return;
   if(e.target instanceof HTMLButtonElement&&(e.key==='Enter'||e.key===' '))return;
   const act={Enter:give,' ':()=>select(1-target),Backspace:undo,Escape:pause,KeyH:useHint};
   const fn=talking&&/^[12]$/.test(e.key)?()=>reply(Number(e.key)-1):/^[1-6]$/.test(e.key)?()=>add(Number(e.key)-1):act[e.key]||act[e.code];
@@ -2488,8 +3375,10 @@ music.onclick=()=>{
   music.setAttribute('aria-label',music.title);
   playMusic();
 };
-if(location.search==='?night')profile.region=1;
+const entry=['?beach','?night','?usa'].indexOf(location.search);
+if(entry>=0)profile.region=entry;
 explore();
+if(location.search==='?order')openChart(3);
 </script>
 </body>
 </html>

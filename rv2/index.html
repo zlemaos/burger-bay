@@ -1,0 +1,2495 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#112644">
+<meta name="description" content="바닷가 버거부터 야시장 반반 피자까지. 손님과 영어로 대화하고 주문을 완성하는 24일간의 섬 여행.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23112644'/%3E%3Cpath fill='%23ffc64c' d='M4 14Q4 5 16 5T28 14ZM4 22H28Q28 27 22 27H10Q4 27 4 22'/%3E%3Cpath stroke='%2378f3a5' stroke-width='3' d='M3 16H29'/%3E%3Cpath stroke='%23ec6651' stroke-width='3' d='M4 20H28'/%3E%3C/svg%3E">
+<title>버거베이 RV2 · 해변과 야시장</title>
+<style>
+:root{--ink:#10213e;--deep:#09162d;--gold:#ffdb53;--mint:#78f3d1;--paper:#fff;--muted:#b9cfe8;--edge:#07162d;--face:"Segoe UI","Malgun Gothic",sans-serif;color-scheme:dark}
+*{box-sizing:border-box}
+html{background:#091629}
+body{min-height:100vh;min-height:100svh;display:flex;align-items:center;justify-content:center;padding:16px;margin:0;font:600 16px/1.4 var(--face);color:white;background:radial-gradient(ellipse at 50% 40%,#173a50,transparent 72%);word-break:keep-all}
+button{font:inherit;color:inherit;appearance:none;background:none;border:0;border-radius:10px;cursor:pointer;touch-action:manipulation;padding:0;-webkit-tap-highlight-color:transparent}
+button:focus-visible{outline:3px solid #ff6578;outline-offset:3px;z-index:4}
+button:disabled{cursor:default}
+button:active:not(:disabled){transform:translateY(2px)}
+svg{width:22px;height:22px;vertical-align:middle;fill:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.1}
+canvas{display:block;image-rendering:pixelated;pointer-events:none}
+[hidden]{display:none!important}
+strong,b{font-weight:850}
+.game{width:min(1060px,100%);background:var(--ink);border:3px solid var(--edge);border-radius:21px;box-shadow:0 5px 0 #061023,0 22px 66px #020b1e80,0 0 0 1px #3a5777;overflow:hidden;user-select:none}
+.hud,.brand,.stats,.money,.clock,.done,.tools,.msg,.quoteHead,.kitchen,.acts,.foot,.action,.smallBtn,.summary,.row,.endActions{display:flex;align-items:center}
+.hud{min-height:68px;padding:6px 20px;gap:28px;background:#112644;box-shadow:inset 0 3px #30466a}
+.brand{font:italic 1000 29px/.94 "Arial Black","Segoe UI",sans-serif;letter-spacing:-1.7px;gap:10px;text-shadow:0 3px #080f2a;white-space:nowrap;margin-right:auto}
+.brand b{color:var(--gold);font-weight:1000}
+#logo{width:59px}
+.stats{gap:30px;font-weight:850;font-size:22px;line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums}
+.stats>div{gap:7px}
+.stats svg{color:#95cfec;width:24px;height:24px}
+.done small{font-size:15px;color:var(--muted)}
+.money{color:var(--gold);min-width:75px}
+.coin{display:inline-block;width:21px;height:23px;border:2px solid #ffaf26;box-shadow:inset 2px 2px #fff2a2,inset -3px -3px #e78c1f,0 2px #432616;background:var(--gold);border-radius:50%;transform:rotate(16deg);position:relative}
+.coin:after{content:"";position:absolute;inset:4px 6px;background:#e58a22;border-radius:2px}
+.clock{min-width:88px}
+.clock.urgent,.clock.urgent svg{color:#ff8795}
+.tools{gap:9px}
+.square{width:40px;height:40px;display:grid;place-items:center;border:1px solid #486180;box-shadow:0 3px 0 #091735;background:#213b5c}
+#music[aria-pressed=true]{color:var(--gold)}
+#music[aria-pressed=true] .mute{display:none}
+.timeTrack{height:6px;background:#071b32}
+#bar{height:100%;transform-origin:left;background:#4ce8c2;box-shadow:inset 0 2px #aeffe9}
+#bar.low{background:#ff6977;box-shadow:inset 0 2px #ffa48c}
+.view{position:relative;isolation:isolate;display:flex;align-items:center;min-height:clamp(232px,32vh,270px);padding:38px 10% 24px 35%;background:#42beea;overflow:clip}
+.sea,.sparkle{position:absolute;inset:0;width:100%;height:100%;z-index:-4}
+.sparkle{animation:glitter 1.8s steps(3) infinite alternate;z-index:-3}
+@keyframes glitter{from{opacity:.15}to{opacity:1}}
+#boat{position:absolute;left:6%;bottom:24%;width:8%;z-index:-2;animation:sail 65s linear infinite}
+@keyframes sail{from{transform:translateX(0)}to{transform:translateX(1250%)}}
+.awning{position:absolute;top:0;left:-4px;right:-4px;height:22px;border-bottom:3px solid #793144;box-shadow:0 5px #0d395041,inset 0 -5px #84163534,inset 0 4px #faebe850;background:repeating-linear-gradient(to right,#e34454 0 5%,#fff 5% 10%);z-index:2}
+.awning:before{content:"";display:block;position:absolute;inset:0 0 -7px;background:repeating-linear-gradient(to right,transparent 0 calc(5% - 4px),#591e3a52 calc(5% - 4px) 5%)}
+.visitor{width:27%;height:calc(100% - 22px);position:absolute;bottom:-1px;left:7%;display:flex;align-items:end;justify-content:center;transform-origin:center bottom}
+#pet{width:100%;height:100%;object-fit:contain;object-position:center bottom;animation:bob 2.5s steps(4,end) infinite;transform-origin:bottom}
+@keyframes bob{0%,65%,100%{transform:scaleY(1)}35%{transform:scaleY(.977)}}
+.arrival{animation:enter .35s cubic-bezier(.15,.85,.31,1.25)}
+@keyframes enter{from{transform:translate(-35%,30%);opacity:.3}to{transform:none;opacity:1}}
+.bubble{background:white;color:var(--ink);border:3px solid var(--ink);box-shadow:0 6px 0 #1121397d;border-radius:21px;padding:14px 24px 19px;width:100%;position:relative}
+.bubble:before,.bubble:after{content:"";position:absolute;right:100%;top:52%;width:28px;height:26px;background:var(--ink);clip-path:polygon(0 26%,100% 0,100% 100%)}
+.bubble:after{background:#fff;margin-right:-3px;width:24px;height:20px;margin-top:3px}
+.quoteHead{gap:12px;line-height:1.1;justify-content:space-between}
+#name{font-size:17px;font-weight:900;color:#08736d}
+#ticket{font-weight:800;font-size:14px;letter-spacing:0;color:#4a637c;margin-right:10px}
+#hint{font-size:14px;line-height:1.25;padding:7px 12px;background:#e6f2fb;border:1px solid #bdd2e1;color:#234668;white-space:nowrap}
+#hint[aria-pressed=true]{background:#154568;color:white}
+#speech{font-size:clamp(22px,2.45vw,29px);font-weight:750;line-height:1.23;letter-spacing:-.55px;margin:7px 0 0;text-wrap:pretty;word-break:normal}
+#meaning{font-size:16px;margin:10px 0 0;border-top:1px solid #c2dce0;padding-top:9px;line-height:1.5;color:#14534f}
+.mistake .bubble{box-shadow:0 5px #bd3246;border-color:#7f2238}
+.mistake .visitor{animation:no .29s ease-out}
+@keyframes no{20%,65%{transform:translateX(-6px)}45%,80%{transform:translateX(6px)}}
+#paid{position:absolute;bottom:35%;left:18%;font:1000 38px/1 "Arial Black","Segoe UI",sans-serif;color:#ffe069;-webkit-text-stroke:1px var(--ink);text-shadow:0 3px #56254a,0 5px #112743;animation:tip .8s ease-out both;pointer-events:none}
+@keyframes tip{0%{transform:scale(.4);opacity:.3}25%{transform:translateY(-22px) scale(1.15);opacity:1}100%{transform:translateY(-73px);opacity:0}}
+.happy .visitor{animation:jump .55s ease-out}
+@keyframes jump{10%{transform:scale(1.06,.9)}38%{transform:translateY(-9%) rotate(4deg)}75%{transform:scale(1.03,.96)}}
+.kitchen{position:relative;isolation:isolate;align-items:stretch;gap:1.5%;padding:19px 20px 17px 12px;border-top:5px solid #172d46;box-shadow:inset 0 4px #8ae7da,inset 0 9px #148a8e,inset 0 12px #17475f;background-color:#188894;background-image:conic-gradient(#ffffff0c 25%,#123c6715 0 50%,#ffffff0c 0 75%,#123c6715 0);background-size:36px 36px}
+.stations{display:grid;width:43%;grid-template-columns:56% 44%;align-items:stretch;position:relative;min-width:0}
+.station{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;min-width:0;gap:5px;padding:0 1px;color:#fff;position:relative}
+.dish{height:clamp(163px,23vh,202px);display:flex;align-items:end;justify-content:center;width:100%;position:relative}
+.dish canvas{width:100%;height:auto;max-height:100%;object-fit:contain;object-position:center bottom;transform-origin:50% 90%}
+.dest{border-radius:30px;box-shadow:0 3px #0a4053;border:2px solid var(--ink);padding:6px 16px;line-height:1.35;background:#173753;white-space:nowrap;min-width:97px}
+.station[aria-pressed=true] .dest{color:var(--ink);background:var(--gold);box-shadow:0 3px #92501e,inset 0 3px #fff49d}
+.station[aria-pressed=true] .dest:before{content:"";display:inline-block;border-left:8px solid;border-top:6px solid transparent;border-bottom:6px solid transparent;margin-right:7px}
+.ingredients{font-size:14px;font-weight:750;line-height:1.4;margin:4px auto 0;text-shadow:0 1px 2px #093d55;background:#0d495fbb;border-radius:6px;padding:3px 7px;max-width:98%;overflow-wrap:anywhere}
+.bounce{animation:drop .26s ease-out}
+@keyframes drop{from{transform:translateY(-9px) scaleY(1.04)}45%{transform:scale(1.06,.89)}76%{transform:scale(.99,1.04)}}
+.happy .dish canvas{animation:serve .74s ease-in both}
+@keyframes serve{0%{transform:none}16%{transform:scale(1.1,.92)}76%,100%{transform:translateY(-30%) scale(.69);opacity:0}}
+.prep{flex:1;min-width:0;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.bins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.bin{position:relative;height:clamp(89px,12.3vh,104px);background:#213f5c;box-shadow:inset 0 3px #547690,inset 0 -4px #112946,0 3px #0e4557;border:2px solid #0e2441;border-radius:12px;display:flex;align-items:center;justify-content:flex-end;flex-direction:column;padding:7px 2px 9px;gap:1px}
+.bin canvas{height:calc(100% - 23px);max-width:75%;object-fit:contain}
+.bin .label{white-space:nowrap;display:inline-flex;align-items:baseline;gap:6px;font-size:17px;font-weight:750;line-height:1.25}
+.bin small{font-size:13px;color:#c3dcee;font-weight:600}
+.bin.chosen{border-color:#ffdd62;background:#155163;box-shadow:inset 0 2px #4f9e99,inset 0 -5px #0b3b50,0 3px #102f43}
+.bin.chosen small{color:#e1fdff}
+kbd{font:700 13px/1.35 var(--face);color:#d0e4f9;background:#102942;border-radius:5px;padding:1px 6px;border:1px solid #51718c;white-space:nowrap}
+.bin kbd,.qty{position:absolute;top:8px;left:8px}
+.qty{right:7px;left:auto;min-width:27px;line-height:22px;border-radius:5px;background:var(--gold);font-weight:900;font-size:15px;color:var(--ink)}
+.acts{gap:10px}
+.action{font-size:17px;font-weight:800;line-height:1.2;justify-content:center;gap:9px;padding:9px 13px;min-height:52px;background:#213c5b;border:2px solid var(--edge);box-shadow:inset 0 3px #526e8e,0 3px #092d44}
+.action:active:not(:disabled),.bin:active:not(:disabled){box-shadow:inset 0 2px #08162a33}
+.action.hot{color:#15213b;font-size:19px;background:var(--gold);box-shadow:inset 0 3px #fff6ab,inset 0 -4px #ffb434,0 3px #092d44}
+.hot kbd{background:#ffed94;border-color:#cb942f;color:#523b20}
+.action.hot:active:not(:disabled){box-shadow:inset 0 -3px #d89722}
+#undo{width:34%}
+#undo:disabled{color:#b7c8d8;background:#25445b;box-shadow:0 2px #0c495e}
+#give{flex:1}
+.foot{min-height:60px;padding:10px 20px;gap:16px;justify-content:space-between;border-top:2px solid #091d37;background:#10243f}
+.msg{gap:10px;min-width:0}
+#message{font-size:15px;color:#f0f6ff;line-height:1.5;overflow-wrap:anywhere}
+#message b{color:var(--mint)}
+.mistake #message b{color:#ffabb2}
+#chain{color:var(--gold);font-size:15px;font-weight:900;white-space:nowrap;border-right:1px solid #4e6580;padding-right:10px}
+.smallBtn{color:#d1e5f7;justify-content:center;gap:6px;background:#1a3555;border:1px solid #4b6582;padding:8px 12px;white-space:nowrap;flex-shrink:0;font-size:14px;border-radius:9px}
+@media(hover:hover){button:hover:not(:disabled){filter:brightness(1.13)}.station:hover .dest{border-color:#e3fcff}.bin:hover:not(:disabled){border-color:#b8efe9}#hint:hover{background:#c9dfed;filter:none}}
+dialog{width:min(525px,94vw);max-height:92dvh;overflow:auto;background:#112946;color:#eef7ff;border:2px solid #466581;border-radius:20px;padding:24px;box-shadow:0 16px 70px #010813ab;line-height:1.5}
+dialog::backdrop{background:#041229bc}
+dialog h2{margin:0;font-size:26px;color:white;letter-spacing:-1px}
+dialog h3{font-size:17px;color:var(--mint);margin:17px 0 7px}
+dialog p{margin:8px 0;font-size:15px;color:#d4e4f5}
+dialog strong{color:white}
+dialog .action{width:100%;min-height:48px;font-size:16px}
+dialog .row{align-items:stretch;gap:8px;margin-top:11px}
+.endActions{gap:9px;align-items:stretch;margin-top:16px}
+.hintList{padding:11px 0;margin:13px 0 16px;border-block:1px solid #3c5974}
+.hintList p{display:flex;align-items:baseline;gap:12px}
+.hintList b{font-size:16px;color:#fff;min-width:112px}
+.summary{gap:15px;color:var(--gold);font-size:17px;font-weight:800;margin-top:4px;flex-wrap:wrap}
+#report[open]{display:flex;flex-direction:column;overflow:hidden}
+#recap{overflow-y:auto;overscroll-behavior:contain;border-block:1px solid #4a6380;padding-right:8px;scrollbar-color:#64839d #102642;min-height:64px}
+.line{padding:12px 0;font-size:15px}
+.line+.line{border-top:1px dashed #4a6380}
+.line b{font-size:17px;line-height:1.25;color:white;word-break:normal}
+.line .why{color:var(--mint)}
+.line p{margin:4px 0}
+.tag{display:inline-block;font-size:13px;vertical-align:2px;color:#ffda7e;margin-right:8px}
+.line small{font-size:14px;color:#ffb5b5;display:block}
+@media(min-width:761px) and (max-height:710px){
+ body{padding:6px}.hud{min-height:55px}#logo{width:49px}.view{min-height:198px;padding:28px 11% 15px 35%}.bubble{padding:11px 21px 15px}#speech{font-size:24px}
+ .kitchen{padding-top:15px;padding-bottom:12px}.dish{height:148px}.prep{gap:9px}.bin{height:80px;padding-bottom:7px}.action{min-height:46px;font-size:16px}.foot{min-height:50px;padding-block:6px}
+}
+@media(max-width:930px){
+ .hud{gap:18px;padding-inline:13px}.stats{gap:15px;font-size:20px}.brand{font-size:25px;gap:5px}#logo{width:49px}
+ .view{padding-right:6%}.kitchen{padding-inline:7px 12px}.bin small{display:none}.bin kbd{left:5px;top:5px}.qty{top:5px;right:5px}
+ .bin canvas{max-width:71%}.dish{height:160px}.dest{min-width:81px;padding:6px 12px;font-size:15px}
+ .action{padding:8px;gap:6px;font-size:16px}#undo kbd{display:none}.ingredients{font-size:13px}
+}
+@media(max-width:760px){
+ body{padding:0;align-items:safe center}.game{max-width:560px;border-radius:12px;border-width:1px}
+ .hud{min-height:54px;padding:7px 11px;gap:13px}.brand{font-size:18px;line-height:.88;letter-spacing:-1px}.brand b{display:block}
+ .stats{font-size:17px;gap:12px}.stats>div{gap:4px}.stats svg{width:19px;height:19px}.done small{font-size:13px}.money{min-width:46px}.coin{width:15px;height:17px}.coin:after{inset:3px 4px}.clock{min-width:60px}.tools{gap:7px}.square{width:35px;height:35px;border-radius:8px}.tools svg{width:19px;height:19px}
+ #logo{width:41px}.timeTrack{height:4px}
+ .view{min-height:clamp(193px,26svh,234px);padding:29px 3% 18px 32%}
+ .sea,.sparkle{width:144%;left:-16%}#boat{width:14%}
+ .visitor{height:auto;width:37%;left:-3%;bottom:-3px}.awning{height:17px}.bubble{border-width:2px;border-radius:16px;padding:10px 12px 14px;box-shadow:0 4px #0b334e7d}
+ .bubble:before{width:15px;height:18px;top:69%}.bubble:after{width:13px;top:69%;height:13px;margin-right:-2px;margin-top:2px}
+ #ticket{font-size:13px;margin-right:6px}#name{font-size:15px}.quoteHead{gap:4px}#hint{padding:6px 8px;font-size:13px}
+ #speech{font-size:clamp(17px,4.8vw,22px);line-height:1.23;letter-spacing:-.25px}#meaning{font-size:14px;margin-top:6px;padding-top:6px}
+ .kitchen{display:block;padding:9px 10px 13px}.stations{width:100%;grid-template-columns:53% 47%;padding:0 4%;gap:0}
+ .station{gap:3px}.dish{height:clamp(94px,14svh,136px)}.dest{font-size:14px;padding:4px 14px;line-height:1.3}
+ .ingredients{font-size:13px;margin-top:2px;padding:1px 5px}.prep{gap:10px;margin-top:8px}.bins{gap:7px}.bin{height:clamp(76px,10.2svh,94px);padding:4px 1px 7px}
+ .bin canvas{max-width:77%}.bin .label{font-size:15px;gap:4px}.qty{font-size:13px;min-width:23px;line-height:20px}.bin kbd,.action kbd{display:none}
+ .acts{gap:8px}.action,.action.hot{min-height:46px;font-size:16px}.action svg{width:19px;height:19px}
+ .foot{padding:9px 11px;min-height:55px;gap:8px}.msg{gap:6px;flex-wrap:wrap}#message{font-size:14px;line-height:1.35}#chain{font-size:14px;line-height:1.1;border-right:0;padding:0}
+ .smallBtn{padding:8px;font-size:13px}.smallBtn svg{display:none}
+ #paid{left:9%;font-size:28px}
+}
+@media(max-width:445px){
+ .game{border-radius:0;border:0;box-shadow:none}.hud{padding-inline:9px;gap:10px}.stats{gap:9px}.brand{font-size:16px}#logo{width:34px}
+ .tools{gap:5px}.square{width:33px;height:34px}
+ dialog{padding:17px}dialog h2{font-size:23px}dialog .action{font-size:15px}dialog p{font-size:14px}.hintList b{font-size:14px;min-width:96px}
+}
+@media(min-width:345px) and (max-width:409px){#logo{display:none}}
+@media(max-width:344px){.brand span,#undo svg{display:none}}
+@media(max-width:374px){
+ .stats{gap:6px;font-size:16px}.hud{gap:6px;padding:6px}.stats .clock{min-width:54px}.view{padding-left:30%}.bubble{padding:9px 10px 11px}
+ .stations{padding:0}.dest{font-size:13px}.bin .label{font-size:14px}.smallBtn{padding-inline:6px}.summary{gap:7px;font-size:15px}
+}
+@media(max-width:760px) and (max-height:740px){
+ .hud{min-height:46px;padding-block:5px}.view{min-height:150px;padding-block:22px 11px}.awning{height:13px}
+ .bubble{padding-block:7px 10px}#speech{font-size:17px;margin-top:4px}.dish{height:86px}.bin{height:68px}
+ .action,.action.hot{min-height:43px}.foot{min-height:46px;padding-block:6px}.prep{gap:8px}.visitor{max-height:95%}
+}
+.pier{display:flex;align-items:center;gap:12px;padding:5px 18px;background:#193857;border-block:1px solid #396181;font-size:14px;font-weight:800}
+.pier button,.quiet,.tab{display:flex;align-items:center;justify-content:center;gap:6px;padding:6px 11px;border-radius:8px;font-size:14px;line-height:1.3;background:#274b6d;border:1px solid #4d7496;color:#f2f9ff}
+.pier svg{width:18px;height:18px}
+#chartBtn{color:#ffea8e}
+#location{color:#f2fcff;white-space:nowrap}
+#location b{color:var(--mint);margin-right:10px}
+#mission{font-weight:600;color:#bfd9ec;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#bookBtn{margin-left:auto;white-space:nowrap}
+#pending{color:var(--gold)}
+#saveAlert{background:#75293a;padding:6px 12px;font-size:14px;text-align:center}
+.game[data-shop="1"] .awning{background:repeating-linear-gradient(to right,#286c69 0 5%,#fff4ce 5% 10%);border-color:#153c54}
+.game[data-shop="1"] .kitchen{background-color:#237764}
+.game[data-shop="2"] .awning{background:repeating-linear-gradient(to right,#d95d93 0 5%,#fff5fc 5% 10%);border-color:#632857}
+.game[data-shop="2"] .kitchen{background-color:#66518d}
+#garland{position:absolute;left:0;top:0;width:100%;height:45px;z-index:1;animation:glitter 1.5s steps(3) infinite alternate;pointer-events:none}
+#vessel{width:43%;text-align:center;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+#vessel .dish canvas{width:auto;height:100%;max-width:100%}
+.sizes{display:flex;gap:7px;align-items:center;justify-content:center}
+.sizes button{font-size:15px;font-weight:800;padding:7px 12px;border:2px solid var(--ink);background:#183650;white-space:nowrap;border-radius:22px;box-shadow:0 3px #0c4056}
+.sizes [aria-pressed=true]{background:var(--gold);color:var(--ink);box-shadow:inset 0 3px #fff4bd,0 3px #91511f}
+.talking .kitchen{align-items:center}
+.talking .bins,.talking .acts,.talking .stations,.talking #vessel{display:none}
+.talking .prep{margin:0}
+#talk{max-width:720px;margin:auto;width:100%;padding:12px 4px}
+.prompt{display:flex;align-items:center;gap:8px;font-size:16px;color:white;text-shadow:0 2px #10213e80;margin:0 0 9px}
+.prompt span{font-size:14px;font-weight:600;margin-left:auto}
+.reply{display:flex;align-items:center;gap:13px;width:100%;background:#133452;border:2px solid #091e38;box-shadow:inset 0 3px #496887,0 3px #0b4054;text-align:left;font-size:21px;line-height:1.28;font-weight:750;padding:15px;margin-bottom:10px;word-break:normal}
+.reply kbd{background:var(--gold);border:none;color:var(--ink);font-size:16px;min-width:25px;text-align:center}
+.reply small{display:block;font-size:15px;color:#b4ffeb;margin-top:5px;word-break:keep-all}
+.reply:disabled{background:#652f46;box-shadow:none;color:#ffd2db}
+#answer{border-bottom:1px dashed #9ab8c9;padding-bottom:6px;margin:7px 0 0;color:#116261;font-size:15px;line-height:1.3;word-break:normal}
+.exchange #speech{font-size:clamp(20px,2vw,25px)}
+#repairs{display:flex;gap:6px;flex-wrap:wrap}
+#repairs button{font-size:14px;padding:8px 10px;background:#0b403e;color:#b2ffde;border:1px solid #77dfbc;box-shadow:0 2px #0d3952}
+#repairs button.remove{background:#5c293d;color:#ffdee5;border-color:#ff8f9f}
+#repairs:not([hidden]) + .bins .bin{height:80px}
+.bin.wrong{border-color:#ff8c9f;background:#542e44}
+.bin.wrong .qty{color:white;background:#a63253}
+.bin.lacking{border-color:var(--mint)}
+#atlas{width:min(665px,95vw);padding:0;border:2px solid #3f668b;scrollbar-color:#64839d #102642;max-height:94dvh;overscroll-behavior:contain}
+#atlas .mast{position:sticky;top:0;background:#122b4a;z-index:2;padding:14px 17px 10px;box-shadow:0 1px #3e6687}
+.mastline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.mast h2{font-size:22px}
+#balance{color:var(--gold);margin-left:auto;white-space:nowrap;font-size:17px}
+.tabs{display:flex;gap:7px;margin-top:12px}
+.tab{flex:1}
+.tab[aria-pressed=true]{box-shadow:inset 0 2px #fff7bd,0 2px #85531d;background:var(--gold);border-color:var(--ink);color:var(--ink)}
+.waterfront{width:100%;position:relative;overflow:hidden;background:#2862a6}
+#island{width:100%;height:auto}
+#chartBody{padding:13px 17px 18px}
+.itinerary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.harbor{text-align:center;font-size:15px;color:#c2ffeb}
+.harbor strong{display:block;margin:0 0 6px;color:#ebf9ff;font-size:16px}
+.day{min-height:51px;padding:5px 4px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:1px 3px;text-align:left;cursor:pointer;font-size:15px;width:100%;border:1px solid #547da0;background:#204260;color:white;border-radius:9px;margin-bottom:6px;padding-inline:10px}
+.day small{font-size:13px;color:#c7dcea;grid-column:1/-1;font-weight:600}
+.day b{color:var(--gold);font-size:14px;letter-spacing:1px}
+.day.here{background:#125850;border-color:#6ef1cd}
+.day:disabled{background:#102541;border-color:#294563;color:#94aeca}
+.day:disabled small{color:#8fa9c7}
+.day:not(:disabled):hover{border-color:var(--gold)}
+.day svg{width:15px;height:15px}
+.barline{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:3px 0 10px;font-size:16px}
+.stars{color:var(--gold);font-weight:900;letter-spacing:1px}
+#chartBody p{font-size:14px;margin:7px 0 12px}
+.festival{background:#4b3169;box-shadow:inset 0 2px #856a9c,0 3px #061a37;border-color:#ad91c3;margin-top:6px}
+.festival:disabled{background:#203451;color:#a5bdd3;box-shadow:none;border-color:#415e7c}
+.equipment{display:flex;align-items:center;gap:15px;padding:14px 0;border-top:1px dashed #4a6380}
+.equipment canvas{width:74px;height:auto;flex:none}
+.equipment div{flex:1}
+.equipment strong{font-size:18px}
+#chartBody .equipment p{margin:3px 0}
+.equipment .action{min-width:106px;width:auto}
+.equipment .action:disabled{background:#284361;box-shadow:none;border-color:#355474;color:#c5dbec}
+.equipment .action.owned{color:var(--mint);background:#154941}
+.brief{color:var(--mint);font-size:15px;margin:6px 0 0}
+.saved{font-size:13px;color:#adcde2;text-align:center;margin-top:12px}
+.line em{font-size:14px;font-style:normal;display:block;margin-bottom:6px;color:#addeff}
+.line .english{word-break:normal}
+#newBest{font-size:15px;line-height:1.4;margin-top:8px;color:#b9ffea}
+#report .row{margin:0 0 7px;align-items:center;justify-content:space-between}
+#report .row h3{margin:0}
+#report .endActions{margin-top:11px;flex-shrink:0}
+#report .endActions .action{padding-inline:7px}
+#report.dialog-end{border-color:var(--gold)}
+#hint{flex-shrink:0}
+@media(min-width:761px) and (max-height:790px){
+ body{padding:5px}.pier{padding-block:3px}.hud{min-height:55px}.view{min-height:clamp(180px,29vh,235px);padding-block:29px 14px}
+ .bin{height:clamp(73px,11.3vh,90px)}.dish{height:clamp(127px,20vh,166px)}.foot{min-height:48px;padding-block:6px}
+ .action,.action.hot{min-height:46px}.bubble{padding-block:11px 13px}.kitchen{padding-block:16px 11px}#speech{font-size:23px}
+ #repairs:not([hidden]) + .bins .bin{height:68px}
+}
+@media(max-width:930px){
+ .sizes button{font-size:14px;padding:7px 10px}.pier{padding-inline:12px}
+}
+@media(max-width:760px){
+ .pier{padding:4px 9px;gap:8px;font-size:14px}.pier button{padding:6px 9px;font-size:13px;gap:4px}.pier svg{width:16px;height:16px}
+ #location b{margin-right:6px}#mission{display:none}
+ .game{width:100%}.view{min-height:clamp(172px,24svh,215px)}
+ #vessel{width:100%;display:grid;grid-template-columns:48% 1fr;grid-template-rows:1fr auto;gap:0 3px;padding:4px 2px 0}
+ #vessel .dish{grid-row:1/3}
+ #vessel .ingredients{align-self:start;margin:4px auto 1px}
+ .sizes{flex-wrap:wrap;gap:5px;align-self:center}
+ .sizes button{font-size:14px;padding:6px 9px;min-height:34px}
+ #repairs button{font-size:13px;padding:6px 7px}
+ #repairs:not([hidden]) + .bins .bin{height:68px}
+ #talk{padding:12px 5px 4px}.reply{padding:13px 10px;gap:10px;font-size:17px;min-height:70px}
+ .reply small{font-size:14px}.prompt{font-size:15px}.prompt span{font-size:13px}
+ #answer{font-size:14px;margin-top:5px}.exchange #speech{font-size:17px}
+ .talking .view{min-height:clamp(193px,32svh,265px)}
+ .talking #speech{font-size:20px}
+ .talking #vessel{display:none}
+ #garland{height:26px}
+ #atlas{max-height:96dvh}#atlas .mast{padding:11px}.mast h2{font-size:20px}.tabs{margin-top:8px;gap:5px}.tab{padding:7px 3px}
+ #chartBody{padding:11px}.harbor strong{font-size:14px}.itinerary{gap:6px}
+ .day{padding:6px 3px;justify-items:center;text-align:center;grid-template-columns:1fr;line-height:1.3;min-height:72px}
+ .day b{font-size:13px}.day small{font-size:12px}.day svg{height:16px}
+ .equipment{gap:8px}.equipment canvas{width:48px}.equipment strong{font-size:16px}.equipment .action{min-width:81px;padding-inline:6px;font-size:14px}
+ .barline{gap:6px;font-size:15px}.barline .quiet{font-size:13px}
+ #report[open]{max-height:94dvh;overflow-y:auto}
+}
+@media(max-width:374px){
+ .pier{gap:5px;padding:3px 5px;font-size:13px}.pier button{padding:6px}.pier svg{display:none}
+ .harbor strong{font-size:13px}.sizes{gap:5px;flex-direction:column}.sizes button{padding:5px 12px}
+ .tab{font-size:13px}.mast h2{font-size:18px}#balance{font-size:15px}.day small{font-size:12px}
+ .equipment canvas{display:none}.stats .money{min-width:0}#atlas .mast,#chartBody{padding:9px}
+}
+@media(max-width:760px) and (max-height:740px){
+ .view{min-height:142px;padding-block:22px 10px}.bin{height:65px}.foot{padding-block:5px}.dish{height:78px}#repairs:not([hidden]) + .bins .bin{height:60px}
+}
+#ferry{margin-left:auto;background:#40386f;border-color:#8778b5;color:#fff1a0;white-space:nowrap}
+.night #ferry{background:#175969;border-color:#4890a1;color:#afffe4}
+#bookBtn{margin-left:0}
+.game[data-shop="3"]{--roof:#97414b;--counter:#76384a}
+.game[data-shop="4"]{--roof:#235f88;--counter:#24557a}
+.game[data-shop="5"]{--roof:#664891;--counter:#4e3d77}
+.night .awning{background:repeating-linear-gradient(to right,var(--roof) 0 5%,#ffecb7 5% 10%);border-color:#221c3b}
+.night .kitchen{background-color:var(--counter);box-shadow:inset 0 4px #ffdc83,inset 0 9px #a54b51,inset 0 12px #422447}
+.night .ingredients{background:#181936b8}
+.halves span{display:block;text-align:left;line-height:1.4}
+.halves b{color:var(--gold)}
+.route{display:flex;gap:8px;margin:0 0 13px}
+.route button{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;font-size:16px;padding:9px 4px;background:#1b3b5e;border:1px solid #456886;border-radius:10px}
+.route button[aria-pressed=true]{background:#125751;border-color:var(--mint)}
+.route button:last-child[aria-pressed=true]{background:#423766;border-color:#f3c773}
+.route span{color:#b9d4e7;font-size:14px}
+.route button[aria-pressed=true] span{color:#ffec9d}
+.night .view .sparkle{animation-duration:1.25s}
+@media(max-width:760px),(orientation:landscape) and (max-height:520px){
+ body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+ .pier{gap:5px;padding-inline:7px}.pier button{min-height:35px;padding-inline:8px}
+ .pier button svg{display:none}
+ .route button{font-size:14px}.route span{font-size:13px}
+ #hint,#repairs button{min-height:33px}
+ .game[data-shop="3"] #repairs{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:2px}
+ .game[data-shop="3"] #repairs button{flex:none;padding:5px 7px}
+ .sizes button{min-height:38px}
+ .night #vessel{grid-template-columns:45% 1fr}
+ #vessel .halves{padding:2px 6px;justify-self:stretch;margin-inline:0}
+ .night #vessel .dish{height:clamp(92px,15svh,140px)}
+ .night .sizes button{padding-inline:8px}
+ .night .bin .label{font-size:clamp(13px,3.85vw,16px)}
+ .bin .label{max-width:100%}
+ .talking .prompt{flex-wrap:wrap;row-gap:1px}
+ .reply{overflow-wrap:anywhere}
+}
+@media(max-width:374px){
+ .pier{font-size:13px;padding-inline:4px;gap:3px}
+ .pier button{padding-inline:5px;gap:2px}
+ #location b{margin-right:4px}
+ .night .sizes{flex-direction:row}
+ .night .sizes button{font-size:13px;padding-inline:5px}
+ .night #vessel{grid-template-columns:41% 1fr}
+ .route button{gap:4px}
+ #report .endActions .action{font-size:14px}
+}
+@media(max-width:760px) and (max-height:695px){
+ .foot{min-height:43px}.kitchen{padding:8px 7px 9px}.bin{height:60px}
+ .view{min-height:132px;padding-block:20px 8px}.bubble{padding:6px 8px 8px}
+ .dish{height:70px}.night #vessel .dish{height:87px}
+ #speech{font-size:16px}.dest{padding-block:2px}
+ .prep{margin-top:5px;gap:6px}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:520px){
+ body{align-items:safe center}
+ .game{display:grid;width:100%;max-width:1120px;grid-template-columns:42% 58%;border-radius:0;border:0}
+ #saveAlert,.timeTrack,.foot{grid-column:1/-1}
+ .hud{min-height:41px;justify-content:space-between;padding:3px 6px;gap:5px}
+ .brand,.stats svg,.coin,.bin small,.bin kbd,.action kbd,#mission{display:none}
+ .stats{font-size:16px;gap:12px;flex:1;justify-content:space-around}
+ .money,.clock{min-width:auto}.done small{font-size:13px}
+ .square{width:32px;height:32px}.tools{gap:5px}.tools svg{width:18px;height:18px}
+ .pier{font-size:13px;padding:2px 6px}.pier button{font-size:13px;min-height:33px;padding:4px 7px}
+ #location b{margin-right:4px}.timeTrack{height:3px}
+ .view,.talking .view{height:100%;min-height:0;align-items:flex-start;padding:23px 4% 8px}
+ .sea,.sparkle{width:170%;left:-35%}.visitor{width:36%;left:5%;height:auto}
+ .awning{height:13px}#garland{height:23px}.bubble{padding:7px 10px 9px;border-width:2px;border-radius:14px}
+ .bubble:before,.bubble:after{inset:100% auto auto 22%;width:22px;height:15px;margin:0;clip-path:polygon(0 0,100% 0,15% 100%)}
+ .bubble:after{margin-top:-2px;width:18px;height:13px;margin-left:2px}
+ #name{font-size:15px}#ticket{font-size:13px}#hint{font-size:13px;padding:4px 7px}
+ #speech,.talking #speech,.exchange #speech{margin-top:4px;font-size:17px}
+ #answer,#meaning{margin-top:4px;font-size:14px;line-height:1.25;padding-block:3px}
+ .kitchen{display:flex;flex-direction:column;padding:9px 8px 8px;gap:5px;justify-content:center;min-width:0;border-top:0}
+ .stations{width:100%;grid-template-columns:1fr 1fr;padding:0}
+ .station{display:grid;grid-template-columns:47% 53%;grid-template-rows:auto auto;gap:0;align-items:center;justify-items:center}
+ .dest{padding:3px 6px;min-width:0;font-size:14px}.ingredients{font-size:13px;line-height:1.25;padding:1px 4px;margin:2px 0 0}
+ .station .dish,.night #vessel .dish,#vessel .dish{height:clamp(64px,22svh,104px);grid-row:1/3}
+ #vessel,.night #vessel{display:grid;width:100%;grid-template-columns:36% 1fr;gap:0;padding:0}
+ .talking #vessel,.talking .stations{display:none}
+ .sizes button{min-height:34px;font-size:14px;padding:4px 10px}
+ #vessel .ingredients{margin:2px auto 0}
+ .prep{margin:0;gap:6px;flex:0 1 auto;width:100%}.bins{gap:5px}
+ .bin,#repairs:not([hidden]) + .bins .bin{height:clamp(52px,16svh,78px);padding:2px 0 5px}
+ .bin canvas{height:calc(100% - 18px)}.bin .label,.night .bin .label{font-size:14px}.qty{font-size:13px;min-width:19px;top:3px;right:3px;line-height:18px}
+ .acts .action{font-size:16px;min-height:39px;padding:5px;gap:5px}
+ .foot{padding:4px 10px;min-height:40px}#message,.smallBtn{font-size:14px}.smallBtn{padding:5px 9px}
+ #talk{padding:1px}.prompt{font-size:15px}.prompt span{font-size:13px}.reply{font-size:17px;min-height:60px;padding:10px}.reply small{font-size:14px}
+}
+@media(orientation:portrait) and (max-height:600px),(max-height:355px){
+ .game[data-shop="3"] #repairs:not([hidden]) + .bins .bin{height:32px;flex-direction:row;justify-content:center;padding:0}
+ .game[data-shop="3"] #repairs:not([hidden]) + .bins canvas{display:none}
+ .game[data-shop="3"] #repairs:not([hidden]) + .bins .qty{position:static;min-width:0;font-size:12px;line-height:1.3}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}#paid{bottom:55%}}
+</style>
+</head>
+<body>
+<main class="game" aria-label="버거베이 영어 주문 게임">
+  <div id="saveAlert" role="status" hidden>저장 공간을 쓸 수 없어 이 창에서만 기록이 유지돼요.</div>
+  <header class="hud">
+    <div class="brand" aria-label="버거베이"><canvas id="logo" width="96" height="70" aria-hidden="true"></canvas><span>BURGER <b>BAY</b></span></div>
+    <div class="stats">
+      <div class="done" aria-label="완성한 주문"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10h18l-1 11H4zM7 10V8a5 5 0 0 1 10 0v2M8 14l3 3 5-5"/></svg><span><span id="count">0</span><small id="goal"> / 8</small></span></div>
+      <div class="money"><span class="coin"></span><span id="money">$0</span></div>
+      <div class="clock" role="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.8"/><path d="M12 8v5l3 2M10 1h4M18.5 6 21 3.5"/></svg><span id="time">1:00</span></div>
+    </div>
+    <div class="tools">
+      <button id="music" class="square" aria-label="음악 켜기" title="음악 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path class="mute" d="M3 3l18 18"/></svg></button>
+      <button id="pause" class="square" aria-label="일시정지 및 게임 방법" title="일시정지 · 게임 방법 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
+    </div>
+  </header>
+  <nav class="pier" aria-label="섬 여행">
+    <button id="chartBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 5 6-3 8 3 6-3v17l-6 3-8-3-6 3zM8 2v17M16 5v17"/></svg>섬 지도</button>
+    <span id="location"></span><span id="mission"></span>
+    <button id="ferry">야시장</button>
+    <button id="bookBtn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 18V5a3 3 0 0 1 3-3h13v20H7a3 3 0 1 1 0-6h13M9 7h6M9 11h3"/></svg>영어 수첩 <b id="pending"></b></button>
+  </nav>
+  <div class="timeTrack"><div id="bar"></div></div>
+  <section class="view" aria-label="손님 주문">
+    <canvas class="sea" width="448" height="112" aria-hidden="true"></canvas>
+    <canvas class="sparkle" width="448" height="112" aria-hidden="true"></canvas>
+    <canvas id="boat" width="46" height="27" aria-hidden="true"></canvas>
+    <div class="awning"></div>
+    <canvas id="garland" width="448" height="32" aria-hidden="true" hidden></canvas>
+    <div class="visitor"><canvas id="pet" width="112" height="100" aria-hidden="true"></canvas></div>
+    <div class="bubble">
+      <div class="quoteHead">
+        <div><span id="ticket"></span><span id="name" lang="en"></span></div>
+        <button id="hint" title="주문 뜻 보기 (H)" aria-pressed="false">뜻 보기</button>
+      </div>
+      <p id="answer" lang="en" hidden></p>
+      <p id="speech" aria-live="polite" lang="en"></p>
+      <p id="meaning" hidden></p>
+    </div>
+    <div id="paid" hidden></div>
+  </section>
+  <section class="kitchen" aria-label="주문 만들기">
+    <div class="stations" aria-label="담을 곳">
+      <button class="station" aria-label="버거에 올리기" aria-pressed="true" title="버거에 올리기 (Space)">
+        <span class="dish"><canvas width="136" height="114" aria-hidden="true"></canvas></span>
+        <span class="dest">버거</span><span class="ingredients"></span>
+      </button>
+      <button class="station" aria-label="따로 담기" aria-pressed="false" title="따로 담기 (Space)">
+        <span class="dish"><canvas width="112" height="114" aria-hidden="true"></canvas></span>
+        <span class="dest">따로 담기</span><span class="ingredients"></span>
+      </button>
+    </div>
+    <div id="vessel" hidden>
+      <span class="dish"><canvas width="136" height="114" aria-hidden="true"></canvas></span>
+      <div class="sizes"><button></button><button></button></div>
+      <span class="ingredients"></span>
+    </div>
+    <div class="prep">
+      <div id="talk" hidden>
+        <div class="prompt">뭐라고 답할까요?<span>대화 중에는 시간이 멈춰요</span></div>
+        <button class="reply"></button><button class="reply"></button>
+      </div>
+      <div id="repairs" hidden></div>
+      <div class="bins" aria-label="재료"></div>
+      <div class="acts">
+        <button class="action" id="undo" title="한 번 되돌리기 (Backspace)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 10l6 6M3 10h10a7 7 0 0 1 7 7v2"/></svg>되돌리기</button>
+        <button class="action hot" id="give"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 18h20M4 15a8 8 0 0 1 16 0zM12 7V4M10 4h4"/></svg>건네기 <kbd aria-hidden="true">Enter</kbd></button>
+      </div>
+    </div>
+  </section>
+  <footer class="foot">
+    <div class="msg"><span id="chain" hidden></span><div id="message" role="status"></div></div>
+    <button class="smallBtn" id="mode"></button>
+  </footer>
+</main>
+<dialog id="break" aria-labelledby="breakTitle">
+  <h2 id="breakTitle">잠깐 쉬는 중</h2>
+  <p>영어 주문대로 만들어 <strong>건네기</strong>를 누르세요. 손님이 말을 걸면 상황에 맞는 영어로 답하세요.</p>
+  <div class="hintList">
+    <p><b>버거</b>빵과 패티는 기본이에요. on the side는 ‘따로 담기’예요.</p>
+    <p><b>카페</b>크기를 고르세요. 아이스 음료는 Ice를 눌러야 해요.</p>
+    <p><b>아이스크림</b>콘이나 컵을 고르세요. 먼저 고른 맛이 아래로 가요.</p>
+    <p><b>반반 피자</b>치즈는 기본이에요. Left와 Right를 바꿔 가며 올리세요. 양쪽에 얹을 땐 한쪽씩 선택하세요.</p>
+    <p><b>라멘</b>면과 국물은 기본이에요. Mild는 순한 맛, Spicy는 매운맛이에요.</p>
+    <p><b>꼬치</b>왼쪽부터 차례로 꽂으세요. Salt는 소금, Sauce는 소스예요.</p>
+    <p><b>Extra</b>같은 재료를 두 번 누르면 두 배, 세 번째엔 빠져요.</p>
+  </div>
+  <p>한 명당 $5. 뜻을 안 보고 한 번에 맞히면 연속 성공 횟수만큼 팁을 받아요. 세 번 연속 성공할 때마다 3초를 더 드려요.</p>
+  <p>해변과 야시장은 어느 쪽부터든 시작할 수 있어요. 연습도 8명을 다 받으면 다음 날이 열려요. 복습은 영어 수첩 기록만 바뀌어요. 영업을 마치면 이 브라우저에 저장돼요.</p>
+  <p><strong>키보드</strong>　1~6 재료 · 1, 2 대답 · Space 접시나 용기 전환 · Enter 건네기 · Backspace 되돌리기 · H 뜻 보기 · Esc 쉬기</p>
+  <div class="row"><button class="action hot" id="resume" autofocus>계속하기</button></div>
+  <div class="row"><button class="action" id="restart">처음부터</button><button class="action" id="switch"></button></div>
+</dialog>
+<dialog id="report" aria-labelledby="headline">
+  <h2 id="headline"></h2>
+  <div class="summary"><span id="total"></span><span id="best"></span></div>
+  <div id="newBest"></div>
+  <div class="row"><h3>오늘 받은 주문</h3><button class="quiet" id="fromReport">섬 지도 · 가게 단장</button></div>
+  <div id="recap" tabindex="0"></div>
+  <div class="endActions"><button class="action" id="review"></button><button class="action hot" id="fresh" autofocus>새 주문 받기</button></div>
+</dialog>
+<dialog id="atlas" aria-labelledby="chartTitle">
+  <div class="mast">
+    <div class="mastline"><h2 id="chartTitle">버거베이</h2><div id="balance"></div><button class="quiet" id="back">돌아가기</button></div>
+    <div class="tabs"><button class="tab">섬 지도</button><button class="tab">가게 단장</button><button class="tab">영어 수첩</button></div>
+  </div>
+  <div class="waterfront"><canvas id="island" width="336" height="93" aria-label="바다 위 버거 가게, 카페, 아이스크림 가게"></canvas></div>
+  <div id="chartBody"></div>
+</dialog>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const game = $('.game'), speech = $('#speech'), meaning = $('#meaning'), hint = $('#hint');
+const message = $('#message'), mode = $('#mode'), paid = $('#paid'), chain = $('#chain');
+const stations = [...document.querySelectorAll('.station')];
+const bar = $('#bar'), clock = $('.clock'), time = $('#time');
+const pauseMenu = $('#break'), report = $('#report'), music = $('#music');
+const food = [['Cheese','치즈'],['Bacon','베이컨'],['Lettuce','양상추'],['Tomato','토마토'],['Pickles','피클'],['Onions','양파']];
+const names = ['Miso','Pepper','Lulu','Bean','Mochi','Olive','Tofu','Captain'];
+const orders = [
+  [
+    ["Can I get a cheeseburger with pickles?","치즈버거에 피클을 넣어 주실래요?","Can I get …?","… 주실래요?","15"],
+    ["I'd like a burger with bacon and tomato.","베이컨과 토마토를 넣은 버거 주세요.","I'd like …","… 주세요","24"],
+    ["Could you add lettuce and onions to my burger?","버거에 양상추와 양파 좀 넣어 주실래요?","add A to B","B에 A를 넣다","36"],
+    ["I'll have a cheeseburger with bacon, please.","베이컨을 넣은 치즈버거로 할게요.","I'll have …","…로 할게요","12"]
+  ],
+  [
+    ["Bacon and lettuce. Hold the onions, please.","베이컨과 양상추만 넣고 양파는 빼 주세요.","hold the onions","양파는 빼 주세요","23"],
+    ["Cheese and tomato, but leave out the pickles.","치즈랑 토마토는 넣고 피클은 빼 주세요.","leave out","빼다","14"],
+    ["Just bacon and pickles. No cheese, thanks.","베이컨이랑 피클만요. 치즈는 빼 주세요.","just","…만","25"],
+    ["Lettuce and tomato, please. Skip the bacon.","양상추랑 토마토 넣고 베이컨은 빼 주세요.","skip the bacon","베이컨은 빼 주세요","34"]
+  ],
+  [
+    ["A bacon burger with extra cheese, please.","베이컨 버거에 치즈는 두 장 넣어 주세요.","extra cheese","치즈를 더 많이 · 여기선 두 장","112"],
+    ["Double the bacon and add some onions.","베이컨은 두 배로 넣고 양파도 올려 주세요.","double the bacon","베이컨을 두 배로","226"],
+    ["Just lettuce and two slices of tomato.","양상추와 토마토 두 쪽만 넣어 주세요.","two slices of","얇게 썬 것 두 쪽","344"],
+    ["Extra pickles on my cheeseburger, please!","치즈버거에 피클을 넉넉히 넣어 주세요.","extra pickles","피클을 더 많이 · 여기선 두 번","155"]
+  ],
+  [
+    ["Just cheese on the burger. Pickles on the side.","버거엔 치즈만, 피클은 따로 주세요.","on the side","버거에 넣지 말고 따로","1","5"],
+    ["Bacon and tomato, with the onions on the side.","베이컨과 토마토는 버거에, 양파는 따로 주세요.","on the side","따로 담아서","24","6"],
+    ["I'd like lettuce on my burger and bacon on a separate plate.","버거에는 양상추를 넣고 베이컨은 다른 접시에 주세요.","on a separate plate","별도 접시에","3","2"],
+    ["A cheeseburger, please. Can I get the tomato on the side?","치즈버거 주세요. 토마토는 따로 주실래요?","on the side","따로 담아서","1","4"]
+  ],
+  [
+    ["Onions instead of pickles on my cheeseburger, please.","치즈버거에 피클 대신 양파를 넣어 주세요.","A instead of B","B 대신 A","16"],
+    ["A bacon and tomato burger. Can you swap the tomato for lettuce?","베이컨 토마토 버거요. 토마토를 양상추로 바꿔 주세요.","swap A for B","A를 빼고 B로 바꾸다","23"],
+    ["I'd like bacon rather than cheese. Could you add pickles, too?","치즈 말고 베이컨으로 할게요. 피클도 넣어 주실래요?","A rather than B","B가 아니라 A","25"],
+    ["Can I get a burger with lettuce and onions instead of bacon?","베이컨 대신 양상추와 양파를 넣어 주실래요?","instead of bacon","베이컨 대신","36"]
+  ],
+  [
+    ["Cheese and tomato. Actually, scratch the tomato. Add bacon.","치즈랑 토마토요. 아, 토마토는 취소하고 베이컨 넣어 주세요.","scratch the tomato","방금 말한 토마토는 취소","12"],
+    ["Bacon and onions, please. Wait, make that bacon and pickles.","베이컨이랑 양파요. 잠깐, 베이컨이랑 피클로 바꿀게요.","make that …","방금 주문을 …로 바꿀게요","25"],
+    ["Lettuce, tomato and cheese. On second thought, no cheese.","양상추, 토마토, 치즈요. 다시 생각해 보니 치즈는 뺄게요.","on second thought","다시 생각해 보니","34"],
+    ["Pickles and bacon. Actually, could you put the bacon on the side?","피클과 베이컨요. 아, 베이컨은 따로 담아 주실래요?","actually","앞말을 고칠 때 쓰는 ‘아, 그런데’","5","2"]
+  ],
+  [
+    ["Double the bacon. Add lettuce. Onions on the side, not pickles.","버거엔 베이컨 두 배와 양상추요. 따로 담을 건 피클 말고 양파예요.","onions, not pickles","피클이 아니라 양파","223","6"],
+    ["Double cheese, no tomato. Both pickles and onions on the side.","치즈는 두 장, 토마토는 빼고요. 피클과 양파는 둘 다 따로 주세요.","both A and B","A와 B 둘 다","11","56"],
+    ["Bacon on the side. Just cheese and tomato on the burger. Make it extra cheese.","베이컨은 따로요. 버거엔 치즈와 토마토만 넣고 치즈는 두 장으로 주세요.","make it extra cheese","치즈를 더 넣어 주세요","114","2"],
+    ["No bacon. Double the pickles, add onions, and put the lettuce on the side.","베이컨은 빼고, 버거에 피클 두 배와 양파를 넣어 주세요. 양상추는 따로요.","no bacon","베이컨은 빼고","556","3"]
+  ],
+  [
+    ["Everything but onions. Put the pickles on the side.","양파만 빼고 전부 주세요. 그중 피클은 따로 담아 주세요.","everything but …","…만 빼고 전부","1234","5"],
+    ["All six toppings, please. Double the cheese and put the bacon on the side.","여섯 가지 다 주세요. 치즈는 두 장, 베이컨은 따로요.","all six toppings","토핑 여섯 가지 전부","113456","2"],
+    ["Everything except bacon and pickles. Extra tomato, please.","베이컨과 피클만 빼고 전부요. 토마토는 두 쪽 주세요.","everything except …","…을 제외하고 전부","13446"],
+    ["The works, please! Hold the lettuce and put the onions on the side.","토핑은 다 넣어 주세요! 단, 양상추는 빼고 양파는 따로요.","the works","가능한 토핑을 전부","1245","6"]
+  ]
+];
+
+const cafe = [
+  [
+    ["A regular coffee with milk, please.","보통 사이즈 커피에 우유를 넣어 주세요.","regular","기본 크기","13"],
+    ["A large iced tea with a slice of lemon.","큰 아이스티에 레몬 한 조각 주세요.","a slice of lemon","레몬 한 조각","256","L"],
+    ["I'll go with a regular black coffee. No sugar.","보통 사이즈 블랙커피로 할게요. 설탕은 빼 주세요.","black coffee","우유를 넣지 않은 커피","1"],
+    ["Could I get a large tea with milk and syrup?","차는 큰 사이즈에 우유랑 시럽 넣어 주실래요?","Could I get …?","… 주실래요?","234","L"]
+  ],[
+    ["Large, please. Iced coffee, no milk.","큰 아이스커피요. 우유는 빼 주세요.","no milk","우유 없이","15","L"],
+    ["Regular tea with milk. Hold the syrup.","보통 사이즈 차에 우유 넣고 시럽은 빼 주세요.","hold the syrup","시럽은 빼 주세요","23"],
+    ["A large hot coffee with syrup but no milk.","큰 따뜻한 커피에 시럽만 넣어 주세요. 우유는 빼고요.","hot coffee","뜨거운 커피라 얼음은 빼요","14","L"],
+    ["Regular iced tea, please. Unsweetened, with lemon.","보통 아이스티에 시럽 없이 레몬 넣어 주세요.","unsweetened","단맛을 내지 않은","256"]
+  ],[
+    ["A regular tea with two slices of lemon, please.","보통 사이즈 차에 레몬 두 조각 부탁해요.","two slices","두 조각","266"],
+    ["Large coffee. Two pumps of syrup and a splash of milk.","큰 커피에 시럽 두 번, 우유는 살짝 넣어 주세요.","two pumps","시럽 펌프를 두 번 눌러요","1344","L"],
+    ["Regular iced tea with extra ice. Nothing else.","보통 아이스티에 얼음을 두 배로요. 다른 건 넣지 마세요.","extra ice","여기서는 얼음 두 번","255"],
+    ["A large iced coffee, double the milk, one pump of syrup.","큰 아이스커피요. 우유는 두 배로, 시럽은 한 번만요.","one pump","시럽 한 번","13345","L"]
+  ],[
+    ["Can I have a large iced coffee with milk?","큰 아이스커피에 우유 넣어 주실래요?","iced coffee","커피에 얼음을 넣어요","135","L"],
+    ["A regular hot tea with lemon and one pump of syrup.","보통 사이즈 따뜻한 차에 레몬이랑 시럽 한 번 넣어 주세요.","hot tea","얼음을 넣지 않은 차","246"],
+    ["Large iced tea with milk. Leave out the sweetener.","큰 아이스티에 우유요. 단 건 넣지 말아 주세요.","leave out the sweetener","시럽을 빼 주세요","235","L"],
+    ["Just a regular coffee with milk. Make it iced, please.","보통 커피에 우유만요. 아이스로 부탁해요.","make it iced","얼음을 넣어 주세요","135"]
+  ],[
+    ["Regular hot tea. Lemon instead of milk, please.","보통 사이즈 따뜻한 차요. 우유 대신 레몬으로 주세요.","instead of milk","우유 대신","26"],
+    ["A large black coffee over ice. Skip the syrup.","큰 블랙커피에 얼음 넣고 시럽은 빼 주세요.","over ice","얼음을 담은 잔에","15","L"],
+    ["Regular tea with syrup. Swap the tea for coffee.","보통 차에 시럽 넣어 주세요. 차를 커피로 바꿀게요.","swap A for B","A를 빼고 B로 바꿔요","14"],
+    ["A large iced tea. Instead of syrup, add extra lemon.","큰 아이스티에 시럽 대신 레몬 두 조각 넣어 주세요.","extra lemon","레몬을 한 조각 더","2566","L"]
+  ],[
+    ["Make that a large tea with milk, not a regular.","보통 말고 큰 사이즈로 바꿀게요. 차에 우유 넣어 주세요.","make that a large","큰 사이즈로 바꿀게요","23","L"],
+    ["Regular coffee with milk. Actually, make it black.","보통 커피에 우유요. 아, 그냥 블랙으로 할게요.","make it black","우유는 빼 주세요","1"],
+    ["Large iced tea. On second thought, make it hot. Keep the lemon.","큰 아이스티요. 다시 생각해 보니 따뜻한 게 좋겠어요. 레몬은 넣어 주세요.","keep the lemon","레몬은 그대로 넣어요","26","L"],
+    ["Regular iced coffee with syrup. Scratch the syrup. Just milk.","보통 아이스커피에 시럽요. 아, 시럽 말고 우유만 넣어 주세요.","scratch the syrup","시럽은 취소할게요","135"]
+  ],[
+    ["A regular iced tea with lemon and a pump of syrup.","보통 아이스티에 레몬이랑 시럽 한 번 넣어 주세요.","a pump of syrup","시럽을 한 번","2456"],
+    ["Large iced coffee. Extra ice, milk, and no syrup.","큰 아이스커피에 얼음은 두 배로, 우유도 넣고 시럽은 빼 주세요.","extra ice","얼음은 두 번","1355","L"],
+    ["Regular hot coffee. Double the syrup, not the milk. One splash of milk is fine.","보통 따뜻한 커피요. 시럽만 두 배, 우유는 한 번이면 돼요.","double the syrup","시럽만 두 번","1344"],
+    ["Large tea over ice. Two slices of lemon and no syrup.","큰 차에 얼음 넣고, 레몬 두 조각요. 시럽은 빼 주세요.","no syrup","시럽은 빼요","2566","L"]
+  ],[
+    ["A large iced tea, two pumps of syrup and extra lemon.","큰 아이스티요. 시럽은 두 번, 레몬은 두 조각 주세요.","two pumps of syrup","시럽을 두 번","244566","L"],
+    ["Regular iced coffee with milk. Two pumps of syrup. Actually, just one.","보통 아이스커피에 우유요. 시럽 두 번… 아, 한 번만요.","just one","앞에서 말한 시럽을 한 번만","1345"],
+    ["A large iced coffee with extra ice and double the syrup, but hold the milk.","큰 아이스커피요. 얼음과 시럽은 두 배씩, 우유는 빼 주세요.","hold the milk","우유를 빼요","14455","L"],
+    ["Large iced tea with lemon and syrup. Make it a regular and leave out the syrup. Extra ice!","큰 레몬 아이스티에 시럽요. 보통 사이즈로 바꾸고 시럽은 뺄게요. 얼음은 두 배로요!","make it a regular","보통 사이즈로 바꿔요","2556"]
+  ]
+];
+const iceCream = [
+  [
+    ["One scoop of vanilla in a cone, please.","콘에 바닐라 한 스쿱 주세요.","a scoop of","아이스크림 한 덩이","1"],
+    ["A cup of chocolate ice cream with a cherry on top.","컵에 초콜릿 아이스크림 한 스쿱, 위에 체리 하나요.","on top","맨 위에","26","C"],
+    ["A single scoop of strawberry in a cone with sprinkles.","콘에 딸기 한 스쿱이랑 스프링클 주세요.","a single scoop","한 스쿱만","35"],
+    ["A scoop of mint in a cup. No toppings, please.","컵에 민트 한 스쿱이요. 토핑은 빼 주세요.","no toppings","스프링클과 체리 없이","4","C"]
+  ],[
+    ["In a cup, please. Chocolate with sprinkles, no cherry.","컵에 초콜릿이랑 스프링클요. 체리는 빼 주세요.","in a cup","컵에 담아서","25","C"],
+    ["A vanilla cone with a cherry. Skip the sprinkles.","바닐라 콘 위에 체리 하나요. 스프링클은 빼 주세요.","skip the sprinkles","스프링클은 빼 주세요","16"],
+    ["A cup with a scoop of mint and a cherry. That's all.","컵에 민트 한 스쿱이랑 체리 하나요. 그게 다예요.","that's all","더 넣지 않아요","46","C"],
+    ["A chocolate cone with sprinkles. Hold the cherry.","콘에 초콜릿이랑 스프링클만요. 체리는 빼 주세요.","hold the cherry","체리를 빼요","25"]
+  ],[
+    ["Two scoops of strawberry in a cone.","딸기 두 스쿱을 콘에 담아 주세요.","two scoops of","같은 맛 두 스쿱","33"],
+    ["Two scoops in a cup, one vanilla and one mint.","컵에 두 스쿱요. 바닐라와 민트 하나씩요.","one … and one …","두 가지 맛을 하나씩","14","C"],
+    ["Double chocolate in a cone, with a cherry.","콘에 초콜릿 두 스쿱이랑 체리 하나요.","double chocolate","여기서는 초콜릿 두 스쿱","226"],
+    ["A cup with two scoops of vanilla and extra sprinkles.","컵에 바닐라 두 스쿱과 스프링클 두 번 부탁해요.","extra sprinkles","스프링클 두 번","1155","C"]
+  ],[
+    ["Vanilla on the bottom, chocolate on top. In a cone.","콘에 바닐라를 아래에, 초콜릿을 위에 올려 주세요.","on the bottom","맨 아래에","12","",true],
+    ["Mint on top of chocolate, please. In a cup.","컵에 초콜릿부터 담고 위에 민트를 올려 주세요.","A on top of B","B부터 담고 A를 올려요","24","C",true],
+    ["Strawberry under vanilla in a cone. Add a cherry.","콘에 딸기가 아래, 바닐라가 위예요. 체리도 주세요.","A under B","A가 아래, B가 위","316","",true],
+    ["In a cup, chocolate first, then strawberry. Add sprinkles.","컵에 초콜릿 먼저, 딸기는 그 위에요. 스프링클도 주세요.","first … then …","먼저 … 그다음 …","235","C",true]
+  ],[
+    ["A mint cone instead of vanilla. Add sprinkles.","바닐라 대신 민트 콘에 스프링클도 주세요.","instead of vanilla","바닐라 대신","45"],
+    ["A cup of strawberry ice cream. A cherry rather than sprinkles.","컵에 딸기 아이스크림요. 스프링클 말고 체리 하나요.","rather than","… 말고","36","C"],
+    ["A scoop each of mint and chocolate in a cone. Swap the mint for vanilla.","콘에 민트랑 초콜릿 한 스쿱씩요. 민트는 바닐라로 바꿔 주세요.","a scoop each","각각 한 스쿱","12"],
+    ["A cone with a scoop of strawberry. Give me two cherries instead of one.","콘에 딸기 한 스쿱이요. 체리는 하나 말고 두 개 주세요.","two instead of one","하나 대신 두 개","366"]
+  ],[
+    ["A vanilla cone with sprinkles. Actually, put it in a cup.","바닐라 콘에 스프링클요. 아, 컵에 담아 주세요.","put it in a cup","컵으로 바꿔요","15","C"],
+    ["A cup with two scoops of mint. Make that one mint and one chocolate.","컵에 민트 두 스쿱요. 민트랑 초콜릿 하나씩으로 바꿀게요.","make that …","방금 주문을 바꿔요","24","C"],
+    ["A strawberry cone with a cherry. Wait, make that two cherries.","딸기 콘에 체리 하나요. 잠깐, 체리는 두 개로 해 주세요.","make that two","두 개로 바꿀게요","366"],
+    ["A cup of vanilla with sprinkles and a cherry. Actually, lose the sprinkles.","컵에 바닐라랑 스프링클, 체리요. 아, 스프링클은 빼 주세요.","lose the sprinkles","스프링클은 빼 주세요","16","C"]
+  ],[
+    ["One scoop each of chocolate and strawberry in a cup. Add both toppings.","컵에 초콜릿과 딸기 한 스쿱씩요. 토핑은 두 가지 다요.","both toppings","스프링클과 체리 둘 다","2356","C"],
+    ["A cone, please. Two scoops of mint with sprinkles and a cherry.","콘에 민트 두 스쿱, 스프링클이랑 체리 하나요.","with sprinkles","스프링클을 뿌려서","4456"],
+    ["Vanilla on top of mint in a cup. Two cherries, no sprinkles.","컵에 민트부터, 그 위에 바닐라요. 체리 두 개만 얹어 주세요.","on top of mint","민트 위에","4166","C",true],
+    ["Chocolate under strawberry, in a cone. Double the sprinkles.","콘에 초콜릿이 아래, 딸기가 위예요. 스프링클은 두 배로요.","under strawberry","딸기 아래에","2355","",true]
+  ],[
+    ["Two scoops in a cup. Chocolate on the bottom, vanilla on top. Finish with a cherry.","컵에 두 스쿱요. 초콜릿이 아래, 바닐라가 위예요. 마지막에 체리 하나요.","finish with","마지막에 올려요","216","C",true],
+    ["A cone with mint on top of strawberry. Extra sprinkles and one cherry.","콘에 딸기 먼저, 민트가 위예요. 스프링클 두 번이랑 체리 하나요.","mint on top of strawberry","딸기 위에 민트","34556","",true],
+    ["A cup, please. Two scoops of chocolate and one of mint. Both toppings, please.","컵에 초콜릿 두 스쿱과 민트 한 스쿱요. 토핑 둘 다 주세요.","one of mint","민트는 한 스쿱","22456","C"],
+    ["One scoop of each flavor in a cup. Hold the mint. Add sprinkles and two cherries.","컵에 모든 맛을 한 스쿱씩요. 민트만 빼 주세요. 스프링클과 체리 두 개도요.","each flavor","각각의 맛을 하나씩","123566","C"]
+  ]
+];
+const conversations = [
+  [
+    ["I'm not a fan of onions. Can you leave them off?","양파를 별로 안 좋아해요. 빼 주실래요?","Sure, no onions.","그럼요. 양파는 뺄게요.","Sure, extra onions.","양파를 더 넣을게요.","leave them off는 빼 달라는 말이에요."],
+    ["I changed my mind. Is it too late to change my order?","마음이 바뀌었어요. 지금 주문을 바꿔도 되나요?","Not at all. What would you like?","물론이죠. 어떻게 바꿔 드릴까요?","Yes. I'll keep it as it is.","네. 원래 주문대로 할게요.","바꿔 줄 수 있으니 너무 늦지 않았다고 답하세요."]
+  ],[
+    ["Do you have anything cold without milk?","우유가 안 들어가는 시원한 음료 있어요?","How about an iced coffee, black?","우유 없는 아이스커피는 어떠세요?","How about a hot coffee with milk?","우유를 넣은 따뜻한 커피는요?","cold와 without milk를 둘 다 확인하세요."],
+    ["Can I get the next size up?","한 사이즈 더 큰 걸로 될까요?","Sure. Would you like a large?","네. 큰 사이즈로 드릴까요?","Sure. Would you like a smaller one?","네. 더 작은 걸로 드릴까요?","size up은 한 단계 크게 해 달라는 말이에요."]
+  ],[
+    ["I'm taking this on the bus. Can I get a spoon instead of a cone?","버스에서 먹을 거예요. 콘 대신 숟가락을 줄 수 있어요?","Of course. I'll get you a cup and spoon.","그럼요. 컵과 숟가락을 드릴게요.","Sure. I'll use a waffle cone.","네. 와플 콘에 담을게요.","instead of a cone은 콘 말고 달라는 뜻이에요."],
+    ["I picked the wrong container. Can I switch?","용기를 잘못 골랐어요. 바꿀 수 있나요?","Of course. A cup or a cone?","물론이죠. 컵인가요, 콘인가요?","What flavor would you like instead?","대신 어떤 맛을 드릴까요?","container는 맛이 아니라 담는 용기예요."]
+  ],[
+    ["Could you leave out one of the toppings?","토핑 하나를 빼 주실래요?","Sure. Which one should I leave out?","네. 어떤 걸 빼 드릴까요?","Which one should I double?","어떤 걸 두 배로 넣어 드릴까요?","leave out은 넣지 말라는 말이에요."],
+    ["Can I swap one topping for another?","토핑 하나를 다른 걸로 바꿀 수 있나요?","Of course. What would you like instead?","그럼요. 대신 뭘 드릴까요?","So you'd like the same toppings?","그럼 같은 토핑을 원하시나요?","swap은 원래 것을 다른 것으로 바꾼다는 뜻이에요."]
+  ],[
+    ["I'm cutting back on sugar. Can I get it unsweetened?","설탕을 줄이고 있어요. 달지 않게 해 주실래요?","Sure, I'll skip the syrup.","네. 시럽은 뺄게요.","Sure, I'll add extra syrup.","네. 시럽을 더 넣을게요.","unsweetened는 단맛을 더하지 말라는 뜻이에요."],
+    ["Wait, I forgot to ask. Can I have my coffee black?","잠깐, 깜빡했어요. 블랙으로 해 주실 수 있나요?","No problem. I'll leave out the milk.","네. 우유는 뺄게요.","No problem. I'll add some milk.","네. 우유를 넣을게요.","black coffee에는 우유가 들어가지 않아요."]
+  ],[
+    ["Could I get just one topping?","토핑을 하나만 고를 수 있나요?","Yes. Which one would you like?","네. 어떤 걸 원하세요?","Sure. I'll add both.","그럼요. 두 가지 다 넣을게요.","just one은 하나만 달라는 말이에요."],
+    ["Can I mix two flavors in one cup?","컵 하나에 두 가지 맛을 담을 수 있어요?","Sure. Which two would you like?","그럼요. 어떤 두 가지로 할까요?","Sure. I'll put them in two cups.","네. 컵 두 개에 나눠 드릴게요.","in one cup은 한 컵에 같이 달라는 뜻이에요."]
+  ],[
+    ["I just want two toppings. Is that okay?","토핑 두 가지만 넣어도 되나요?","Sure. Which two?","네. 어떤 두 가지요?","You'd like a double portion of one?","한 가지를 두 배로 드릴까요?","two toppings는 토핑 두 가지예요."],
+    ["Could you change my order before you start?","만들기 전에 주문을 바꿔도 될까요?","Sure, I haven't started yet.","네. 아직 시작하지 않았어요.","Sorry, it's already on your table.","죄송해요. 이미 손님 테이블에 있어요.","아직 만들기 전이니 주문을 바꿀 수 있어요."]
+  ],[
+    ["Can you sweeten it without adding any milk?","우유는 안 넣고 달게 해 줄 수 있어요?","I can add syrup instead.","대신 시럽을 넣을 수 있어요.","I can add a little milk.","우유를 조금 넣을 수 있어요.","sweeten은 달게 하라는 말이고 without은 빼라는 뜻이에요."],
+    ["I need to warm up. Can we skip the ice?","몸 좀 녹여야겠어요. 얼음을 빼도 될까요?","Sure, I'll make it hot.","물론이죠. 따뜻하게 드릴게요.","Sure, I'll double the ice.","네. 얼음을 두 배로 넣을게요.","warm up과 skip the ice를 같이 보세요."]
+  ],[
+    ["Can you put a cherry on top?","맨 위에 체리를 올려 줄 수 있나요?","Sure. What flavor goes underneath?","네. 아래에는 무슨 맛을 담을까요?","Sure. I'll put the cherry at the bottom.","네. 체리를 맨 아래에 넣을게요.","on top은 위, underneath는 그 아래예요."],
+    ["Can I get an extra cherry?","체리를 하나 더 주실 수 있어요?","Sure. Two cherries in total?","그럼요. 모두 두 개 맞죠?","Sure. No cherries at all?","네. 체리는 하나도 없이요?","an extra cherry는 원래 하나에 하나 더예요."]
+  ],[
+    ["Can I have it without bacon?","베이컨 없이도 되나요?","Sure, I'll leave it out.","네. 베이컨을 빼 드릴게요.","Sure, I'll put the bacon back in.","네. 베이컨을 다시 넣을게요.","without bacon은 베이컨 없이 달라는 뜻이에요."],
+    ["Can I get one topping on a separate plate?","토핑 하나를 다른 접시에 줄 수 있어요?","Sure. Which one goes on the side?","네. 뭘 따로 드릴까요?","So everything goes on the burger?","그러면 전부 버거에 넣을까요?","a separate plate는 버거와 따로 담는 접시예요."]
+  ],[
+    ["Could I have that with no added sugar?","설탕을 넣지 않고 해 주실래요?","Sure. No syrup, then.","네. 그러면 시럽은 빼 드릴게요.","Sure. Two pumps of syrup, then.","네. 그러면 시럽은 두 번 넣을게요.","no added sugar니까 단 시럽은 빼세요."],
+    ["Can I change how sweet it is?","단맛을 조절할 수 있을까요?","Sure. How much syrup would you like?","네. 시럽 얼마나 넣어 드릴까요?","How much ice would you like?","얼음 얼마나 넣어 드릴까요?","단맛을 바꾸려면 시럽 양을 물어보세요."]
+  ],[
+    ["Could you skip the fruit topping?","과일 토핑을 빼 주실래요?","Sure, no cherry.","그럼요. 체리는 뺄게요.","Sure, I'll add a cherry.","네. 체리를 하나 넣을게요.","과일 토핑은 체리예요. skip은 빼 달라는 말이에요."],
+    ["Can I change just the toppings and keep the same flavor?","맛은 그대로 두고 토핑만 바꿀 수 있어요?","Sure. Which topping should I remove?","네. 어떤 토핑을 뺄까요?","Which flavor should I replace?","어떤 맛을 바꿔 드릴까요?","keep the same flavor니까 맛은 그대로예요."]
+  ]
+];
+const nightThemes=['왼쪽과 오른쪽','순한 맛과 매운맛','왼쪽부터 꽂기','전체와 반쪽','빼 주세요','처음과 끝','두 배로','대신 넣기','사이에 끼우기','주문 변경','이것만 빼고','야시장 마감'];
+const nightOrders = [
+  [
+    ["Pepperoni on the left half, mushrooms on the right, please.","왼쪽 반은 페퍼로니, 오른쪽 반은 버섯으로 주세요.","on the left half","피자의 왼쪽 절반에","1","2"],
+    ["Olives on the left and onions on the right.","왼쪽엔 올리브, 오른쪽엔 양파요.","on the right","오른쪽 절반에","3","4"],
+    ["Can I get corn on the left half and peppers on the right?","왼쪽 반엔 옥수수, 오른쪽 반엔 피망 올려 주실래요?","Can I get …?","… 주실래요?","6","5"],
+    ["I'd like mushrooms and olives on the left, pepperoni on the right.","왼쪽엔 버섯이랑 올리브, 오른쪽엔 페퍼로니 주세요.","I'd like …","… 주세요","23","1"],
+    ["Left half: onions. Right half: corn and olives.","왼쪽 반은 양파, 오른쪽 반은 옥수수랑 올리브요.","left half","왼쪽 절반","4","36"],
+    ["Pepperoni and peppers on the left. Onions on the right.","왼쪽엔 페퍼로니랑 피망, 오른쪽엔 양파요.","pepperoni and peppers","페퍼로니와 피망 둘 다","15","4"],
+    ["I'll have olives on the left and mushrooms on the right.","왼쪽은 올리브, 오른쪽은 버섯으로 할게요.","I'll have …","…로 할게요","3","2"],
+    ["Corn and onions on the left half, please. Pepperoni and olives on the right.","왼쪽 반엔 옥수수랑 양파, 오른쪽엔 페퍼로니랑 올리브 주세요.","A and B","A와 B 둘 다","46","13"]
+  ],
+  [
+    ["Mild ramen with an egg, please.","순한 라멘에 달걀 넣어 주세요.","mild","맵지 않은, 순한","1","0"],
+    ["Spicy ramen with pork and seaweed.","매운 라멘에 돼지고기랑 김 넣어 주세요.","spicy","매운","24","1"],
+    ["Can I get mild ramen with corn and bean sprouts?","순한 라멘에 옥수수랑 숙주 넣어 주실래요?","bean sprouts","숙주","35","0"],
+    ["I'd like spicy ramen with garlic and an egg.","마늘이랑 달걀 넣은 매운 라멘 주세요.","I'd like …","… 주세요","16","1"],
+    ["A bowl of mild ramen with pork, please.","순한 라멘 한 그릇에 돼지고기 넣어 주세요.","a bowl of","한 그릇","2","0"],
+    ["Mild, please. Egg, corn, and seaweed.","순한 맛으로요. 달걀, 옥수수, 김 넣어 주세요.","mild, please","순한 맛으로 주세요","134","0"],
+    ["I'll have spicy ramen with seaweed and bean sprouts.","김이랑 숙주 넣은 매운 라멘으로 할게요.","I'll have …","…로 할게요","45","1"],
+    ["Spicy ramen, please. Pork, corn, and garlic on top.","매운 라멘 주세요. 위에 돼지고기, 옥수수, 마늘 올려 주세요.","on top","위에 올려서","236","1"]
+  ],
+  [
+    ["Shrimp and beef, from left to right. With salt, please.","왼쪽부터 새우, 소고기 순서로요. 소금 뿌려 주세요.","from left to right","왼쪽에서 오른쪽으로","12","0"],
+    ["Onion, corn, onion, with sauce.","양파, 옥수수, 양파 순서로 소스 발라 주세요.","with sauce","소스를 발라서","454","1"],
+    ["Mushroom first, then shrimp. Salt, please.","버섯 먼저, 그다음 새우요. 소금으로요.","first … then …","먼저 … 그다음 …","61","0"],
+    ["Can I get beef, pepper, beef? With sauce, please.","소고기, 피망, 소고기 순서로 주실래요? 소스 발라 주세요.","Can I get …?","… 주실래요?","232","1"],
+    ["Corn, mushroom, and shrimp, in that order. Salt.","옥수수, 버섯, 새우 순서로요. 소금 뿌려 주세요.","in that order","말한 순서대로","561","0"],
+    ["Pepper, then onion. Sauce, please.","피망, 그다음 양파요. 소스 발라 주세요.","then","그다음","34","1"],
+    ["I'd like shrimp, corn, and beef. Salt, please.","새우, 옥수수, 소고기 순서로 주세요. 소금으로요.","I'd like …","… 주세요","152","0"],
+    ["Four pieces: mushroom, onion, pepper, mushroom. Sauce, please.","네 조각이요. 버섯, 양파, 피망, 버섯 순서로 소스 발라 주세요.","four pieces","재료 네 조각","6436","1"]
+  ],
+  [
+    ["Mushrooms on the whole pizza. Add olives on the left.","피자 전체에 버섯, 왼쪽에는 올리브도 올려 주세요.","the whole pizza","피자 전체 · 양쪽 반 모두","23","2"],
+    ["Corn on both halves, please. Peppers on the right only.","옥수수는 양쪽 반에 다, 피망은 오른쪽에만 올려 주세요.","both halves","양쪽 반 모두","6","56"],
+    ["Pepperoni on the left only. Onions and olives on the right.","페퍼로니는 왼쪽에만, 오른쪽엔 양파랑 올리브요.","only","…에만","1","34"],
+    ["Onions all over, please. Pepperoni on the left too.","양파는 피자 전체에 올리고, 왼쪽엔 페퍼로니도 주세요.","all over","피자 전체에","14","4"],
+    ["Left half: mushrooms and corn. Right half: the same, plus pepperoni.","왼쪽 반은 버섯과 옥수수요. 오른쪽 반도 똑같이 하고 페퍼로니를 더해 주세요.","the same, plus …","똑같이 하고 …을 더해서","26","126"],
+    ["Peppers on the left half. On the right, just olives.","왼쪽 반엔 피망, 오른쪽엔 올리브만 올려 주세요.","just","…만","5","3"],
+    ["Pepperoni and mushrooms everywhere, please.","페퍼로니와 버섯을 피자 전체에 올려 주세요.","everywhere","피자 전체에","12","12"],
+    ["Olives on the right half only. Left half: onions, corn, and peppers.","올리브는 오른쪽 반에만, 왼쪽 반엔 양파, 옥수수, 피망이요.","on the right half only","오른쪽 반에만","456","3"]
+  ],
+  [
+    ["Mild ramen with pork and corn. Hold the egg.","순한 라멘에 돼지고기랑 옥수수요. 달걀은 빼 주세요.","hold the egg","달걀은 빼 주세요","23","0"],
+    ["Spicy, please. Egg and seaweed, no garlic.","맵게 해 주세요. 달걀이랑 김 넣고 마늘은 빼 주세요.","no garlic","마늘 없이","14","1"],
+    ["Mild ramen with sprouts and garlic. Skip the pork.","순한 라멘에 숙주랑 마늘요. 돼지고기는 빼 주세요.","skip the pork","돼지고기는 빼 주세요","56","0"],
+    ["Can I get spicy ramen without seaweed? Just egg and corn.","김 빼고 매운 라멘 주실래요? 달걀이랑 옥수수만요.","without","… 없이","13","1"],
+    ["Pork, seaweed, and sprouts. Not spicy, please.","돼지고기, 김, 숙주요. 맵지 않게 해 주세요.","not spicy","맵지 않게 · 순한 맛","245","0"],
+    ["Spicy ramen with just garlic and pork. Leave out the corn.","매운 라멘에 마늘이랑 돼지고기만요. 옥수수는 빼 주세요.","leave out","빼다","26","1"],
+    ["Mild ramen with egg, corn, and sprouts, please. No pork.","순한 라멘에 달걀, 옥수수, 숙주 넣어 주세요. 돼지고기는 빼고요.","no pork","돼지고기 없이","135","0"],
+    ["I'd like it spicy, with seaweed and sprouts. Hold the egg and the garlic.","매운맛에 김이랑 숙주 넣어 주세요. 달걀이랑 마늘은 빼고요.","hold A and B","A와 B를 빼 주세요","45","1"]
+  ],
+  [
+    ["Start with beef and end with shrimp. Salt, please.","소고기로 시작해서 새우로 끝내 주세요. 소금으로요.","start with … end with …","…로 시작해서 …로 끝내다","21","0"],
+    ["Corn first, mushroom in the middle, beef last. With sauce.","옥수수 먼저, 가운데 버섯, 마지막에 소고기요. 소스 발라 주세요.","in the middle","가운데에","562","1"],
+    ["Shrimp on both ends with an onion in between. Sauce, please.","양쪽 끝에 새우, 그 사이에 양파요. 소스 발라 주세요.","in between","그 사이에","141","1"],
+    ["Pepper, mushroom, pepper. No sauce, just salt.","피망, 버섯, 피망 순서요. 소스 말고 소금만요.","no sauce, just salt","소스 없이 소금만","363","0"],
+    ["Beef on each end. In the middle, corn and then onion. Salt, please.","양쪽 끝에 소고기, 가운데엔 옥수수 그다음 양파요. 소금으로요.","on each end","양쪽 끝에","2542","0"],
+    ["Mushroom, shrimp, and corn, left to right. Salt.","왼쪽부터 버섯, 새우, 옥수수요. 소금 뿌려 주세요.","left to right","왼쪽부터 오른쪽으로","615","0"],
+    ["Shrimp, then pepper, and end with a mushroom. Sauce, please.","새우, 피망 다음에 버섯으로 끝내 주세요. 소스 발라 주세요.","end with","…로 끝내다","136","1"],
+    ["Onion first and onion last. Beef, corn, and pepper in between. With sauce.","처음과 끝은 양파, 그 사이엔 소고기, 옥수수, 피망 순서요. 소스 발라 주세요.","first and last","처음과 마지막","42534","1"]
+  ],
+  [
+    ["Double pepperoni on the left, mushrooms on the right.","왼쪽엔 페퍼로니 두 배, 오른쪽엔 버섯이요.","double pepperoni","페퍼로니 두 배","11","2"],
+    ["Extra olives on the right. Corn on the left.","오른쪽엔 올리브를 두 배로, 왼쪽엔 옥수수요.","extra olives","올리브를 더 많이 · 여기선 두 번","6","33"],
+    ["Twice the mushrooms on the left. Onions and peppers on the right.","왼쪽엔 버섯 두 배, 오른쪽엔 양파랑 피망이요.","twice the …","…을 두 배로","22","45"],
+    ["Pepperoni on both halves, and extra corn on the left.","페퍼로니는 양쪽 반 다, 왼쪽엔 옥수수를 두 배로 올려 주세요.","extra corn","옥수수를 두 번","166","1"],
+    ["Onions on the left, a double helping of peppers on the right.","왼쪽엔 양파, 오른쪽엔 피망 두 배요.","a double helping","두 배 분량","4","55"],
+    ["Mushrooms and olives on the left. Double the onions on the right.","왼쪽엔 버섯과 올리브, 오른쪽엔 양파를 두 배로 주세요.","double the onions","양파를 두 배로","23","44"],
+    ["Two portions of pepperoni on the right, please. Peppers and corn on the left.","오른쪽엔 페퍼로니 두 번 분량, 왼쪽엔 피망이랑 옥수수 주세요.","two portions of","두 번 분량","56","11"],
+    ["Double olives on the left, double corn on the right, and onions on both halves.","왼쪽엔 올리브 두 배, 오른쪽엔 옥수수 두 배, 양파는 양쪽 다 올려 주세요.","on both halves","양쪽 반 모두","334","466"]
+  ],
+  [
+    ["Mild ramen with corn instead of egg.","순한 라멘에 달걀 대신 옥수수 넣어 주세요.","A instead of B","B 대신 A","3","0"],
+    ["Spicy, please. Egg and seaweed instead of pork.","맵게 해 주세요. 돼지고기 대신 달걀이랑 김으로요.","instead of pork","돼지고기 대신","14","1"],
+    ["Spicy ramen with garlic and pork. Make it mild instead.","마늘이랑 돼지고기 넣은 매운 라멘이요. 아니, 순한 맛으로 바꿔 주세요.","make it mild","순한 맛으로 바꾸다","26","0"],
+    ["Sprouts rather than corn, please. Egg and garlic too. Spicy.","옥수수 말고 숙주로요. 달걀이랑 마늘도요. 맵게 해 주세요.","A rather than B","B 말고 A","156","1"],
+    ["Mild ramen with pork, seaweed, and corn. Swap the seaweed for sprouts.","순한 라멘에 돼지고기, 김, 옥수수요. 김을 숙주로 바꿔 주세요.","swap A for B","A를 빼고 B로 바꾸다","235","0"],
+    ["Egg and corn, please. Mild instead of spicy.","달걀이랑 옥수수 주세요. 매운맛 말고 순한 맛으로요.","mild instead of spicy","매운맛 대신 순한 맛","13","0"],
+    ["Spicy ramen with seaweed. Could I have two eggs instead of garlic?","매운 라멘에 김이요. 마늘 대신 달걀 두 개 넣어 주실래요?","two eggs","달걀 두 개","114","1"],
+    ["Mild ramen with garlic and sprouts. Change the garlic to pork, and add double seaweed.","순한 라멘에 마늘이랑 숙주요. 마늘은 돼지고기로 바꾸고, 김은 두 장 넣어 주세요.","change A to B","A를 B로 바꾸다","2445","0"]
+  ],
+  [
+    ["Two shrimp, then a pepper. Sauce, please.","새우 두 개, 그다음 피망 하나요. 소스 발라 주세요.","two shrimp","새우 두 개","113","1"],
+    ["Alternate beef and onion, starting with beef. Four pieces. Salt.","소고기와 양파를 번갈아, 소고기부터 네 조각이요. 소금으로요.","alternate","번갈아 꽂다","2424","0"],
+    ["Put a mushroom between two pieces of corn. Salt, please.","옥수수 두 조각 사이에 버섯 하나를 꽂아 주세요. 소금으로요.","between","… 사이에","565","0"],
+    ["A pepper, then two pieces of beef. Sauce on it.","피망 하나, 그다음 소고기 두 조각이요. 소스 발라 주세요.","two pieces of","두 조각","322","1"],
+    ["Shrimp first, with a mushroom after each shrimp. Two shrimp in total. Sauce.","새우부터요. 새우 뒤마다 버섯을 하나씩, 새우는 모두 두 개예요. 소스 발라 주세요.","after each","…마다 바로 뒤에","1616","1"],
+    ["Two onions in the middle, with a pepper on each end. Sauce.","가운데에 양파 두 개, 양쪽 끝엔 피망이요. 소스 발라 주세요.","two onions in the middle","가운데에 양파 두 개","3443","1"],
+    ["Beef, corn, shrimp, and another beef at the end. With salt.","소고기, 옥수수, 새우 순서에 맨 끝에 소고기를 하나 더요. 소금으로요.","another … at the end","맨 끝에 하나 더","2512","0"],
+    ["Five pieces. Shrimp in the center, a mushroom on each side of it, and onions on the ends. Sauce.","다섯 조각이에요. 가운데 새우, 그 양옆에 버섯, 양쪽 끝엔 양파요. 소스 발라 주세요.","on each side of it","그 양옆에","46164","1"]
+  ],
+  [
+    ["Onions on the left, olives on the right. Actually, make that corn on the right.","왼쪽엔 양파, 오른쪽엔 올리브요. 아, 오른쪽은 옥수수로 바꿀게요.","make that …","방금 말한 걸 …로 바꿀게요","4","6"],
+    ["Mushrooms and peppers on the left. Wait, move the peppers to the right.","왼쪽엔 버섯이랑 피망이요. 잠깐, 피망은 오른쪽으로 옮겨 주세요.","move A to B","A를 B로 옮기다","2","5"],
+    ["Double pepperoni on the right. On second thought, just one. Corn on the left.","오른쪽엔 페퍼로니 두 배요. 다시 생각해 보니 하나만요. 왼쪽엔 옥수수요.","on second thought","다시 생각해 보니","6","1"],
+    ["Olives on both halves. Scratch the olives on the left. Onions there instead.","올리브는 양쪽 반 다요. 아, 왼쪽 올리브는 취소하고 거기엔 양파로요.","scratch …","…은 취소","4","3"],
+    ["Corn and peppers on the left, mushrooms on the right. Actually, switch the halves.","왼쪽엔 옥수수랑 피망, 오른쪽엔 버섯이요. 아, 왼쪽과 오른쪽을 바꿔 주세요.","switch the halves","왼쪽과 오른쪽을 맞바꾸다","2","56"],
+    ["Pepperoni and onions on the left, mushrooms on the right. Hold on, add olives to the right too.","왼쪽엔 페퍼로니랑 양파, 오른쪽엔 버섯이요. 잠깐만요, 오른쪽에 올리브도 올려 주세요.","hold on","잠깐만요","14","23"],
+    ["Peppers on the right. Wait, make it extra peppers. Pepperoni on the left.","오른쪽엔 피망이요. 잠깐, 피망은 두 배로 해 주세요. 왼쪽엔 페퍼로니요.","make it extra …","…을 두 배로 해 주세요","1","55"],
+    ["Corn on both halves and olives on the left. Actually, no corn on the right. Put onions there.","옥수수는 양쪽 반 다, 왼쪽엔 올리브도요. 아, 오른쪽 옥수수는 빼고 거기엔 양파를 올려 주세요.","put … there","거기에 …을 올리다","36","4"]
+  ],
+  [
+    ["Everything but garlic, please. Mild.","마늘만 빼고 다 넣어 주세요. 순한 맛으로요.","everything but …","…만 빼고 전부","12345","0"],
+    ["Everything except pork and corn. Spicy, please.","돼지고기랑 옥수수만 빼고 전부요. 맵게 해 주세요.","everything except …","…을 제외하고 전부","1456","1"],
+    ["All six toppings, mild, with an extra egg.","토핑 여섯 가지 다 넣고 순한 맛으로요. 달걀은 하나 더 주세요.","all six toppings","토핑 여섯 가지 전부","1123456","0"],
+    ["Everything but the egg, spicy. Actually, keep the egg and drop the sprouts.","달걀만 빼고 다 넣어서 맵게요. 아, 달걀은 넣고 숙주를 빼 주세요.","drop","빼다","12346","1"],
+    ["Egg, pork, and corn, spicy. Actually, I'll go mild.","달걀, 돼지고기, 옥수수에 맵게요. 아, 순한 맛으로 할게요.","go mild","순한 맛으로 하다","123","0"],
+    ["Double seaweed and double garlic, plus one egg. Spicy.","김 두 배, 마늘 두 배에 달걀 하나 더해 주세요. 맵게요.","plus","…에 더해","14466","1"],
+    ["Everything except the meat. Double the sprouts, and keep it mild.","고기만 빼고 다 넣어 주세요. 숙주는 두 배로, 맛은 순하게요.","except the meat","고기만 빼고","134556","0"],
+    ["No egg, no pork. Everything else, with twice the corn. Spicy.","달걀이랑 돼지고기는 빼고 나머지 다요. 옥수수는 두 배, 맛은 맵게요.","everything else","나머지 전부","33456","1"]
+  ],
+  [
+    ["Shrimp, corn, beef. Actually, put the beef first. Salt, please.","새우, 옥수수, 소고기요. 아, 소고기를 맨 앞에 꽂아 주세요. 소금으로요.","put … first","…을 맨 앞에","215","0"],
+    ["Mushroom, onion, pepper, with salt. Wait, make it sauce, and add a shrimp at the end.","버섯, 양파, 피망에 소금이요. 잠깐, 소스로 바꾸고 맨 끝에 새우 하나 더해 주세요.","make it sauce","소스로 바꿔 주세요","6431","1"],
+    ["Beef, corn, beef. On second thought, swap the corn for a mushroom. Salt, please.","소고기, 옥수수, 소고기요. 다시 생각해 보니 옥수수를 버섯으로 바꿔 주세요. 소금으로요.","swap A for B","A를 빼고 B로 바꾸다","262","0"],
+    ["Pepper, shrimp, pepper, shrimp, with sauce. Scratch the last shrimp.","피망, 새우, 피망, 새우에 소스요. 마지막 새우는 취소할게요.","scratch the last …","마지막 …은 취소","313","1"],
+    ["Onion, beef, mushroom, corn. Reverse the order, please. Sauce.","양파, 소고기, 버섯, 옥수수요. 순서를 거꾸로 해 주세요. 소스 발라 주세요.","reverse the order","순서를 거꾸로","5624","1"],
+    ["Corn, shrimp, corn. Hmm, make that shrimp, corn, shrimp. Salt, please.","옥수수, 새우, 옥수수요. 음, 새우, 옥수수, 새우로 바꿀게요. 소금으로요.","make that …","방금 주문을 …로 바꿀게요","151","0"],
+    ["Five pieces: beef, pepper, onion, pepper, beef. Actually, change the onion to corn. Sauce.","다섯 조각이요. 소고기, 피망, 양파, 피망, 소고기요. 아, 양파는 옥수수로 바꿔 주세요. 소스 발라 주세요.","change A to B","A를 B로 바꾸다","23532","1"],
+    ["Last order! Shrimp, mushroom, beef, onion, corn, with salt. Oh, two shrimp at the front, and drop the corn.","마지막 주문이에요! 새우, 버섯, 소고기, 양파, 옥수수에 소금이요. 아, 맨 앞 새우는 두 개로 하고 옥수수는 빼 주세요.","at the front","맨 앞에","11624","0"]
+  ]
+];
+const nightChats = [
+  [
+    ["Can I get two toppings, one on each half?","반쪽마다 토핑을 하나씩 올릴 수 있어요?","Sure. Which goes on which side?","그럼요. 어느 쪽에 뭘 올릴까요?","Sure. One topping on the whole pizza?","네. 피자 전체에 토핑 하나요?","one on each half는 반쪽마다 하나씩이라는 뜻이에요."],
+    ["Is cheese already on every pizza?","치즈는 모든 피자에 기본으로 들어가요?","Yes. Every pizza starts with cheese.","네. 모든 피자는 치즈부터 깔아요.","No. Cheese costs extra.","아니요. 치즈는 따로 추가해야 해요.","이 가게 피자는 모두 치즈가 기본이에요."]
+  ],[
+    ["I love hot food. Can you make it spicy?","매운 음식 좋아해요. 맵게 해 주실래요?","Sure. Spicy it is.","그럼요. 맵게 할게요.","Sure. I'll keep it mild.","네. 순하게 할게요.","hot food는 여기서 매운 음식이에요."],
+    ["I can't handle spicy food. Is there a mild option?","매운 걸 잘 못 먹어요. 순한 맛도 있어요?","Yes. I'll make yours mild.","네. 순하게 해 드릴게요.","Yes. I'll make it extra spicy.","네. 아주 맵게 해 드릴게요.","can't handle spicy는 매운 걸 못 먹는다는 뜻이에요."]
+  ],[
+    ["Can I pick the order of the pieces?","꼬치 재료 순서를 골라도 돼요?","Of course. What goes first?","물론이죠. 뭘 먼저 꽂을까요?","Sure. I'll mix them up.","네. 섞어서 꽂을게요.","pick the order는 순서를 고른다는 뜻이에요."],
+    ["Can I get sauce instead of salt?","소금 말고 소스로 해 줄 수 있어요?","Sure. Sauce it is.","그럼요. 소스로 할게요.","Sure. Extra salt, then.","네. 그럼 소금을 더 뿌릴게요.","instead of salt는 소금 말고라는 뜻이에요."]
+  ],[
+    ["My kids want to share. Can both halves have corn?","아이들이랑 나눠 먹을 거예요. 양쪽 반 다 옥수수 올릴 수 있어요?","Sure. Corn on both sides.","그럼요. 양쪽 다 옥수수 올릴게요.","Sure. Corn on the left only.","네. 왼쪽에만 옥수수 올릴게요.","both halves는 왼쪽과 오른쪽 모두예요."],
+    ["Can one half have just one topping?","반쪽에는 토핑 하나만 올려도 돼요?","Sure. Which topping on that half?","그럼요. 그쪽엔 뭘 올릴까요?","Sure. I'll add three toppings.","네. 토핑 세 개 올릴게요.","just one topping은 토핑 하나만이라는 뜻이에요."]
+  ],[
+    ["Garlic is too strong for me. Can you leave it out?","마늘은 저한테 너무 세요. 빼 주실래요?","Sure, no garlic.","네. 마늘은 뺄게요.","Sure, extra garlic.","네. 마늘을 더 넣을게요.","leave it out은 빼 달라는 말이에요."],
+    ["Can I get just two toppings?","토핑 두 가지만 넣어도 돼요?","Sure. Which two would you like?","그럼요. 어떤 두 가지로 할까요?","Sure. I'll add all six.","네. 여섯 가지 다 넣을게요.","just two toppings는 토핑 두 가지만이라는 뜻이에요."]
+  ],[
+    ["I eat from the left. Can I have corn as my first bite?","저는 왼쪽부터 먹어요. 첫 입을 옥수수로 할 수 있어요?","Sure. Corn goes on the left end.","그럼요. 옥수수를 왼쪽 끝에 꽂을게요.","Sure. Corn goes on the right end.","네. 옥수수를 오른쪽 끝에 꽂을게요.","왼쪽부터 먹으니 첫 입은 왼쪽 끝이에요."],
+    ["I'm not big on sauce. Can I just have salt?","저는 소스를 별로 안 좋아해요. 소금만 해 줄 수 있어요?","Sure. Just salt, no sauce.","네. 소스 없이 소금만 할게요.","Sure. I'll add extra sauce.","네. 소스를 더 바를게요.","just salt는 소스 없이 소금만이라는 뜻이에요."]
+  ],[
+    ["Olives are my favorite. Can I get extra on one half?","올리브를 제일 좋아해요. 한쪽 반에 더 올려 줄 수 있어요?","Sure. Which half gets extra olives?","그럼요. 어느 쪽에 올리브를 더 올릴까요?","Sure. I'll leave the olives off.","네. 올리브는 뺄게요.","extra는 더 많이라는 뜻이에요."],
+    ["Can I get a double portion of one topping?","토핑 하나를 두 배로 올릴 수 있어요?","Sure. Which one, and on which side?","그럼요. 어떤 걸 어느 쪽에 올릴까요?","Sure. I'll leave that one off.","네. 그건 뺄게요.","a double portion은 두 배 분량이에요."]
+  ],[
+    ["I don't eat meat. Is that a problem?","저는 고기를 안 먹어요. 괜찮을까요?","No problem. I'll skip the pork.","괜찮아요. 돼지고기는 뺄게요.","No problem. I'll add extra pork.","괜찮아요. 돼지고기를 더 넣을게요.","고기를 안 먹으니 돼지고기를 빼야 해요."],
+    ["Spicy ramen is my usual, but my throat hurts today.","평소엔 매운 라멘인데 오늘은 목이 아파요.","Then how about mild today?","그럼 오늘은 순한 맛 어떠세요?","Then how about extra spicy?","그럼 더 맵게 할까요?","목이 아프면 순한 맛이 맞아요."]
+  ],[
+    ["Can you alternate beef and onion?","소고기랑 양파를 번갈아 꽂아 줄 수 있어요?","Sure. Which should I start with?","그럼요. 어느 걸 먼저 꽂을까요?","Sure. All the beef first?","네. 소고기부터 전부 꽂을까요?","alternate는 번갈아 가며 놓으라는 뜻이에요."],
+    ["I like crunchy ends. Can you put peppers there?","양쪽 끝은 아삭한 게 좋아요. 거기에 피망 꽂아 줄 수 있어요?","Sure. Peppers on both ends.","그럼요. 양쪽 끝에 피망을 꽂을게요.","Sure. Peppers in the middle.","네. 피망은 가운데에 꽂을게요.","ends는 양쪽 끝이에요."]
+  ],[
+    ["Sorry, I mixed up my sides. Can I fix that?","죄송해요. 왼쪽 오른쪽을 헷갈렸어요. 고쳐도 돼요?","Sure. Tell me what goes where.","그럼요. 어디에 뭘 올릴지 말씀해 주세요.","Sorry, it's already in the oven.","죄송해요. 벌써 오븐에 들어갔어요.","아직 만들기 전이니 고칠 수 있어요."],
+    ["I forgot one topping. Can I add it?","토핑 하나를 깜빡했어요. 추가해도 돼요?","Of course. What should I add?","물론이죠. 뭘 더 올릴까요?","Of course. What should I take off?","물론이죠. 뭘 뺄까요?","add는 더 넣는다는 뜻이에요."]
+  ],[
+    ["I'm really hungry. Can I load it up?","배가 정말 고파요. 토핑을 듬뿍 넣어도 돼요?","Sure. Just tell me what to leave out.","그럼요. 뺄 것만 말씀해 주세요.","Sure. Just plain noodles, then?","네. 그럼 면만 드릴까요?","load it up은 듬뿍 넣어 달라는 뜻이에요."],
+    ["I want lots of seaweed and garlic. Is double okay?","김이랑 마늘을 많이 먹고 싶어요. 두 배로 돼요?","Sure. Double both of them.","그럼요. 둘 다 두 배로 넣을게요.","Sure. Double the noodles.","네. 면을 두 배로 할게요.","김과 마늘을 둘 다 두 배로 넣어 달라는 말이에요."]
+  ],[
+    ["I might change my mind halfway. Is that okay?","주문하다가 마음이 바뀔 수도 있어요. 괜찮아요?","No problem. Just tell me the changes.","괜찮아요. 바뀐 걸 말씀해 주세요.","Sorry, no changes allowed.","죄송해요. 변경은 안 돼요.","change my mind는 마음을 바꾼다는 뜻이에요."],
+    ["I'm sharing this with a friend. Can both ends match?","친구랑 나눠 먹을 거예요. 양쪽 끝을 똑같이 해 줄 수 있어요?","Sure. Same piece on both ends.","그럼요. 양쪽 끝에 같은 재료를 꽂을게요.","Sure. Different pieces on each end.","네. 양쪽 끝을 다르게 할게요.","match는 똑같이 맞춘다는 뜻이에요."]
+  ]
+];
+const PIZZA=3,RAMEN=4,SKEWER=5;
+const shops=[
+  {name:'파도 버거',menu:orders,food,choices:['버거','옆 접시'],tip:'빵과 패티는 기본이에요. on the side는 따로 담으세요.'},
+  {name:'등대 카페',menu:cafe,food:[['Coffee','커피'],['Tea','홍차'],['Milk','우유'],['Syrup','시럽'],['Ice','얼음'],['Lemon','레몬']],choices:['Regular 보통','Large 크게'],tip:'사이즈를 고르세요. 아이스 음료는 Ice를 넣어야 해요.'},
+  {name:'별빛 스쿱',menu:iceCream,food:[['Vanilla','바닐라'],['Chocolate','초코'],['Strawberry','딸기'],['Mint','민트'],['Sprinkles','스프링클'],['Cherry','체리']],choices:['Cone 콘','Cup 컵'],tip:'콘이나 컵을 골라요. 먼저 고른 맛이 아래로 가요.'},
+  {name:'반반 피자',food:[['Pepperoni','페퍼로니'],['Mushrooms','버섯'],['Olives','올리브'],['Onions','양파'],['Peppers','피망'],['Corn','옥수수']],choices:['Left 왼쪽','Right 오른쪽'],tip:'치즈는 기본이에요. 왼쪽과 오른쪽을 따로 눌러 토핑을 올려요.'},
+  {name:'달빛 라멘',food:[['Egg','달걀'],['Pork','돼지고기'],['Corn','옥수수'],['Seaweed','김'],['Sprouts','숙주'],['Garlic','마늘']],choices:['Mild 순한 맛','Spicy 매운맛'],tip:'국물의 맵기를 고르고 토핑을 올리세요.'},
+  {name:'불꽃 꼬치',food:[['Shrimp','새우'],['Beef','소고기'],['Pepper','피망'],['Onion','양파'],['Corn','옥수수'],['Mushroom','버섯']],choices:['Salt 소금','Sauce 소스'],tip:'왼쪽부터 주문 순서대로 꽂고 양념을 고르세요.'}
+];
+const beachThemes=['첫 영업','크기와 온도','컵과 콘','재료 교체','시럽 양 조절','한 스쿱씩','주문 변경','뜨겁게 바꾸기','위와 아래','딱 하나만 빼고','마지막 정정','불꽃 축제'];
+const regions=['해변','야시장'],span=beachThemes.length;
+const themes=beachThemes.concat(nightThemes);
+const regionOf=d=>Math.floor(d/span);
+const shopOf=d=>regionOf(d)*3+d%3;
+const lessons=themes.map((_,day)=>{
+  const shop=shopOf(day),night=day>=span;
+  const chats=night?nightChats[day-span]:conversations[day];
+  return names.map((_,id)=>({
+    id,day,shop,code:day*names.length+id,
+    order:night?nightOrders[day-span][id]:shops[shop].menu[id][Math.floor(day/3)],
+    talk:id===1?chats[0]:id===5?chats[1]:null
+  }));
+});
+const catalog=lessons.flat();
+const equipment=[
+  ['조개 팁통',40,'뜻을 보지 않고 한 번에 맞히면 팁을 $2 더 받아요.'],
+  ['등대 시계',80,'도전 시간이 60초에서 68초로 늘어나요.'],
+  ['축제 조명',160,'천막에 불을 켜요. 마지막 손님을 한 번에 맞히면 $20을 더 받아요.']
+];
+const saveKey='burgerbay.island.v2';
+function load(){
+  let data={};
+  try{data=JSON.parse(localStorage.getItem(saveKey)??localStorage.getItem('burgerbay.island.v1'))||{}}
+  catch{$('#saveAlert').hidden=false}
+  const field=(key,n,max)=>Array.from({length:n},(_,i)=>{
+    const value=data[key]?.[i];
+    return Number.isInteger(value)&&value>=0&&value<=max?value:0;
+  });
+  return {
+    stars:field('stars',lessons.length,3),notes:field('notes',catalog.length,2),
+    owned:field('owned',equipment.length,1),relaxed:data.relaxed===true,region:data.region===1?1:0,
+    coins:Number.isSafeInteger(data.coins)&&data.coins>=0?data.coins:0,
+    date:Number.isInteger(data.date)?data.date:0,record:Number.isSafeInteger(data.record)&&data.record>=0?data.record:0
+  };
+}
+const profile=load();
+function save(){
+  try{localStorage.setItem(saveKey,JSON.stringify(profile));$('#saveAlert').hidden=true}
+  catch{$('#saveAlert').hidden=false}
+}
+function frontier(region){
+  const start=region*span,end=start+span;
+  const i=profile.stars.indexOf(0,start);
+  return i<0||i>=end?end:i;
+}
+function progress(){
+  return profile.stars.filter(Boolean).length;
+}
+function continueIn(region){
+  const d=frontier(region);
+  if(d<(region+1)*span)return d;
+  return progress()===lessons.length?-1:frontier(1-region);
+}
+function nextShift(){
+  return (day+1)%span?day+1:continueIn(1-regionOf(day));
+}
+function today(){
+  const d=new Date();
+  return Math.floor(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())/86400000);
+}
+function special(date){
+  return names.map((_,id)=>{
+    const shop=(id+date)%shops.length;
+    const tour=(Math.floor(date/shops.length)+id*3)%4;
+    return lessons[Math.floor(shop/3)*span+shop%3+tour*3][id];
+  });
+}
+function missed(){return catalog.filter(item=>profile.notes[item.code]===1)}
+const ink = '#17223b';
+function painter(canvas) {
+  const g = canvas.getContext('2d');
+  g.imageSmoothingEnabled = false;
+  g.clearRect(0,0,canvas.width,canvas.height);
+  function box(c,x,y,w,h) {
+    g.fillStyle=c;
+    g.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h));
+  }
+  function oval(c,x,y,rx,ry) {
+    for(let j=-ry;j<=ry;j++){
+      const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+      box(c,x-s,y+j,s*2+1,1);
+    }
+  }
+  function poly(c,...p) {
+    let top=p[1],bottom=p[1];
+    for(let i=3;i<p.length;i+=2){top=Math.min(top,p[i]);bottom=Math.max(bottom,p[i])}
+    for(let y=top;y<bottom;y++){
+      const xs=[];
+      for(let i=0,j=p.length-2;i<p.length;j=i,i+=2){
+        const a=p[i+1],b=p[j+1];
+        if((a<=y&&y<b)||(b<=y&&y<a))xs.push(Math.round(p[i]+(p[j]-p[i])*(y-a)/(b-a)));
+      }
+      xs.sort((a,b)=>a-b);
+      for(let n=0;n<xs.length;n+=2)box(c,xs[n],y,xs[n+1]-xs[n],1);
+    }
+  }
+  return {g,box,oval,poly};
+}
+const nightKit=(()=>{
+const ink='#17223b';
+const clean=(table,list)=>{const used={};return list.filter(id=>table[id]&&(used[id]=(used[id]||0)+1)<=2)};
+function ring(p,c,x,y,rx,ry,hx,hy){
+  for(let j=-ry;j<=ry;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    const t=Math.abs(j)<=hy?Math.round(hx*Math.sqrt(1-j*j/((hy+.3)**2))):-1;
+    if(t<0)p.box(c,x-s,y+j,s*2+1,1);
+    else if(s>t){p.box(c,x-s,y+j,s-t,1);p.box(c,x+t+1,y+j,s-t,1)}
+  }
+}
+function loop(p,x,y,rx,ry,hx,hy,edge,fill){
+  ring(p,edge,x,y,rx,ry,hx,hy);ring(p,fill,x,y,rx-1,ry-1,hx+1,hy+1);
+}
+function dome(p,c,x,y,rx,ry){
+  for(let j=-ry;j<=0;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    p.box(c,x-s,y+j,s*2+1,1);
+  }
+}
+function half(p,c,x,y,rx,ry,side,gap){
+  for(let j=-ry;j<=ry;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    if(s>gap)p.box(c,side<0?x-s:x+gap+1,y+j,s-gap,1);
+  }
+}
+function lower(p,c,x,y,rx,ry){
+  for(let j=0;j<=ry;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    p.box(c,x-s,y+j,s*2+1,1);
+  }
+}
+function kernel(p,x,y){
+  p.box('#9c5f17',x-2,y-1,5,4);p.box('#ffc82c',x-2,y-1,4,3);
+  p.box('#fff09a',x-2,y-1,2,1);p.box('#e8a01c',x,y+1,2,1);
+}
+function kernels(p,x,y){
+  for(const [a,b] of [[-3,-4],[2,-4],[-6,-1],[-1,-1],[4,-1],[-3,2],[2,2],[7,2]])kernel(p,x+a,y+b);
+}
+function strand(p,x,y,a,b,c,d,e){
+  const len=Math.hypot(c-a,d-b),n=Math.ceil(len*1.5),pts=[];
+  for(let i=0;i<=n;i++){
+    const t=i/n,w=e*Math.sin(Math.PI*t);
+    pts.push([Math.round(x+a+(c-a)*t-(d-b)/len*w),Math.round(y+b+(d-b)*t+(c-a)/len*w)]);
+  }
+  pts.forEach(([px,py])=>p.box('#b4aa70',px,py+1,2,2));
+  pts.forEach(([px,py])=>p.box('#fbf6d6',px,py,2,2));
+  p.oval('#7d7a24',x+c,y+d+1,2,2);p.oval('#dfd45a',x+c,y+d,2,2);p.box('#fff6a0',x+c-1,y+d-1,2,1);
+}
+function steam(p,xs,y,len){
+  xs.forEach(([a,ph])=>{
+    for(let i=0;i<len;i++)p.box('#e8fffb66',a+Math.round(2.5*Math.sin(i*.5+ph)),y-i,3,1);
+  });
+}
+function heap(p,x,y,rows,butter){
+  for(let r=0;r<rows;r++)for(let k=0;k<=r;k++)kernel(p,x+(k-r/2)*5,y-rows*1.5+r*3);
+  if(butter){
+    const b=Math.round(y-rows*1.5-4);
+    p.box('#9a7314',x-5,b,11,6);p.box('#ffe98a',x-5,b,10,5);p.box('#fffbd0',x-5,b,5,1);p.box('#e7bc3a',x-2,b+3,7,1);
+  }
+}
+function stick(p,x0,x1,y){
+  p.box(ink,x0,y-2,x1-x0,5);p.box('#d9a04a',x0+1,y-1,x1-x0-2,3);
+  p.box('#f7d583',x0+2,y-1,x1-x0-4,1);p.box('#a86a2c',x0+1,y+1,x1-x0-2,1);
+  p.poly(ink,x1,y-2,x1+7,y,x1,y+3);p.poly('#d9a04a',x1,y-1,x1+5,y,x1,y+2);
+}
+
+const pepperoni=(p,x,y)=>{
+  const {box,oval}=p;
+  oval('#4b1626',x,y+1,9,7);oval('#bf3439',x,y,9,6);oval('#e2564a',x-1,y-1,7,5);
+  oval('#c8403f',x+3,y+2,5,2);
+  box('#ff9d78',x-5,y-3,4,1);box('#ffd0a0',x-6,y-2,1,2);box('#ffb98a',x+2,y-2,2,1);
+  box('#8d2234',x-2,y+1,2,1);box('#8d2234',x+4,y-1,1,2);box('#8d2234',x-5,y+2,2,1);
+};
+const mushroom=(p,x,y)=>{
+  const {box}=p;
+  box('#4e2c1f',x-4,y,9,10);box('#f4e7cc',x-3,y,7,9);box('#d3b98e',x+1,y,3,9);box('#fffaf0',x-3,y+1,2,6);
+  dome(p,'#4e2c1f',x,y+1,10,8);dome(p,'#a9744b',x,y,9,7);dome(p,'#f4e7cc',x,y,7,5);
+  box('#cfae80',x-6,y-1,13,2);box('#b99763',x-4,y-1,1,2);box('#b99763',x,y-1,1,2);box('#b99763',x+4,y-1,1,2);
+  box('#d7a373',x-6,y-6,4,1);box('#d7a373',x-8,y-4,1,2);
+};
+const olive=(p,x,y)=>{
+  const {box}=p;
+  loop(p,x,y,7,6,2,2,'#150f26','#40356a');
+  box('#8472b8',x-4,y-3,3,1);box('#8472b8',x-5,y-2,1,2);box('#c4b4f0',x-4,y-3,1,1);
+  box('#2a2048',x+2,y+3,3,1);box('#2a2048',x+4,y+1,1,2);
+};
+const onion=(p,x,y)=>{
+  const {box}=p;
+  loop(p,x,y,9,7,4,2,'#6e2f66','#e8a6da');
+  ring(p,'#c97dba',x,y,6,5,5,3);ring(p,'#fff3fd',x,y,8,6,7,5);
+  box('#fff3fd',x-6,y-4,3,1);box('#fff3fd',x-8,y-2,1,2);
+};
+const pepper=(p,x,y)=>{
+  const {box,oval}=p;
+  oval('#1d4a2b',x-9,y+1,2,2);oval('#1d4a2b',x+8,y+2,2,2);
+  loop(p,x,y,9,7,3,2,'#1d4a2b','#5db24a');
+  oval('#5db24a',x-9,y+1,1,1);oval('#5db24a',x+8,y+2,1,1);
+  ring(p,'#3d8a3c',x,y,8,6,5,3);
+  box('#b9ee6c',x-5,y-5,4,1);box('#b9ee6c',x-7,y-3,1,2);box('#1d4a2b',x+4,y,2,1);
+};
+const cornPizza=(p,x,y)=>kernels(p,x,y);
+
+const egg=(p,x,y)=>{
+  const {box,oval}=p;
+  oval('#6b4426',x,y+1,10,8);oval('#e3c48a',x,y,10,7);oval('#fff8e6',x-1,y-1,9,6);
+  box('#d9ac66',x-9,y+2,3,2);box('#d9ac66',x+6,y-3,3,2);box('#ead9b4',x+3,y+4,4,1);
+  oval('#c76a12',x+1,y+1,5,4);oval('#ff9f1c',x+1,y,5,4);oval('#ffd45a',x,y-1,3,2);box('#fff3b8',x-1,y-2,2,1);
+};
+const pork=(p,x,y)=>{
+  const {box,oval}=p;
+  oval('#4f2119',x,y+1,11,8);oval('#8c4a33',x,y,11,7);oval('#f6cdb0',x,y,9,6);oval('#c9735a',x-1,y,7,5);
+  box('#e6a083',x-4,y-2,6,1);box('#a95542',x+1,y+1,4,1);box('#a95542',x-4,y+2,3,1);
+  box('#ffe6d2',x-6,y-3,3,1);box('#f6cdb0',x+2,y-1,2,1);box('#6a2f22',x+6,y+3,3,1);
+};
+const cornRamen=(p,x,y)=>{
+  const {box}=p;
+  kernels(p,x,y+2);
+  box('#9a7314',x-4,y-8,9,5);box('#ffe98a',x-4,y-8,8,4);box('#fffbd0',x-4,y-8,4,1);box('#e7bc3a',x-2,y-5,6,1);
+};
+const nori=(p,x,y)=>{
+  const {box,poly}=p;
+  poly('#0b1a14',x-7,y-6,x-5,y-22,x+8,y-21,x+7,y-5);
+  poly('#2d5f4a',x-6,y-6,x-4,y-21,x+7,y-20,x+6,y-6);
+  box('#4c8a69',x-3,y-19,2,12);box('#4c8a69',x+2,y-17,1,10);box('#86c4a0',x-3,y-19,1,3);
+  box('#1a3a2d',x+4,y-18,2,10);box('#1a3a2d',x-5,y-8,11,2);box('#2d5f4a',x-1,y-21,2,1);
+  box('#0b1a14',x-4,y-22,2,2);box('#0b1a14',x+3,y-21,3,2);box('#0b1a14',x+7,y-12,1,3);
+};
+const sprouts=(p,x,y)=>{
+  strand(p,x,y,-9,6,5,-5,2);strand(p,x,y,-10,2,8,0,-2);strand(p,x,y,-8,8,8,5,2);strand(p,x,y,-7,-2,1,-8,-1);strand(p,x,y,-10,5,3,2,3);
+};
+const garlic=(p,x,y)=>{
+  const {box,oval,poly}=p;
+  poly('#85704a',x-3,y-9,x,y-12,x+2,y-12,x+4,y-9,x+5,y-3,x-4,y-3);
+  poly('#fff4dc',x-2,y-9,x,y-11,x+1,y-11,x+3,y-9,x+4,y-3,x-3,y-3);
+  oval('#85704a',x,y+2,9,7);oval('#e1d1a8',x,y+2,8,6);oval('#fff8e6',x-1,y+1,7,5);
+  box('#d4c294',x-3,y-2,1,9);box('#d4c294',x+3,y-2,1,9);box('#e9dcc0',x,y-1,1,8);
+  box('#b28a4c',x,y-12,2,2);box('#a8875a',x-1,y+9,3,2);box('#ffffff',x-5,y-1,2,2);
+};
+
+const shrimp=(p,x,y)=>{
+  const {box,oval,poly}=p;
+  const seg=[];
+  for(let k=0;k<=6;k++){
+    const t=k/6;
+    seg.push([Math.round(x-9+17*t),Math.round(y-11*Math.sin(Math.PI*t)),Math.round(5-2*t),t]);
+  }
+  poly('#6e2420',x+7,y-3,x+14,y-3,x+16,y+2,x+13,y+6,x+10,y+3,x+7,y+4);
+  poly('#ff6a45',x+8,y-2,x+13,y-2,x+14,y+2,x+12,y+4,x+10,y+2,x+8,y+3);
+  box('#c43a28',x+11,y-1,1,4);
+  seg.forEach(([a,b,r])=>oval('#6e2420',a,b,r+1,r+1));
+  seg.forEach(([a,b,r])=>oval('#ff7a50',a,b,r,r));
+  seg.forEach(([a,b,r])=>{if(r>2)oval('#ffb08a',a-1,b-1,r-2,r-2)});
+  seg.slice(1,6).forEach(([a,b,r,t])=>{
+    const nx=34.6*Math.cos(Math.PI*t),ny=17,l=Math.hypot(nx,ny);
+    for(let u=-(r-1);u<=r-1;u++)box('#c43a28',Math.round(a+nx/l*u),Math.round(b+ny/l*u),1,1);
+  });
+  box(ink,x-12,y-3,2,2);box('#ffffff',x-12,y-3,1,1);
+  box('#c43a28',x-13,y-7,1,3);box('#c43a28',x-15,y-10,1,4);box('#c43a28',x-9,y-8,1,3);box('#c43a28',x-8,y-11,1,3);
+};
+const beef=(p,x,y)=>{
+  const {box,poly}=p;
+  poly('#3a1912',x-9,y-9,x+6,y-11,x+10,y-7,x+10,y+7,x+5,y+10,x-8,y+9,x-11,y+4,x-10,y-4);
+  poly('#8a4630',x-8,y-8,x+5,y-10,x+9,y-6,x+9,y+6,x+4,y+9,x-7,y+8,x-10,y+4,x-9,y-4);
+  box('#a85a3a',x-8,y-8,13,4);box('#d68a5e',x-7,y-8,9,1);box('#6a321f',x-9,y+3,19,4);
+  for(let i=0;i<3;i++){for(let k=0;k<9;k++)box('#2c120d',x-7+i*6+k,y+3-k,2,1)}
+  box('#f1c8a8',x-5,y-5,3,1);box('#f1c8a8',x+3,y-2,2,1);box('#f1c8a8',x-6,y+6,3,1);
+};
+const pepperPiece=(p,x,y)=>{
+  const {box,poly}=p;
+  poly('#1d4a2b',x-9,y-9,x+7,y-10,x+10,y-5,x+10,y+7,x+4,y+10,x-8,y+9,x-11,y+3,x-10,y-4);
+  poly('#59b44a',x-8,y-8,x+6,y-9,x+9,y-5,x+9,y+6,x+4,y+9,x-7,y+8,x-10,y+3,x-9,y-4);
+  box('#3a8a3c',x+4,y-8,5,16);box('#a9e86a',x-7,y-8,3,13);box('#d9f59a',x-6,y-7,1,6);
+  box('#cfe87a',x-9,y-4,2,8);box('#3a8a3c',x-2,y+6,6,2);
+};
+const onionPiece=(p,x,y)=>{
+  const {box,poly}=p;
+  poly('#6e2f66',x-8,y-10,x+7,y-10,x+10,y-4,x+10,y+5,x+6,y+10,x-7,y+10,x-10,y+5,x-10,y-4);
+  poly('#e8a6da',x-7,y-9,x+6,y-9,x+9,y-4,x+9,y+5,x+5,y+9,x-6,y+9,x-9,y+5,x-9,y-4);
+  box('#fff3fd',x-6,y-8,2,16);box('#fff3fd',x+1,y-9,2,17);box('#c97dba',x-3,y-9,2,17);
+  box('#c97dba',x+4,y-8,2,16);box('#8d3f84',x+7,y-6,2,12);box('#fff3fd',x-8,y-5,1,4);
+};
+const cornPiece=(p,x,y)=>{
+  const {box}=p;
+  box('#6f4310',x-8,y-10,17,21);box('#e0a21a',x-7,y-9,15,19);
+  for(let r=0;r<4;r++)for(let c=0;c<3;c++){
+    const a=x-6+c*5,b=y-8+r*5;
+    box('#ffd23c',a,b,4,4);box('#fff2a0',a,b,2,1);box('#c88414',a+2,b+3,2,1);
+  }
+  box('#6f4310',x-8,y-10,2,2);box('#6f4310',x+7,y+9,2,2);
+};
+const mushroomPiece=(p,x,y)=>{
+  const {box,oval}=p;
+  box('#6a4a34',x-3,y+2,7,9);box('#f2e6cf',x-2,y+2,5,8);box('#cdb994',x+1,y+2,2,8);
+  dome(p,'#5b3a26',x,y+3,11,11);dome(p,'#c79565',x,y+2,10,10);
+  box('#6a4a34',x-10,y+2,21,3);box('#8f6038',x-9,y+2,19,2);
+  box('#e8c9a0',x-6,y-8,5,2);box('#e8c9a0',x-8,y-5,2,3);box('#e8c9a0',x+2,y-4,3,2);box('#a9744b',x+5,y-1,3,2);
+  oval('#e8c9a0',x-3,y-3,1,1);
+};
+
+const GLAZE=[null,[-11,6],[-4,8],[-4,8],[-4,8],[-4,7],[-6,9]];
+const PIZZA=[null,pepperoni,mushroom,olive,onion,pepper,cornPizza];
+const RAMEN=[null,egg,pork,cornRamen,nori,sprouts,garlic];
+const SKEWER=[null,shrimp,beef,pepperPiece,onionPiece,cornPiece,mushroomPiece];
+
+const pizzaSlots=[],ramenSlots=[];
+for(let r=-3;r<=3;r++)for(let c=0;c<4;c++){
+  const x=14+c*12+(r&1?6:0),y=r*7;
+  if((x/42)**2+(y/25)**2<=1)pizzaSlots.push({x,y});
+}
+for(let k=0;k<12;k++){
+  const a=(k*30+15)*Math.PI/180;
+  ramenSlots.push({x:Math.round(41*Math.cos(a)),y:Math.round(12*Math.sin(a))});
+}
+function pick(slots,n,rx,ry){
+  const out=[slots.reduce((a,b)=>Math.hypot(a.x-rx,a.y-ry)<=Math.hypot(b.x-rx,b.y-ry)?a:b)];
+  while(out.length<n){
+    let best,far=-1;
+    for(const s of slots){
+      const d=Math.min(...out.map(o=>(o.x-s.x)**2+(o.y-s.y)**2));
+      if(d>far){far=d;best=s}
+    }
+    out.push(best);
+  }
+  return out.slice(0,n);
+}
+function scatter(p,table,ids,slots,rx,ry,at){
+  const spots=pick(slots,ids.length,rx,ry);
+  ids.map((id,i)=>({id,x:spots[i].x,y:spots[i].y}))
+    .sort((a,b)=>a.y-b.y||a.x-b.x)
+    .forEach(s=>{const [x,y]=at(s);table[s.id](p,x,y)});
+}
+
+function pizzaDish(p,lists,target){
+  const {box,oval}=p,cx=68,by=57,cy=54;
+  oval('#0b5560',cx+1,by+5,63,46);oval(ink,cx,by,63,46);
+  [-1,1].forEach((side,k)=>{
+    const wood=target===k?['#b97a14','#ffd75c','#fff3b0']:['#4f2d1c','#86532f','#a06a3a'];
+    half(p,wood[0],cx,by,62,45,side,0);half(p,wood[1],cx,by-1,60,43,side,0);half(p,wood[2],cx,by-1,58,41,side,0);
+  });
+  oval(ink,cx,cy+5,53,37);oval(ink,cx,cy,53,37);
+  [-1,1].forEach((side,k)=>{
+    half(p,'#8a4524',cx,cy+4,52,36,side,0);
+    half(p,'#c2701f',cx,cy,52,36,side,0);half(p,'#e5a24c',cx,cy-1,51,35,side,0);
+    half(p,'#f7c570',cx,cy-2,48,32,side,0);
+    half(p,'#a8341f',cx,cy,45,29,side,0);half(p,'#d84b3d',cx,cy-1,44,28,side,0);
+    half(p,'#e0931c',cx,cy+1,42,26,side,0);half(p,'#ffd23c',cx,cy,41,25,side,0);
+    half(p,'#ffe66e',cx,cy-2,33,16,side,0);
+    for(const [a,b,w] of [[34,-12,5],[22,-5,7],[38,3,4],[16,11,6],[30,14,5],[12,-16,5]])oval('#fff18b',cx+side*a,cy+b,w,0);
+    for(const [a,b,w,h] of [[30,-10,3,2],[16,9,3,2],[36,6,2,1],[10,-3,2,1],[24,17,3,1],[38,-9,2,1],[22,-16,2,1],[8,14,2,1]]){
+      oval('#e0891a',cx+side*a,cy+b,w,h);oval('#fff18b',cx+side*a-1,cy+b-h,1,0);
+    }
+    scatter(p,PIZZA,clean(PIZZA,lists[k]),pizzaSlots,24,0,s=>[cx+side*s.x,cy+s.y]);
+  });
+}
+
+function ramenDish(p,list,spicy){
+  const {box,oval}=p,cx=68,ry0=47;
+  const broth=spicy?['#7a1b14','#cf3b26','#ff7a45','#ffb43d']:['#b97a2e','#eebb5c','#ffd98a','#fff0b0'];
+  oval('#0b5560',cx+2,ry0+55,44,5);
+  lower(p,ink,cx,ry0,61,48);lower(p,'#cdbb98',cx,ry0,59,46);lower(p,'#e9dcc0',cx-1,ry0,57,44);
+  lower(p,'#fff5de',cx-3,ry0,52,38);
+  box(ink,cx-18,ry0+45,37,8);box('#cdbb98',cx-17,ry0+45,35,7);box('#fff5de',cx-17,ry0+45,25,5);
+  for(const y of [ry0+25,ry0+34]){
+    const s=Math.round(61*Math.sqrt(1-((y-ry0)/48.3)**2))-5;
+    box('#c8283c',cx-s,y,s*2+1,2);box('#ff7d86',cx-s,y,s*2+1,1);
+  }
+  for(let x=cx-44;x<=cx+44;x+=8)box('#1a928b',x,ry0+28,4,3);
+  oval(ink,cx,ry0,61,22);oval('#fff5de',cx,ry0,59,20);oval('#cdbb98',cx,ry0+1,56,18);
+  oval(broth[0],cx,ry0+1,54,17);oval(broth[1],cx,ry0,53,16);oval(broth[2],cx-3,ry0-2,46,12);
+  for(const [a,b] of [[-46,2],[-38,10],[40,6],[34,-8],[-30,-10],[46,-2],[22,12]]){
+    oval(broth[3],cx+a,ry0+b,3,1);
+  }
+  if(spicy)for(let i=0;i<14;i++)box('#4f0d10',cx-48+i*7%96+(i%3),ry0-9+i*5%19,2,1);
+  oval('#a8761f',cx,ry0-3,35,11);oval('#f0cd68',cx,ry0-4,34,10);
+  for(let j=-8;j<=8;j+=3){
+    const w=Math.round(33*Math.sqrt(1-j*j/110));
+    for(let i=-w;i<=w;i++){
+      const o=Math.round(1.6*Math.sin(i*.45+j));
+      box((i+j)%5?'#ffe9a3':'#d2a043',cx+i,ry0-4+j+o,1,2);
+    }
+  }
+  if(spicy)for(let i=0;i<6;i++)box('#c6291e',cx-18+i*7,ry0-6+i*3%7,3,1);
+  steam(p,[[cx-22,0],[cx+2,2],[cx+26,4]],ry0-26,16);
+  scatter(p,RAMEN,clean(RAMEN,list),ramenSlots,-40,4,s=>[cx+s.x,ry0-3+s.y]);
+}
+
+function skewerDish(p,list,sauce){
+  const {box,oval}=p,ids=clean(SKEWER,list),sy=54,n=ids.length;
+  oval('#0b5560',69,67,64,26);
+  oval(ink,68,62,65,27);oval('#1d5a45',68,62,64,26);oval('#2f8a5c',68,61,62,24);oval('#44a86a',67,60,58,20);
+  box('#7ad98a',10,62,116,1);
+  for(let x=18;x<=118;x+=9){
+    for(let i=0;i<6;i++){box('#5cc27a',x+i,61-i,1,1);box('#5cc27a',x+i,63+i,1,1)}
+  }
+  steam(p,[[44,0],[70,2],[96,4]],35,14);
+  stick(p,6,128,sy);
+  const pitch=n>1?Math.min(n<4?25:22,92/(n-1)):0;
+  ids.forEach((id,i)=>{
+    const x=Math.round(68+(i-(n-1)/2)*pitch);
+    SKEWER[id](p,x,sy);
+    if(sauce){
+      const [gy,gw]=GLAZE[id];
+      for(let k=-gw;k<=gw;k++){
+        const y=sy+gy+Math.round(1.5*Math.sin(k*.9+i));
+        box('#8f2a1a',x+k,y,1,3);box('#e0583c',x+k,y,1,1);
+      }
+      for(let k=2-gw;k<=gw-2;k++)box('#8f2a1a',x+k,sy+gy+6+Math.round(1.5*Math.sin(k*.9+i+2)),1,2);
+      const d=x-4+i%3*4;
+      box('#8f2a1a',d,sy+gy+3,2,5+i%2);box('#e0583c',d,sy+gy+3,1,2);
+    }else{
+      for(let k=0;k<6;k++){
+        const a=x-8+(i*5+k*7)%16,b=sy-9+(i*3+k*5)%16;
+        box('#ffffff',a,b,k%3?1:2,1);box('#bcd8ee',a,b+1,1,1);
+      }
+      box('#ffffff',x-2,sy-11,1,3);box('#ffffff',x-3,sy-10,3,1);
+    }
+  });
+  oval(ink,98,82,13,6);oval('#fff7e4',98,81,12,5);
+  if(sauce){
+    oval('#6e1d15',98,81,9,3);oval('#a8341f',97,80,8,2);box('#ff8a63',93,79,3,1);
+    for(let i=0;i<10;i++)box('#c88b41',105+i,77-i,2,2);
+    box('#5c2e1a',104,78,3,3);
+  }else{
+    oval('#c4dcef',98,78,8,4);oval('#ffffff',97,77,7,3);box('#9dbbd6',101,79,4,1);
+    for(const [a,b] of [[108,86],[86,88],[112,80],[82,82],[92,90]]){
+      box('#8fb0cc',a,b+1,3,2);box('#ffffff',a,b,3,2);box('#dff0ff',a+1,b,1,1);
+    }
+  }
+}
+
+const ICONS={
+  3:[null,
+    {s:pepperoni,at:[[-18,-6],[1,-8],[20,-5],[-9,6],[11,6]]},
+    {s:mushroom,at:[[-22,2],[-1,-3],[20,3]]},
+    {s:olive,at:[[-22,-6],[-6,-8],[10,-6],[24,-2],[-14,6],[4,7]]},
+    {s:onion,at:[[-18,0],[2,-4],[20,2],[-8,7]]},
+    {s:pepper,at:[[-18,0],[4,-3],[22,3]]},
+    {f:p=>{heap(p,-27,5,3);heap(p,27,5,3);heap(p,0,1,5)}}],
+  4:[null,
+    {s:egg,at:[[-24,2],[0,-3],[24,2]]},
+    {s:pork,at:[[-20,3],[-1,-3],[19,3]]},
+    {f:p=>{heap(p,-27,6,3);heap(p,27,6,3);heap(p,0,4,5,1)}},
+    {s:nori,at:[[-24,15],[-10,16],[6,15],[22,16]]},
+    {s:sprouts,at:[[-18,2],[0,-2],[19,3]]},
+    {s:garlic,at:[[-20,2],[0,-1],[21,3]]}],
+  5:[null,
+    {s:shrimp,at:[[-14,0],[14,0]],stick:1,dy:5},
+    {s:beef,at:[[-14,0],[14,0]],stick:1},
+    {s:pepperPiece,at:[[-14,0],[14,0]],stick:1},
+    {s:onionPiece,at:[[-14,0],[14,0]],stick:1},
+    {s:cornPiece,at:[[-14,0],[14,0]],stick:1},
+    {s:mushroomPiece,at:[[-14,0],[14,0]],stick:1}]
+};
+function icon(p,shop,id){
+  const plan=ICONS[shop][id],dy=plan.dy||0;
+  if(plan.f)return plan.f(p);
+  if(plan.stick)stick(p,-41,37,dy);
+  plan.at.slice().sort((a,b)=>a[1]-b[1]).forEach(([x,y])=>plan.s(p,x,y+dy));
+}
+function dish(p,shop,dishes,target){
+  if(shop===3)pizzaDish(p,dishes,target);
+  else if(shop===4)ramenDish(p,dishes[0],target===1);
+  else skewerDish(p,dishes[0],target===1);
+}
+return {icon,dish};
+})();
+function nightIcon(p,shop,id){nightKit.icon(p,shop,id)}
+function nightDish(p,shop,dishes,target){nightKit.dish(p,shop,dishes,target)}
+function coast(phase) {
+  const {box,oval,poly}=painter($('.sea'));
+  const night=shop>=PIZZA;
+  const [sky,haze,foam,sea,deep,rock,cloud] = night?[
+    ['#483872','#f49682','#ffdc9f','#58578e','#293568','#473164','#b55b80'],
+    ['#232d62','#985285','#ffcca4','#364679','#1b2957','#352b59','#583d71'],
+    ['#15204c','#524678','#8ee4f4','#254879','#16285b','#332b5a','#403467']
+  ][phase]:[
+    ['#59cafa','#b6f0ff','#dffff8','#27bdcf','#1685b4','#5399ba','#fffefa'],
+    ['#81bced','#ffe3b0','#fff7d7','#449ebf','#26669c','#786da0','#fff1d9'],
+    ['#364675','#d7859d','#ffdbb5','#496693','#244670','#454680','#c5afcb']
+  ][phase];
+  box(sky,0,0,448,112);
+  box(haze,0,44,448,32);
+  for(let i=0;i<448;i+=13)box(haze,i,41+(i%7),17,6);
+  if(night||phase===2)for(let i=1;i<44;i++)box('#fffad4',(i*73)%445,10+i*i%27,1,1);
+  oval(phase===2?'#ffecd9':'#fff98e',392,phase===1?49:28,12,12);
+  if(phase===2)oval(sky,387,24,10,10);
+  function puff(x,y,r){
+    for(const [dx,dy,w] of [[-14,0,8],[-6,-3,10],[4,-7,12],[14,-1,8],[21,0,4]])oval(cloud,x+dx*r,y+dy,w,Math.ceil(w*.65));
+    box(haze,x-24,y+2,53,10);box(cloud,x-29,y,59,2);box(cloud,x+33,y,6,2);
+  }
+  puff(56,33,1);puff(156,46,1.4);puff(311,28,1);puff(425,46,1);
+  poly(rock,0,69,0,49,24,47,41,58,65,64,103,47,126,52,149,61,208,54,269,65,329,51,376,66,418,58,448,47,448,72);
+  box(sea,0,68,448,44);
+  box(deep,0,84,448,28);
+  box(foam,0,67,448,2);
+  for(let i=0;i<90;i++)box(i%3===0?deep:sea,(i*103)%450,70+(i*37)%37,3+i%13,1+i%2);
+  for(let i=0;i<34;i++)box(foam,368+(i*17)%39,69+i,4+i%10,1);
+  for(const x of [31,47,63,74,141,154,361,373]){
+    const y=54+x%6;
+    box(cloud,x,y,13,10);box(rock,x+9,y,5,10);
+    poly('#c14d5a',x-2,y+1,x+4,y-5,x+12,y-5,x+16,y+1);
+    for(let j=1;j<9;j+=4)box(phase===2?'#ffe989':deep,x+j,y+3,2,4);
+  }
+  function shore(x,y){
+    oval('#305275',x,y,50,6);oval('#326f73',x-8,y-4,31,5);
+    for(let j=0;j<14;j++)oval(j%2?'#29766c':'#459a71',x-33+j*5,y-4-j%4,3+j%4,3);
+  }
+  shore(25,66);shore(412,69);
+  poly('#253b60',392,63,397,31,411,31,416,63);
+  poly('#fff6da',395,62,399,30,409,30,413,62);
+  box('#e45955',397,39,14,6);box('#e45955',396,52,16,5);
+  box('#344267',399,46,3,4);box('#32435d',401,58,4,5);
+  box('#1a3653',394,31,20,3);box('#374863',397,23,14,8);box('#fff19b',399,24,4,6);box('#feba62',405,24,3,6);
+  poly('#a8344d',394,24,404,16,414,24);box('#293857',403,14,2,4);
+  if(shop===1){
+    box('#214260',24,32,18,31);box('#f2e2b1',26,34,14,27);
+    poly('#204451',20,33,33,17,46,33);poly('#378d84',25,30,33,20,40,30);
+    oval('#4c4c69',33,40,7,7);oval('#fff7d4',33,40,5,5);
+    box(ink,33,36,1,5);box(ink,33,40,4,1);
+    for(let x=28;x<40;x+=5)box('#64484c',x,50,3,8);
+  }else if(shop===2){
+    for(let i=0;i<140;i++){
+      const a=i*Math.PI/70;
+      box('#a54869',45+23*Math.sin(a),41+23*Math.cos(a),2,2);
+    }
+    for(let i=0;i<12;i++){
+      const a=i*Math.PI/6;
+      for(let r=0;r<23;r++)box('#fff1ca',45+r*Math.sin(a),41+r*Math.cos(a),1,1);
+      const x=45+23*Math.sin(a),y=41+23*Math.cos(a);
+      box(ink,x-3,y-1,7,6);box(['#ff8cad','#ec574e','#ffbf59'][i%3],x-2,y,5,4);
+      box('#fffac4',x-1,y,3,2);
+    }
+    poly('#5a325b',35,67,45,37,56,67,51,67,45,47,39,67);
+    oval('#d64a78',45,41,4,4);oval('#ffe383',45,41,2,2);
+  }
+  if(night){
+    for(let k=0;k<18;k++){
+      const x=4+25*k,y=34+Math.round(10*Math.sin(k*1.32));
+      box('#231f40',x,y,17,68-y);
+      box('#34284e',x+2,y-3,10,3);
+      for(let b=y+3;b<64;b+=6)for(let a=0;a<3;a++){
+        box((a+b+k)%4?'#ba6467':'#ffdf84',x+2+a*5,b,3,3);
+      }
+      for(let b=0;b<4;b++)box(b%2?'#f1ad77':'#8b729d',x+b*3%5,71+b*4,8-b,1);
+    }
+    for(let x=0;x<448;x++){
+      const y=Math.round(14+10*Math.abs(Math.sin(x*Math.PI/96)));
+      box('#231936',x,y,1,1);
+      if(x%32===16){
+        box(ink,x-3,y,7,5);oval(ink,x,y+9,6,8);oval('#e45551',x,y+9,5,7);
+        oval('#ffb452',x-1,y+9,3,6);box('#fff9a7',x-2,y+5,2,7);
+        box(ink,x-3,y+16,7,2);box('#ffbc52',x-1,y+18,3,4);
+      }
+    }
+  }
+  if(phase===2&&perks[2]){
+    for(const [x,y,c] of [[53,27,'#ffd569'],[419,36,'#9dffec'],[159,22,'#ff9bc1']]){
+      for(let i=0;i<14;i++)for(const r of [12,15,19]){
+        box(r===12?'#fffbbe':c,x+r*Math.sin(i*Math.PI/7),y+r*Math.cos(i*Math.PI/7),2,2);
+      }
+    }
+  }
+  for(const [x,y] of [[37,23],[49,18],[145,36],[378,24],[362,32]]){
+    box(rock,x,y,3,1);box(rock,x+3,y+1,3,1);box(rock,x+6,y,3,1);
+  }
+  function palm(x,y,s){
+    const dark='#12475b',shade='#14656a',leaf='#258875';
+    poly(dark,x-26*s,104,x-19*s,55,x,y,x+3*s,y+7,x-10*s,55,x-14*s,104);
+    poly('#685061',x-23*s,100,x-16*s,55,x+1*s,y+2,x-12*s,56,x-16*s,100);
+    for(let j=0;j<6;j++)box(dark,x-s*(11+j*2)-4,44+j*8,9,2);
+    for(const dir of [-1,1]){
+      const d=dir*s;
+      poly(dark,x,y,x+d*21,y-10,x+d*33,y-8,x+d*48,y+1,x+d*30,y-3,x+d*23,y+1,x+d*12,y+1);
+      poly(shade,x,y,x+d*24,y-9,x+d*36,y-5,x+d*20,y-5,x+d*12,y);
+      poly(dark,x,y,x+d*15,y-2,x+d*29,y+5,x+d*38,y+20,x+d*25,y+11,x+d*28,y+17,x+d*16,y+8,x+d*12,y+9);
+      poly(leaf,x,y,x+d*16,y,x+d*28,y+6,x+d*33,y+13,x+d*20,y+5);
+      poly(shade,x,y,x+d*8,y+2,x+d*16,y+15,x+d*16,y+29,x+d*10,y+20,x+d*8,y+12,x+d*6,y+18);
+    }
+  }
+  palm(14,21,1);palm(446,17,-1);
+  for(const x of [0,379]){
+    for(let j=0;j<4;j++){
+      const a=x+j*22;
+      box(ink,a,85,6,27);box('#765769',a+1,85,3,27);box('#ffcf85',a,84,6,2);
+      box('#30435c',a,90,24,3);box('#b97661',a,89,24,2);
+    }
+  }
+  for(let i=0;i<22;i++){
+    const x=i%2?i*2:448-i*3;
+    oval(i%3?'#144e5b':'#217067',x,108-i%8,7,7);
+    box('#449568',x-3,101-i%8,6,2);
+    if(i%3===0)oval('#f6c65c',x,106-i%5,2,2);
+  }
+  const shine=painter($('.sparkle'));
+  for(let j=0;j<100;j++){
+    const x=(j*137)%443,y=70+j*23%32;
+    shine.box(foam,x,y,2+j%8,1);
+    if(j%11===0)shine.box(foam,x+1,y-2,1,5);
+  }
+}
+function yacht(){
+  const {box,poly}=painter($('#boat'));
+  box(ink,22,1,1,22);
+  poly('#f64458',22,1,13,4,22,6);poly('#fffdf2',21,4,21,20,5,20);
+  poly('#ffe1a0',24,6,24,20,36,20);poly('#e9535f',3,21,43,21,36,25,9,25);
+  box(ink,7,24,31,1);box('#ecfff9',0,25,42,1);
+}
+function guest(id,mood){
+  const {box,oval,poly}=painter($('#pet'));
+  const [fur,shade,patch,cloth,trim] = [
+    ['#ffbb55','#dd7435','#fff4ce','#137cb1','#fff6da'],
+    ['#424765','#2b2b48','#fff4dc','#ea4c58','#fad558'],
+    ['#fffcf2','#dcc3d1','#fffaf1','#eb6085','#ffdd77'],
+    ['#bf7754','#8a4640','#ffe8b8','#3265a4','#fffce8'],
+    ['#fff4d9','#e6b786','#fffdf5','#ba4647','#f6be4f'],
+    ['#9bafbd','#576782','#edf6fa','#288e78','#d9f679'],
+    ['#ead9ff','#b09bc9','#fff9ec','#5357a0','#f9acba'],
+    ['#f3af4b','#d06d36','#fff2c5','#295ea7','#fffadc']
+  ][id];
+  const bunny=id===2||id===6,bear=id===3||id===5;
+  const dy=bunny?6:0;
+  if(!bunny&&!bear){
+    poly(ink,81,94,92,77,98,72,97,57,101,50,108,50,112,57,112,73,104,88,95,99);
+    poly(fur,87,93,97,78,101,74,100,57,103,53,107,54,109,59,109,72,102,86,94,96);
+    box(patch,101,56,7,7);box(shade,101,69,8,5);
+  }
+  oval(ink,56,101,35,31);oval(cloth,56,100,32,27);
+  box(trim,27,86,58,5);box(trim,29,96,56,3);
+  poly(ink,34,77,75,77,56,97);poly(trim,40,79,71,79,56,93);
+  poly('#ec4851',53,88,58,88,65,100,49,100);box('#ff9c66',54,88,4,3);
+  for(const s of [-1,1]){
+    const x=56+s*26;
+    if(bunny){
+      oval(ink,x,31,12,30);oval(fur,x,32,9,28);oval('#ed96ac',x,28,5,19);box('#ffc6b1',x-2,13,3,13);
+    }else if(bear){
+      oval(ink,x,26,15,15);oval(fur,x,26,12,12);oval(shade,x,27,8,8);oval('#e9a582',x,27,5,5);
+    }else{
+      poly(ink,x+s*12,47,x+s*11,11,x+s*8,7,x+s*3,8,x-s*19,28,x-s*12,45);
+      poly(id===4&&s===1?'#424263':fur,x+s*9,40,x+s*8,12,x+s*5,11,x-s*15,29);
+      poly('#d35b62',x+s*5,36,x+s*5,17,x-s*10,32);
+      poly('#ff9990',x+s*4,37,x+s*3,21,x-s*8,31);
+    }
+  }
+  oval(ink,56,52+dy,42,33);oval(ink,56,61+dy,44,23);
+  oval(shade,56,52+dy,39,30);oval(shade,56,61+dy,41,20);
+  oval(fur,56,50+dy,38,28);oval(fur,56,58+dy,40,19);
+  oval(patch,56,66+dy,31,14);oval(patch,56,59+dy,12,16);
+  if(id===4){oval('#e3873b',34,39,14,11);oval('#424263',78,41,14,12)}
+  if(id===0||id===7||id===5){
+    for(const d of [-10,0,10])poly(shade,52+d,23,60+d,23,58+d,30,56+d,37-Math.abs(d)/2,54+d,31);
+  }
+  for(const s of [-1,1]){
+    const x=56+s*18,y=51+dy;
+    if(id===5)oval(shade,x,y,14,12);
+    if(!bunny&&!bear){
+      poly(shade,56+s*38,y-6,56+s*28,y-3,56+s*39,y);
+      for(let k=0;k<2;k++){
+        box(ink,56+s*42-5,y+10+k*6,11,2);box(ink,56+s*50-3,y+9+k*8,7,2);
+      }
+    }
+    oval('#f59182',x+s*7,y+11,7,3);box('#ffc4a8',x+s*7-3,y+10,4,1);
+    if(mood==='happy'){
+      poly(ink,x-8,y+4,x-6,y-2,x-2,y-5,x+3,y-5,x+8,y,x+8,y+4,x+2,y-1,x-2,y-1);
+    }else{
+      oval(ink,x,y,6,8);oval('#443655',x,y+2,4,5);
+      box('#b27459',x-2,y+4,5,2);box('#fff',x-3,y-5,4,5);box('#ffe4b5',x+2,y,2,2);
+      if(mood==='sad')poly(ink,x-7*s,y-10,x-5*s,y-14,x+6*s,y-10,x+6*s,y-8);
+      else box(id===4?ink:shade,x-4,y-14,7,2);
+    }
+  }
+  const y=59+dy;
+  oval(ink,56,y,4,2);box('#ed8981',54,y-1,4,1);box(ink,55,y+2,2,4);
+  if(mood==='sad')oval(ink,56,y+8,4,4);
+  else{
+    oval(ink,56,y+7,6,mood==='happy'?8:5);oval('#f06b74',56,y+9,4,mood==='happy'?4:2);
+    for(const x of [51,61]){oval(ink,x,y+3,6,3);oval(patch,x,y+1,5,3)}
+  }
+  if(id===1||id===7){
+    poly(ink,29,23,27,12,40,4,70,4,84,12,81,26);
+    poly('#fffce7',32,20,31,13,42,7,69,7,81,13,79,21);
+    box('#274879',30,17,52,6);oval(ink,56,23,28,4);oval('#3e5875',56,22,24,2);
+    poly('#ffc448',56,8,58,12,63,13,59,16,60,20,56,18,52,20,53,16,49,13,54,12);
+  }
+  if(id===2||id===4){
+    for(const x of [73,86])oval(ink,x,30,8,7);
+    for(const x of [73,86])oval('#ef5365',x,30,6,5);
+    oval('#ffc745',80,30,4,4);box('#ffae9c',69,27,4,2);
+  }
+  for(const x of [29,83]){
+    oval(ink,x,98,14,11);oval(shade,x,98,11,8);oval(patch,x,97,10,7);
+    box(shade,x-4,96,2,4);box(shade,x+4,96,2,4);
+  }
+}
+function topping(p,id,x,y){
+  const {g,box,oval,poly}=p;
+  g.save();g.translate(x,y);
+  if(id===1){
+    poly('#783524',-39,-7,7,-15,39,-8,39,-3,22,5,14,1,-17,6,-39,-2);
+    poly('#f49c15',-37,-7,5,-13,37,-7,37,-4,22,2,14,-2,-17,4,-37,-3);
+    poly('#ffda3c',-37,-7,6,-13,37,-7,11,-3,-17,1);
+    box('#fff18b',-25,-8,19,2);box('#fff18b',-9,-10,9,2);oval('#e99e16',14,-7,3,1);
+  }else if(id===2){
+    for(let j=0;j<2;j++){
+      const y0=-16+j*9;
+      for(let k=-36;k<37;k++){
+        const dy=Math.round(2*Math.sin((k+6*j)*.26));
+        box('#6c2529',k,y0+dy,1,10);if(Math.abs(k)>34)continue;
+        box('#d84b3d',k,y0+dy+2,1,6);box('#ffb77f',k,y0+dy+3,1,2);
+        if((k+40)%17<8)box('#ffede0',k,y0+dy+3,1,1);
+      }
+    }
+  }else if(id===3){
+    for(let k=0;k<10;k++){
+      const x0=-35+8*k,y0=-5+Math.round(3*Math.sin(2*k));
+      oval('#195535',x0,y0,6,6);oval('#57af32',x0,y0-1,5,5);
+    }
+    for(let k=0;k<9;k++){
+      const x0=-32+k*8,y0=-9+Math.round(3*Math.cos(k*1.7));
+      oval('#92d842',x0,y0,7,5);box('#d2f76a',x0-3,y0-2,6,2);
+    }
+    poly('#518d26',-34,-10,-16,-8,-10,-4,0,-8,15,-5,25,-10,37,-9,27,-7,18,-2,1,-5,-12,-1,-20,-5);
+  }else if(id===4){
+    for(const a of [-16,16]){
+      oval('#762638',a,-4,21,9);oval('#dc343b',a,-5,20,8);oval('#ff8264',a,-8,19,6);
+      oval('#e84639',a,-8,16,5);oval('#ffac79',a,-8,4,3);
+      for(const b of [-11,-7,7,11])box('#ffe6a0',a+b,-9+b%3,3,2);
+      box('#ff9583',a-13,-1,12,1);
+    }
+  }else if(id===5){
+    for(const a of [-22,21,0]){
+      const b=a===0?-3:-9;
+      oval('#2a5536',a,b,15,8);oval('#729425',a,b-2,14,7);oval('#b0ce4d',a,b-3,12,5);
+      oval('#829e28',a,b-3,8,3);
+      for(const t of [-6,0,5])box('#f5f89a',a+t-1,b+(t? -3:-5),3,2);
+    }
+  }else{
+    for(const a of [-18,15,0]){
+      const b=a===0?-2:-9;
+      for(let i=-19;i<=19;i++){
+        const d=Math.round(6*Math.sqrt(1-i*i/361));
+        for(const s of [-1,1]){
+          box('#66265e',a+i,b+d*s-3,1,6);box('#c575b3',a+i,b+d*s-3,1,4);box('#ffebfd',a+i,b+d*s-3,1,2);
+        }
+      }
+    }
+  }
+  g.restore();
+}
+function burger(p,x,y,layers,flag){
+  const {g,box,poly,oval}=p;
+  g.save();g.translate(x,y);
+  oval('#74392c',0,1,36,11);box('#74392c',-36,-4,73,8);
+  oval('#f39a42',0,0,34,9);oval('#ffd978',0,-3,34,8);box('#ffe29c',-21,4,16,2);
+  oval('#472133',0,-8,38,10);box('#472133',-38,-10,77,6);oval('#86432b',0,-9,36,8);
+  for(let i=0;i<14;i++){
+    box('#bd673b',i*5-34,-10+i%3,4,3);
+    box('#572936',i*5-34,-6+i%2,3,2);
+  }
+  const step=Math.min(7,Math.floor(43/Math.max(1,layers.length)));
+  layers.forEach((id,j)=>topping(p,id,0,-10-step*j));
+  g.translate(0,-10-step*layers.length);
+  oval('#74342b',0,-4,38,8);oval('#74342b',0,-8,37,18);
+  oval('#db642d',0,-5,36,7);oval('#f4a33f',0,-9,35,15);
+  oval('#ffba4d',-2,-10,32,13);oval('#ffca62',-7,-13,24,9);
+  box('#ffed9e',-25,-17,10,2);box('#ffed9e',-29,-15,6,2);
+  for(const [a,b] of [[-27,-10],[-15,-14],[0,-19],[13,-13],[26,-8],[1,-9],[-11,-6],[17,-7],[-7,-20],[8,-15]]){
+    box('#bd5c29',a,b+2,4,1);box('#fff5bf',a,b,3,2);
+  }
+  if(flag){
+    box('#6c412d',3,-43,2,20);poly(ink,5,-44,25,-41,20,-36,24,-31,5,-32);
+    poly('#ee4450',5,-42,21,-40,17,-36,20,-33,5,-34);box('#fff7ea',9,-39,6,2);box('#fff7ea',11,-41,2,6);
+  }
+  g.restore();
+}
+function plate(canvas,side,layers,selected){
+  const p=painter(canvas),x=canvas.width/2,r=x-6;
+  p.oval('#08616e',x+1,100,r,12);
+  p.oval(ink,x,96,r,14);p.oval('#83a8bf',x,95,r-2,13);
+  p.oval(selected?'#ffdc64':'#d6faff',x,92,r-2,13);
+  p.oval('#ecf7f5',x,92,r-7,11);p.oval('#b7d6e4',x,92,r-12,8);
+  p.oval('#ffffff',x,93,r-14,7);
+  if(!side)burger(p,x,85,layers,layers.length<=4);
+  else layers.forEach((id,j)=>topping(p,id,x,94-j*Math.min(9,Math.floor(66/layers.length))));
+}
+function lemon(p,x,y,r){
+  const {box,oval}=p;
+  oval('#965416',x,y,r+1,r+1);oval('#ffca22',x,y,r,r);oval('#fff5c5',x,y,r-2,r-2);
+  oval('#ffda44',x,y,r-3,r-3);
+  for(let j=0;j<8;j++)for(let d=1;d<r-2;d++)box('#fffac4',x+Math.cos(j*Math.PI/4)*d,y+Math.sin(j*Math.PI/4)*d,1,1);
+  oval('#fffce5',x,y,2,2);
+}
+function cube(p,x,y){
+  const {box,poly}=p;
+  poly('#4188aa',x-6,y-4,x+4,y-7,x+8,y+3,x-3,y+7);
+  poly('#90e6ee',x-5,y-3,x+3,y-6,x+6,y+2,x-2,y+5);
+  poly('#e2ffff',x-5,y-3,x+3,y-6,x+1,y-2,x-4,y);
+  box('#fff',x-3,y-3,3,2);
+}
+function cafeIcon(p,id){
+  const {box,oval,poly}=p;
+  if(id===1){
+    for(const [x,y,t] of [[-15,5,.6],[12,1,-.54],[-2,-5,.27]]){
+      const {g}=p;
+      g.save();g.translate(x,y);g.rotate(t);
+      oval('#391f2a',0,1,13,9);oval('#99492a',0,0,11,7);oval('#c5753e',-1,-1,10,5);
+      poly('#622b29',-11,0,-5,-2,4,0,10,-2,8,1,3,3,-4,0,-10,3);
+      box('#f6ae64',-7,-4,6,1);g.restore();
+    }
+  }else if(id===2){
+    oval('#182e37',1,9,24,5);
+    poly('#356838',-14,6,-19,-8,-4,-11,1,-7,19,-13,22,-5,14,6,3,9,-14,9);
+    poly('#98c747',-12,5,-16,-7,-5,-7,1,2,7,-6,19,-10,15,0,5,7);
+    poly('#fff1b2',-14,-3,16,-3,12,12,-9,12);
+    box('#a85c32',-11,0,25,2);box('#db9842',-9,8,21,2);
+    box('#e15a36',5,0,1,5);box('#d9364a',2,4,7,5);box('#ffee7f',4,5,3,2);
+  }else if(id===3||id===4){
+    const syrup=id===4;
+    if(syrup){
+      box(ink,-4,-17,9,8);box(ink,-6,-17,20,4);box('#ffbf59',-4,-16,17,2);box('#ffbf59',-2,-15,4,6);
+    }else{
+      box(ink,-9,-15,18,7);box('#f16168',-7,-14,14,4);box('#ffbd98',-6,-14,11,1);
+    }
+    poly(ink,-8,-10,8,-10,13,-4,13,15,-13,15,-13,-4);
+    poly(syrup?'#f79126':'#fffbde',-6,-9,6,-9,11,-3,11,13,-11,13,-11,-3);
+    box(syrup?'#c4571f':'#9ed2e6',7,-5,4,18);box('#fff7db',-9,-3,2,14);
+    box(syrup?'#84352a':'#508cd5',-11,0,22,9);oval('#fff9ce',1,4,4,3);
+    box(syrup?'#ffb731':'#9dddf6',0,3,3,3);
+  }else if(id===5){
+    for(const [x,y] of [[-13,3],[11,4],[-1,5],[5,-6],[-7,-5]])cube(p,x,y);
+  }else{
+    lemon(p,-9,0,13);lemon(p,10,2,12);
+    poly('#429252',-3,-10,1,-16,12,-16,6,-11);
+  }
+}
+function drink(p,layers,size){
+  const {box,oval,poly,g}=p;
+  const q=id=>quantity(layers,id), iced=q(5),tea=q(2),milk=q(3),sweet=q(4);
+  const hasBase=tea||q(1),dark=milk?'#b5754f':tea?'#a4461f':'#502535';
+  const fill=!hasBase?(milk?'#fff7dd':sweet?'#fbb233':'#85d0df'):milk?(milk===2?'#ffdfb5':'#ecad71'):tea?'#ef8a36':'#853e2c';
+  const rack=size?31:45;
+  oval('#103e51',68,102,44,7);oval('#84b9db',68,100,40,6);oval('#e0fff7',68,98,39,6);
+  g.save();g.translate(68,rack);
+  const h=98-rack;
+  if(iced){
+    poly(ink,6,12,15,-21,32,-21,32,-15,20,-15,12,14);
+    poly('#ffaaaf',8,12,16,-19,30,-19,30,-17,18,-17,10,12);
+  }else if(hasBase){
+    for(let j=0;j<3;j++)for(let r=0;r<15;r++)box(r>7?'#c0ecda':'#fff6d9',-13+j*12+Math.round(Math.sin(r*.49+j)*2),-9-r-(j===1?4:0),2,1);
+  }
+  poly(ink,-32,0,32,0,24,h,-24,h);
+  poly('#b5e6e5',-30,1,30,1,22,h-2,-22,h-2);
+  const start=hasBase?6:layers.length?h-19:h-7;
+  poly(fill,-27,start,27,start,20,h-5,-20,h-5);
+  poly(!layers.length?'#6eb5c8':dark,15,start,27,start,20,h-5,10,h-5);
+  if(sweet)box('#ca611c',-20,h-6-sweet*4,40,sweet*4);
+  oval(ink,0,0,32,8);oval('#e2ffff',0,0,30,6);oval(layers.length?fill:'#72aabf',0,1,27,5);
+  if(iced){
+    for(let j=0;j<iced*3;j++)cube(p,[-15,0,15][j%3]+(j>2?2:0),j<3?1:12);
+  }else if(hasBase){
+    oval(milk?'#fff0c6':'#d07c43',-4,1,14,3);oval(fill,-3,1,11,2);oval('#fff8c7',-7,1,5,1);
+  }
+  poly('#edffff',-26,1,-22,2,-16,h-9,-19,h-8);
+  box('#fcf5e1',20,10,2,9);
+  const y=Math.floor(h*.57);
+  oval('#243953',0,y,12,11);oval('#1a928b',0,y,10,9);
+  for(let j=-6;j<=5;j++)box('#fff7c4',j,y+Math.sin(j*.5)*2,2,2);
+  for(let j=0;j<q(6);j++)lemon(p,-25+j*13,-4-j*4,12);
+  g.restore();
+}
+const flavors=[
+  ['#bd743d','#fbd185','#fff0c6','#fffdfa'],['#53283b','#914636','#c27248','#e39b69'],
+  ['#a83e65','#ee7998','#ffabc0','#ffdece'],['#087c79','#3dc1a0','#7eebcb','#dcffe6']
+];
+function scoop(p,id,x,y,r){
+  const {box,oval}=p,[edge,dark,main,light]=flavors[id-1];
+  oval(edge,x,y,r,r-2);oval(dark,x,y-1,r-1,r-3);oval(main,x-2,y-3,r-4,r-6);
+  for(const d of [-1,0,1]){
+    const a=x+d*(r-6),b=y+r-6-Math.abs(d)*3;
+    oval(edge,a,b,7,5);oval(dark,a,b-2,7,4);oval(main,a-1,b-3,5,3);
+  }
+  oval(light,x-r*.34,y-r*.48,Math.floor(r*.35),3);box(light,x-2,y-r+3,9,2);
+  for(let j=0;j<9;j++)box(id===4||id===2?'#603248':dark,x-(r-5)+j*7%(2*r-11),y-4+j*13%12,2+j%3,2);
+}
+function cherry(p,x,y,r){
+  const {box,poly,oval}=p;
+  poly('#42293a',x-1,y,x,y-r-5,x+7,y-r-10,x+5,y-r-5,x+2,y-r-3,x+1,y);
+  poly('#86ba40',x+2,y-r-6,x+8,y-r-12,x+14,y-r-11,x+9,y-r-6);
+  oval('#842540',x,y,r,r-1);oval('#e63356',x,y-1,r-1,r-2);oval('#fff5b1',x-2,y-3,2,1);
+}
+function sprinkles(p,x,y,n){
+  for(let i=0;i<n;i++){
+    const col=['#ffce26','#3685d9','#f65764','#4ac8aa','#fffce3'][i%5];
+    const a=x-15+(i*19)%32,b=y-6+Math.floor(i*7%13);
+    p.box(col,a,b,i%2?4:2,i%2?2:4);
+  }
+}
+function chilled(p,layers,cup){
+  const {box,poly,oval}=p,balls=layers.filter(id=>id<5);
+  oval('#392d5a',68,105,40,6);oval('#c6bef1',68,103,38,5);oval('#f7f7ff',68,102,34,4);
+  const rim=cup?70:58;
+  if(cup){
+    poly(ink,32,68,104,68,95,102,41,102);
+    poly('#f790a3',35,70,101,70,93,100,43,100);
+    for(let j=0;j<4;j++)poly('#fff4d3',39+16*j,72,48+16*j,72,52+13*j,100,45+13*j,100);
+    oval(ink,68,68,37,7);oval('#ffeada',68,68,35,5);oval('#be6574',68,68,31,4);
+    oval('#143d67',68,85,12,10);oval('#fff1ba',68,85,8,6);box('#fe7890',62,83,12,3);
+  }else{
+    poly(ink,40,57,96,57,71,105,65,105);
+    poly('#d37b32',43,59,93,59,69,103,67,103);
+    for(let y=61;y<101;y++){
+      const w=Math.floor((102-y)*.51);
+      for(let x=-w;x<=w;x++){
+        const line=(x+2*y+48)%10<2||(x+y+48)%10<2;
+        box(line?'#ffdc81':x>w*.55?'#b85b2c':'#eda24f',68+x,y,1,1);
+      }
+    }
+    oval(ink,68,rim,28,5);oval('#fed16b',68,rim,26,3);oval('#9f4f31',68,rim,23,2);
+  }
+  const r=balls.length>2?12:17;
+  let top=rim;
+  balls.forEach((id,i)=>{
+    const row=Math.floor(i/2);
+    top=balls.length>2?rim-7-row*10:rim-10-i*15;
+    scoop(p,id,balls.length>2?(i%2?80:56):68,top,r);
+  });
+  const num=quantity(layers,6),y=balls.length?top-r+6:top;
+  sprinkles(p,68,y,quantity(layers,5)*14);
+  for(let j=0;j<num;j++)cherry(p,68+(num===2?j*12-6:0),Math.max(16,y-6),6);
+}
+function sign(p,type,x,y,scale){
+  p.g.save();p.g.translate(x,y);p.g.scale(scale,scale);
+  if(type===0)burger(p,0,11,[3,4,1],false);
+  if(type===1)drink(p,[1,3],0);
+  if(type===2)chilled(p,[3,1,6],false);
+  if(type>=PIZZA)nightDish(p,type,type===PIZZA?[[1,3],[2,5]]:type===RAMEN?[[1,2,3,4],[]]:[[1,3,2,5],[]],0);
+  p.g.restore();
+}
+function souvenir(canvas,i){
+  const p=painter(canvas),{box,oval,poly}=p;
+  if(i===0){
+    for(let x=10;x<40;x+=7){
+      oval(ink,x,25,7,12);oval('#f7adc0',x,24,6,11);oval('#ffe9c6',x+1,23,3,9);
+    }
+    poly(ink,5,23,43,23,34,42,14,42);poly('#ea778a',8,25,40,25,33,40,15,40);
+    oval('#995067',24,24,16,4);oval('#ffe58a',24,24,12,2);
+    for(const [x,y] of [[17,21],[28,21],[24,11]]){
+      oval('#95542e',x,y,7,8);oval('#ffbf30',x,y-1,6,7);oval('#ffeb78',x-1,y-1,4,5);box('#e39b31',x,y-4,2,7);
+    }
+  }else if(i===1){
+    poly(ink,10,43,15,14,33,14,38,43);poly('#fff4d9',13,41,18,17,30,17,35,41);
+    box('#e34250',15,33,19,5);poly('#d74450',8,16,24,3,40,16);box(ink,22,1,3,5);
+    oval(ink,24,22,12,12);oval('#ffda73',24,22,10,10);oval('#fffee0',24,22,8,8);box(ink,23,15,2,8);box(ink,24,21,6,2);
+  }else{
+    for(let x=0;x<48;x++)box('#a6dfdc',x,8+9*Math.sin(x/15),2,2);
+    for(const [x,y,c] of [[6,17,'#f64f69'],[23,24,'#ffc42e'],[41,17,'#2fc5bd']]){
+      box(ink,x-3,y-5,7,6);oval(ink,x,y+5,7,9);oval(c,x,y+5,6,8);box('#fff6c4',x-3,y,2,7);
+      box('#fffbc8',x-3,y+16,6,1);box('#fffbc8',x-1,y+14,2,5);
+    }
+  }
+}
+function lights(){
+  const {box,oval}=painter($('#garland'));
+  for(let x=0;x<448;x++){
+    const y=13+Math.abs(Math.sin(x*Math.PI/64))*8;
+    box(ink,x,y,1,2);
+    if(x%16===8){
+      box(ink,x-1,y,3,6);oval(ink,x,y+6,4,4);
+      oval(['#ffe683','#ff93b1','#95ffed'][(x-8)/16%3],x,y+6,3,3);box('#fff',x-1,y+4,2,2);
+    }
+  }
+}
+function landscape(region){
+  const p=painter($('#island')),{box,oval,poly}=p;
+  const end=region===1||progress()===lessons.length;
+  box(end?'#322b5e':'#61c9f6',0,0,336,93);
+  for(let j=0;j<4;j++)box((end?['#845180','#ce7b8b','#f8a966','#ffdb72']:['#72d7fb','#9be5fa','#b3eff9','#d8fbfc'])[j],0,11+j*7,336,8);
+  oval('#fff9bc',270,19,12,12);
+  if(region){
+    oval('#483664',266,15,10,10);
+    for(let k=0;k<30;k++)box('#fff2b3',k*87%336,2+k*7%14,2,1);
+  }
+  for(const x of [6,85,128,200,302]){
+    for(let i=0;i<4;i++)oval(end?'#f4a492':'#fffdeb',x+i*5,15+x%10,8,[3,6,5,2][i]);
+  }
+  for(let i=0;i<20;i++)poly('#6394b4',i*20-25,45,i*20,24+i*7%20,i*20+21,45);
+  box('#167fbb',0,42,336,53);box('#24b9d1',0,45,336,26);box('#6ee1d8',0,44,336,2);
+  for(let i=0;i<115;i++)box(i%3?'#3ecbdf':'#99f7ed',(i*57)%334,46+(i*i*17+i)%47,3+i%9,1);
+  for(let j=0;j<2;j++)for(let i=0;i<14;i++){
+    const x=86+j*110+i*4,y=59+Math.sin(i*Math.PI/14)*5;
+    box(ink,x,y,5,6);box('#bf7841',x,y+1,4,4);box('#ffd47a',x,y+1,4,1);
+    if(i%3===0)box('#623e43',x,y-3,2,7);
+  }
+  for(let j=0;j<3;j++){
+    const x=58+j*110,open=frontier(region)>=region*span+j,type=3*region+j;
+    oval('#134a86',x,68,48,12);oval('#96faf3',x,65,47,12);
+    oval('#dda552',x,63,45,12);oval('#fff7bc',x,61,44,11);oval('#a8cd5c',x,59,40,10);
+    for(let k=0;k<17;k++){
+      const a=x-38+k*5,b=54-k*9%8;
+      oval('#146352',a,b,6,6);oval('#369861',a,b-1,5,5);box('#84c451',a-3,b-4,5,2);
+    }
+    for(const d of [-1,1]){
+      const a=x+32*d,b=d===1?37:29;
+      poly('#5c4140',a,60,a+4*d,b,a+6*d,b,a+3,60);
+      for(const s of [-1,1]){
+        poly('#095465',a+4*d,b,a+4*d+s*9,b-6,a+4*d+s*16,b-3,a+4*d+s*22,b+4,a+4*d+s*7,b);
+        poly('#1b8664',a+4*d,b,a+4*d+s*9,b-2,a+4*d+s*14,b+8,a+4*d+s*8,b+4,a+4*d+s*6,b+9);
+      }
+    }
+    const color=open?['#e64b50','#1d9689','#c75da3','#d4404b','#3377a8','#704ca5'][type]:'#697088';
+    box(ink,x-23,33,46,31);box(open?'#f9d692':'#9098a2',x-21,36,42,26);
+    box('#364259',x-17,43,34,12);box(open?'#fff6cc':'#657584',x-15,44,30,10);
+    box(color,x-25,55,50,6);box(ink,x-25,54,50,2);box('#ffedac',x-21,58,42,1);
+    for(let k=0;k<3;k++){
+      box('#675159',x-14+k*10,46,2,9);box('#3e7390',x-11+k*10,48,5,5);
+    }
+    poly(ink,x-29,42,x-21,27,x+21,27,x+29,42);
+    for(let i=0;i<9;i++){
+      const c=i%2?(open?'#fff5d3':'#bbc6ce'):color;
+      poly(c,x-27+i*6,40,x-20+i*4.5,29,x-15+i*4.5,29,x-21+i*6,40);
+      oval(c,x-24+i*6,40,3,2);
+    }
+    if(type===0)sign(p,0,x,24,.47);
+    else sign(p,type,x-20,-1,.30);
+    if(!open){
+      oval(ink,x,43,7,8);oval('#9fbbce',x,43,5,6);oval(ink,x,43,3,4);
+      box(ink,x-9,43,18,13);box('#f4c257',x-7,44,14,10);box(ink,x-1,47,3,5);
+    }
+    if(profile.owned[j]){
+      const icon=document.createElement('canvas');icon.width=icon.height=48;souvenir(icon,j);
+      p.g.drawImage(icon,x+17,39,25,25);
+    }
+    if(day>=0&&!study&&shop===type){
+      poly(ink,x-7,82,x,75,x+7,82);poly('#ffe54f',x-4,81,x,77,x+4,81);
+    }
+  }
+  for(const x of [98,216]){
+    poly(ink,x,84,x+17,84,x+13,88,x+4,88);poly('#fff4c2',x+8,72,x+8,82,x,82);
+    poly('#ff8d79',x+10,75,x+10,82,x+16,82);box('#e0faf5',x+2,89,14,1);
+  }
+}
+yacht();lights();
+burger(painter($('#logo')),48,53,[3,4,1],false);
+const atlas=$('#atlas'),choiceButtons=[...document.querySelectorAll('.sizes button')];
+const replyButtons=[...document.querySelectorAll('.reply')],tabs=[...document.querySelectorAll('.tab')];
+const bins=food.map((_,i)=>{
+  const button=document.createElement('button');
+  button.className='bin';
+  button.innerHTML=`<kbd aria-hidden="true">${i+1}</kbd><canvas width="94" height="38" aria-hidden="true"></canvas><span class="label"><span lang="en"></span><small></small></span><span class="qty" hidden></span>`;
+  button.addEventListener('click',()=>add(i));
+  $('.bins').append(button);
+  return button;
+});
+function counter(index){
+  if(shop===index)return;
+  shop=index;game.dataset.shop=index;
+  game.classList.toggle('night',shop>=PIZZA);
+  $('.stations').hidden=shop!==0;$('#vessel').hidden=shop===0;
+  choiceButtons.forEach((b,i)=>b.textContent=shops[shop].choices[i]);
+  bins.forEach((button,i)=>{
+    const [en,ko]=shops[shop].food[i];
+    button.querySelector('.label span').textContent=en;
+    button.querySelector('small').textContent=ko;
+    button.title=`${en} · ${ko} (${i+1})`;
+    const p=painter(button.querySelector('canvas'));
+    p.g.save();p.g.translate(47,shop?19:25);
+    if(!shop)topping(p,i+1,0,0);
+    else if(shop===1)cafeIcon(p,i+1);
+    else if(shop>=PIZZA)nightIcon(p,shop,i+1);
+    else if(i<4)scoop(p,i+1,0,0,16);
+    else if(i===4)sprinkles(p,0,0,32);
+    else cherry(p,0,6,10);
+    p.g.restore();
+  });
+}
+let day,shop,date,deck,pos,points,streak,longest,answers,timed,study,started,state,perks;
+let dishes,target,log,assisted,mistake,lastPhrase,talking,badReply,rightButton;
+let remaining,since,frame,transition,lastSecond,limit;
+let mapRegion;
+function currentRegion(){return shop>=PIZZA?1:0}
+function divided(){return shop===0||shop===PIZZA}
+function banner(){
+  const label=study?'복습':day<0?'특선':`${day+1}일차`;
+  $('#location').innerHTML=`<b>${label}</b>${shops[shop].name}`;
+  $('#mission').textContent=study?'뜻을 보지 않고 맞히면 복습 끝':day<0?'오늘의 특선 · 여섯 가게가 한꺼번에':`${themes[day]}  ·  ${day%span<2?`8명을 받으면 ${shops[shopOf(day+1)].name} 영업 가능`:`${day+1} / ${lessons.length}일`}`;
+  $('#ferry').textContent=regions[1-currentRegion()];
+  $('#pending').textContent=missed().length||'';
+}
+function applyPerks(){
+  perks=profile.owned.slice();
+  limit=perks[1]?68000:60000;
+  remaining=limit;lastSecond=null;
+  $('#garland').hidden=!perks[2];
+}
+function left(){
+  return since===null?remaining:remaining-(performance.now()-since);
+}
+function freeze(){
+  remaining=left();since=null;
+  cancelAnimationFrame(frame);
+}
+function drawClock(){
+  const ms=Math.max(0,left()),sec=Math.ceil(ms/1000);
+  if(sec!==lastSecond){
+    time.textContent=timed?`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`:'연습';
+    clock.classList.toggle('urgent',timed&&sec<=10);
+    bar.classList.toggle('low',timed&&sec<=10);
+    lastSecond=sec;
+  }
+  bar.style.transform=`scaleX(${timed?Math.min(1,ms/limit):1})`;
+}
+function tick(){
+  drawClock();
+  if(left()<=0)finish();
+  else frame=requestAnimationFrame(tick);
+}
+function resumeTime(){
+  if(!timed||!started||talking)return;
+  since=performance.now();
+  frame=requestAnimationFrame(tick);
+}
+function canPlay(){
+  if(state!=='play')return false;
+  if(timed&&left()<=0){finish();return false}
+  return true;
+}
+function start(list,challenge,reviewing=false){
+  clearTimeout(transition);
+  cancelAnimationFrame(frame);
+  if(atlas.open)atlas.close();
+  if(report.open)report.close();
+  if(pauseMenu.open)pauseMenu.close();
+  deck=list;pos=points=streak=longest=0;answers=[];timed=challenge;study=reviewing;started=false;
+  lastPhrase='';since=null;applyPerks();
+  $('#goal').textContent=' / '+deck.length;
+  next();
+  playMusic();
+}
+function travel(destination){
+  day=destination;date=today();
+  if(day>=0)profile.region=regionOf(day);
+  start(day<0?special(date):lessons[day],!profile.relaxed);
+}
+function explore(){
+  travel(continueIn(profile.region));
+}
+function tally(){
+  $('#count').textContent=pos;
+  $('#money').textContent='$'+points;
+  $('.money').hidden=study;
+  chain.hidden=streak<2;
+  chain.textContent=streak+'연속';
+}
+function info(){
+  mode.textContent=started||study?'게임 방법':timed?'시간 없이 연습':`${limit/1000}초 도전`;
+  if(talking){
+    message.textContent=badReply?deck[pos].talk[6]:'손님에게 할 말을 고르세요. 대답을 들은 뒤 주문을 만드세요.';
+  }else if(mistake){
+    const list=$('#repairs');
+    message.innerHTML=list.hidden?'<b>주문과 같아요!</b> 이제 건네세요.':
+      list.scrollWidth>list.clientWidth?`<b>고칠 곳 ${list.childElementCount}개</b> · 목록을 옆으로 밀어 보고 하나씩 누르세요.`:
+      '<b>수정할 재료</b>를 누르면 한 번씩 고칠 수 있어요.';
+  }else if(!meaning.hidden){
+    const order=deck[pos].order;
+    message.innerHTML=`<b>${order[2]}</b> · ${order[3]}`;
+  }else if(!started){
+    const lead=study?'복습':timed?`첫 선택부터 ${limit/1000}초`:'시간 제한 없음';
+    message.innerHTML=`<b>${lead}</b> · ${!shop&&day===0?'재료를 올린 뒤 건네기를 누르세요.':shops[shop].tip}`;
+  }else{
+    if(shop===SKEWER)message.innerHTML='<b>왼쪽부터</b> 차례대로 꽂으세요. 순서를 바꾸려면 되돌리기를 누르세요.';
+    else if(shop===PIZZA)message.innerHTML=`지금은 <b>${target?'오른쪽':'왼쪽'}</b>에 올려요. 양쪽은 한쪽씩 눌러 주세요.`;
+    else if(deck[pos].order[6])message.innerHTML='먼저 고른 맛이 <b>아래</b>로 가요. 위아래 순서를 확인하세요.';
+    else if(lastPhrase)message.innerHTML=lastPhrase;
+    else message.innerHTML='같은 재료를 <b>두 번 누르면 두 배</b>, 세 번 누르면 빠져요.';
+  }
+}
+function next(){
+  state='play';dishes=[[],[]];target=0;log=[];assisted=false;mistake='';
+  const {id,order,talk,code}=deck[pos];
+  counter(deck[pos].shop);banner();
+  talking=!!talk;badReply=false;
+  rightButton=(Math.floor(code/8)+Math.floor(id/4))%2;
+  game.classList.toggle('talking',talking);
+  game.classList.remove('exchange');
+  $('#talk').hidden=!talking;$('#answer').hidden=true;
+  replyButtons.forEach(b=>b.disabled=false);
+  coast(id>=7?2:id>=4?1:0);
+  guest(id,'idle');
+  game.classList.remove('mistake','happy');
+  const visitor=$('.visitor');
+  visitor.classList.remove('arrival');
+  void visitor.offsetWidth;
+  visitor.classList.add('arrival');
+  paid.hidden=true;
+  $('#ticket').textContent=talking?'대화':study?'복습 '+(pos+1):pos===deck.length-1?'마지막 주문':'주문 '+(pos+1);
+  $('#name').textContent=names[id];
+  speech.textContent=talking?talk[0]:order[0];
+  tally();paint();showMeaning(false);drawClock();resumeTime();
+  if(document.hidden&&started)pause();
+}
+function showMeaning(visible){
+  hint.setAttribute('aria-pressed',String(visible));
+  hint.textContent=visible?'뜻 닫기':'뜻 보기';
+  meaning.hidden=!visible;
+  const {talk,order}=deck[pos];
+  meaning.textContent=talking?talk[1]:order[1];
+  if(talking)replyButtons.forEach((b,i)=>{
+    const n=i===rightButton?2:4;
+    b.innerHTML=`<kbd aria-hidden="true">${i+1}</kbd><span lang="en">${talk[n]}${visible?`<small lang="ko">${talk[n+1]}</small>`:''}</span>`;
+  });
+  info();
+}
+function reply(i){
+  if(!canPlay()||!talking||replyButtons[i].disabled)return;
+  const {id,talk,order}=deck[pos];
+  if(i!==rightButton){
+    badReply=assisted=true;
+    streak=0;tally();guest(id,'sad');
+    replyButtons[i].disabled=true;showMeaning(true);
+    return;
+  }
+  talking=false;game.classList.remove('talking');game.classList.add('exchange');
+  $('#talk').hidden=true;$('#answer').hidden=false;
+  $('#answer').textContent='You: '+talk[2];
+  $('#ticket').textContent='주문 '+(pos+1);
+  speech.textContent=order[0];
+  guest(id,'happy');showMeaning(false);resumeTime();
+}
+function useHint(){
+  if(!canPlay())return;
+  if(meaning.hidden){assisted=true;streak=0;tally()}
+  showMeaning(meaning.hidden);
+}
+function quantity(layers,id){
+  return layers.filter(n=>n===id).length;
+}
+function describe(layers){
+  if(shop===SKEWER)return layers.map(id=>shops[shop].food[id-1][1]).join(' › ');
+  if(shop===2)return layers.slice().sort((a,b)=>Number(a>4)-Number(b>4)).map(id=>shops[2].food[id-1][1]).join(' · ');
+  return shops[shop].food.map(([,ko],i)=>{
+    const n=quantity(layers,i+1);
+    return n?ko+(n>1?'×'+n:''):'';
+  }).filter(Boolean).join(' · ');
+}
+function paint(){
+  if(shop){
+    choiceButtons.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===target)));
+    const label=$('#vessel .ingredients');
+    label.classList.toggle('halves',shop===PIZZA);
+    if(shop===PIZZA){
+      label.innerHTML=dishes.map((half,i)=>`<span><b>${i?'오른쪽':'왼쪽'}</b> ${describe(half)||'치즈'}</span>`).join('');
+    }else label.textContent=describe(dishes[0])||['','빈 잔','맛을 골라 주세요','','면 + 국물','왼쪽부터 꽂기'][shop];
+    const p=painter($('#vessel canvas'));
+    if(shop>=PIZZA)nightDish(p,shop,dishes,target);
+    else if(shop===1)drink(p,dishes[0],target);
+    else chilled(p,dishes[0],target);
+  }else stations.forEach((button,j)=>{
+    const selected=j===target;
+    button.setAttribute('aria-pressed',String(selected));
+    button.querySelector('.ingredients').textContent=describe(dishes[j])||(j?'빈 접시':'빵 + 패티');
+    plate(button.querySelector('canvas'),j,dishes[j],selected);
+  });
+  const changes=mistake?difference(deck[pos].order):[];
+  const repairs=$('#repairs');
+  repairs.replaceChildren();repairs.hidden=changes.length===0;
+  for(const change of changes){
+    const b=document.createElement('button');
+    b.textContent=change.text;
+    if(change.delta<0)b.className='remove';
+    b.onclick=()=>fix(change);repairs.append(b);
+  }
+  bins.forEach((button,i)=>{
+    const j=divided()?target:0,n=quantity(dishes[j],i+1);
+    const qty=button.querySelector('.qty');
+    button.classList.toggle('chosen',n>0);
+    const fault=changes.find(c=>c.id===i+1&&j===c.j);
+    button.classList.toggle('wrong',fault?.delta<0);
+    button.classList.toggle('lacking',fault?.delta>0);
+    qty.textContent='×'+n;qty.hidden=n===0;
+    button.setAttribute('aria-label',`${shops[shop].food[i].join(' ')}${n?', '+n+'번 담음':''}`);
+  });
+  $('#undo').disabled=!log.length;
+}
+function select(j){
+  if(!canPlay()||talking||target===j)return;
+  if(!divided()){remember();target=j;changed();return}
+  target=j;paint();
+  if(shop===PIZZA){info();return}
+  if(mistake){info();return}
+  message.innerHTML=j?'<b>따로 담기</b> · 지금 고르는 재료는 옆 접시에 담겨요.':'<b>버거</b> · 지금 고르는 재료는 버거에 올라가요.';
+}
+function changed(){
+  if(game.classList.contains('mistake')){
+    game.classList.remove('mistake');guest(deck[pos].id,'idle');
+  }
+  paint();
+  const c=shop?$('#vessel canvas'):stations[target].querySelector('canvas');
+  c.classList.remove('bounce');void c.offsetWidth;c.classList.add('bounce');
+  info();
+}
+function remember(){
+  if(!started){started=true;resumeTime()}
+  log.push([target,dishes]);
+  dishes=dishes.slice();
+}
+function add(i){
+  if(!canPlay()||talking)return;
+  remember();
+  const j=divided()?target:0,a=dishes[j],id=i+1;
+  dishes[j]=quantity(a,id)===2?a.filter(n=>n!==id):a.concat(id);
+  changed();
+}
+function undo(){
+  if(!canPlay()||talking||!log.length)return;
+  [target,dishes]=log.pop();changed();
+}
+function difference(order){
+  const changes=[],menu=shops[shop];
+  if(!divided()){
+    const size=shop>=RAMEN?Number(order[5]):Number(!!order[5]);
+    if(size!==target)changes.push({size,text:menu.choices[size]+' 선택'});
+  }
+  for(let j=0;j<(divided()?2:1);j++){
+    const wanted=Array.from(order[4+j]||'',Number),layers=dishes[j];
+    const beforeIngredients=changes.length;
+    menu.food.forEach(([,ko],i)=>{
+      const id=i+1,delta=quantity(wanted,id)-quantity(layers,id);
+      if(!delta)return;
+      const where=divided()?menu.choices[j]+' · ':'';
+      const label=Math.abs(delta)===2?' 두 번':'';
+      changes.push({id,j,delta,text:`${where}${ko}${label} ${delta>0?'넣기':'빼기'}`});
+    });
+    if(shop===SKEWER&&changes.length===beforeIngredients&&wanted.some((v,i)=>v!==layers[i])){
+      changes.push({sequence:wanted,text:`왼쪽부터 ${describe(wanted)} 순으로 바꾸기`});
+    }
+    if(shop===2&&order[6]&&!changes.length){
+      const scoops=wanted.filter(n=>n<=4);
+      if(scoops[0]!==layers.find(n=>n<=4)){
+        changes.push({flip:true,text:`${menu.food[scoops[0]-1][1]} 아래 · ${menu.food[scoops[1]-1][1]} 위로 바꾸기`});
+      }
+    }
+  }
+  return changes;
+}
+function fix({size,flip,sequence,j,id,delta}){
+  if(!canPlay()||talking)return;
+  if(size!==undefined){select(size);return}
+  remember();
+  if(sequence)dishes[0]=sequence;
+  else if(flip)dishes[0]=dishes[0].slice().reverse();
+  else{
+    if(divided())target=j;
+    const a=dishes[j];
+    dishes[j]=delta>0?a.concat(id):a.filter((v,k)=>k!==a.lastIndexOf(id));
+  }
+  changed();
+}
+function give(){
+  if(!canPlay()||talking)return;
+  const item=deck[pos],order=item.order;
+  const diff=difference(order);
+  if(diff.length){
+    mistake=mistake||diff.map(c=>c.text).join(', ');
+    streak=0;tally();
+    game.classList.add('mistake');
+    guest(item.id,'sad');
+    paint();showMeaning(true);
+    return;
+  }
+  freeze();state='paid';
+  const clean=!mistake&&!assisted;
+  streak=clean?streak+1:0;longest=Math.max(longest,streak);
+  const gift=clean?perks[0]*2+(pos===deck.length-1?perks[2]*20:0):0;
+  const amount=study?0:5+streak+gift,bonus=timed&&streak>0&&streak%3===0;
+  if(bonus)remaining+=3000;
+  points+=amount;
+  answers.push({item,assisted,mistake,badReply});
+  pos++;tally();drawClock();
+  lastPhrase=`지난 주문　<b>${order[2]}</b> · ${order[3]}`;
+  message.innerHTML=study?`<b>${clean?'스스로 성공!':'한 번 더 복습해 봐요.'}</b> ${order[2]} · ${order[3]}`:`<b>${clean?'한 번에 성공!':'주문 완성!'}</b> +$${amount}${bonus?' · 시간 +3초':''}`;
+  game.classList.remove('mistake');
+  game.classList.add('happy');
+  guest(item.id,'happy');
+  paid.textContent=study?'OK!':'+$'+amount;paid.hidden=false;
+  transition=setTimeout(advance,800);
+}
+function advance(){
+  clearTimeout(transition);
+  if(pos===deck.length)finish();
+  else next();
+}
+function line(item,tag='',correction=''){
+  const [en,ko,word,note]=item.order,t=item.talk;
+  const conversation=t?`<em><span lang="en">${t[0]}</span><br>${t[1]}<br><strong lang="en">${t[2]}</strong> · ${t[3]}</em>`:'';
+  return `<div class="line">${conversation}${tag?`<span class="tag">${tag}</span>`:''}<b lang="en">${en}</b><p>${ko}</p><div class="why">${word} · ${note}</div>${correction?`<small>${correction}</small>`:''}</div>`;
+}
+function finish(){
+  freeze();drawClock();state='finished';
+  const complete=pos===deck.length;
+  if(!complete)answers.push({item:deck[pos],assisted,mistake,badReply,timeout:true});
+  const weak=answers.filter(a=>a.assisted||a.mistake||a.timeout).map(a=>a.item);
+  const clean=answers.length-weak.length;
+  const stars=complete?1+Number(clean>=6)+Number(timed&&!weak.length):0;
+  for(const {item,assisted,mistake,timeout} of answers)profile.notes[item.code]=assisted||mistake||timeout?1:2;
+  profile.coins+=points;
+  let reward='',destination=day,finale=false;
+  if(study)reward=`도움 없이 성공 ${clean}개 · 수첩에 남은 복습 ${missed().length}개`;
+  else if(day<0){
+    if(timed&&complete){
+      profile.record=profile.date===date?Math.max(profile.record,points):points;profile.date=date;
+      reward=`오늘의 최고 매출 $${profile.record}`;
+    }else reward=complete?'시간을 켜고 8명을 모두 받으면 최고 매출이 기록돼요.':'시간 없이 특선 주문을 다시 연습할 수 있어요.';
+  }else if(complete){
+    const newlyOpen=!profile.stars[day];
+    profile.stars[day]=Math.max(profile.stars[day],stars);
+    destination=nextShift();
+    finale=newlyOpen&&progress()===lessons.length;
+    const unlock=destination<0?'24일 영업을 모두 마쳤어요. 내일은 새로운 특선 주문이 찾아와요!':
+      `${(day+1)%span===0?regions[regionOf(day)]+' 완주! ':''}다음 영업 · ${destination+1}일차 ${shops[shopOf(destination)].name}${newlyOpen&&progress()===3?' · 오늘의 특선도 열렸어요!':''}`;
+    reward=`<span class="stars">${rating(stars)}</span>　${unlock}`;
+  }else reward='같은 주문을 다시 받거나 시간 없이 연습해 보세요.';
+  save();banner();
+  report.classList.toggle('dialog-end',finale);
+  $('#headline').textContent=!complete?'영업시간 종료':study?'복습 완료!':finale?'해변과 야시장, 모두 완주!':!weak.length?'완벽한 영업!':'오늘 영업 끝!';
+  $('#total').textContent=study?`${pos} / ${deck.length}명`:`${pos} / ${deck.length}명 · +$${points}`;
+  $('#best').textContent=longest?'최고 '+longest+'연속 성공':'';
+  $('#newBest').innerHTML=reward;
+  const recap=$('#recap');
+  recap.innerHTML=answers.map(({item,assisted,mistake,timeout,badReply})=>{
+    const tag=timeout?'시간 초과':badReply?'대화 복습':mistake?'다시 만든 주문':assisted?'뜻을 본 주문':'';
+    return line(item,tag,[badReply?item.talk[6]:'',mistake?'처음에 고칠 점　'+mistake:''].filter(Boolean).join(' '));
+  }).join('');
+  const review=$('#review');
+  review.hidden=!weak.length;
+  review.textContent=`복습 ${weak.length}개`;
+  review.onclick=()=>start(weak,false,true);
+  const go=$('#fresh');
+  go.textContent=study?'영업 계속하기':!complete?'다시 도전':day<0?'특선 다시 하기':destination<0?'오늘의 특선':`${destination+1}일차 · ${shops[shopOf(destination)].name}`;
+  go.onclick=()=>study?explore():travel(destination);
+  report.showModal();recap.scrollTop=0;playMusic();
+}
+function pause(){
+  if(state==='paid')advance();
+  if(!canPlay())return;
+  freeze();state='paused';
+  $('#switch').hidden=study;
+  $('#switch').textContent=timed?'연습으로 다시':`${limit/1000}초로 다시`;
+  pauseMenu.showModal();playMusic();
+}
+function resume(){
+  if(state!=='paused')return;
+  pauseMenu.close();state='play';resumeTime();playMusic();
+}
+function switchMode(){
+  profile.relaxed=timed;save();
+  start(deck,!timed);
+}
+function rating(n){return '★'.repeat(n)+'☆'.repeat(3-n)}
+function mapPage(body){
+  const unlocked=frontier(mapRegion),completed=progress(),start=mapRegion*span;
+  const total=profile.stars.reduce((sum,n)=>sum+n,0);
+  body.innerHTML=`<div class="route">${regions.map((name,i)=>`<button aria-pressed="${i===mapRegion}">${name} <span>${frontier(i)-span*i} / ${span}일</span></button>`).join('')}</div>
+    <div class="barline"><strong>${completed} / ${lessons.length}일 완료</strong><span class="stars">★ ${total} / ${lessons.length*3}</span></div>
+    <div class="itinerary"></div>
+    <button class="action festival" id="special" ${completed<3?'disabled':''}>${completed<3?'어느 지역이든 3일을 마치면 특선이 열려요':`오늘의 특선 · 여섯 가게에서 8명${profile.date===today()?' · 최고 $'+profile.record:''}`}</button>
+    <p>한 판에 8명을 받으면 별 1개, 그중 6명 이상을 도움 없이 맞히면 2개. 시간 안에 8명 모두 한 번에 맞히면 3개예요.</p>`;
+  body.querySelectorAll('.route button').forEach((b,i)=>b.onclick=()=>{mapRegion=i;page(0)});
+  const grid=body.querySelector('.itinerary');
+  shops.slice(mapRegion*3,mapRegion*3+3).forEach((s,i)=>{
+    const col=document.createElement('div');col.className='harbor';col.innerHTML=`<strong>${s.name}</strong>`;
+    for(let d=start+i;d<start+span;d+=3){
+      const b=document.createElement('button'),n=profile.stars[d];
+      b.className='day'+(d===day&&!study?' here':'');b.disabled=d>unlocked;
+      const badge=b.disabled?'<svg viewBox="0 0 20 20" aria-label="잠김"><path d="M4 9h12v9H4zM6 9V6a4 4 0 0 1 8 0v3"/></svg>':n?rating(n):'시작';
+      b.innerHTML=`<span>${d+1}일차</span><b>${badge}</b><small>${themes[d]}</small>`;
+      b.onclick=()=>travel(d);col.append(b);
+    }
+    grid.append(col);
+  });
+  $('#special').onclick=()=>travel(-1);
+}
+function upgrades(body){
+  body.innerHTML='<p>영업으로 번 게임 속 돈으로 장만하세요. 여섯 가게 모두에 적용돼요.</p>';
+  equipment.forEach(([name,cost,desc],i)=>{
+    const row=document.createElement('div');row.className='equipment';
+    const owned=profile.owned[i];
+    row.innerHTML=`<canvas width="48" height="48" aria-hidden="true"></canvas><div><strong>${name}</strong><p>${desc}</p></div><button class="action ${owned?'owned':profile.coins>=cost?'hot':''}" aria-label="${name} ${owned?'설치 완료':cost+'달러에 설치'}">${owned?'설치 완료':'$'+cost+' 설치'}</button>`;
+    souvenir(row.querySelector('canvas'),i);
+    const b=row.querySelector('button');
+    b.disabled=!!owned||profile.coins<cost;
+    b.onclick=()=>{
+      profile.coins-=cost;profile.owned[i]=1;save();
+      if(!started&&state==='chart'){
+        applyPerks();drawClock();info();
+      }
+      page(1);
+      $('#equipmentStatus').textContent=`${name} 설치 완료! ${started||state==='finished'?'다음 영업부터 적용돼요.':'이번 영업부터 적용돼요.'}`;
+    };
+    body.append(row);
+  });
+  body.insertAdjacentHTML('beforeend','<div class="brief" role="status" id="equipmentStatus"></div>');
+}
+function notebook(body){
+  const errors=missed(),known=catalog.filter(item=>profile.notes[item.code]===2);
+  const list=errors.slice(0,names.length);
+  body.innerHTML=`<div class="barline"><strong>혼자 맞힌 주문 ${known.length} / ${catalog.length}</strong><span class="stars">복습 ${errors.length}개</span></div>`;
+  if(list.length){
+    const b=document.createElement('button');b.className='action hot';
+    b.textContent=`${list.length}개 복습하기 · 시간 제한 없음`;
+    b.onclick=()=>start(list,false,true);body.append(b);
+    body.insertAdjacentHTML('beforeend',`<p>뜻을 보거나 다시 만든 주문이에요. 도움 없이 한 번에 맞히면 아래 복습 목록에서 빠져요.</p>${errors.map(item=>line(item,shops[item.shop].name)).join('')}`);
+  }else body.insertAdjacentHTML('beforeend',`<p>${known.length?'복습할 주문이 없어요!':'영업을 마치면 뜻을 봤거나 틀렸던 주문이 여기에 남아요.'}</p>`);
+  if(known.length){
+    const old=document.createElement('details');
+    old.innerHTML=`<summary>혼자 맞힌 주문 다시 읽기 · ${known.length}개</summary>`;
+    old.ontoggle=()=>{
+      if(old.open&&old.childElementCount===1)old.insertAdjacentHTML('beforeend',known.map(item=>line(item,shops[item.shop].name)).join(''));
+    };
+    body.append(old);
+  }
+}
+function page(tab){
+  $('#balance').textContent=`보유 $${profile.coins}`;
+  tabs.forEach((b,i)=>b.setAttribute('aria-pressed',String(i===tab)));
+  $('.waterfront').hidden=tab===2;
+  if(tab!==2)landscape(mapRegion);
+  const body=$('#chartBody');body.replaceChildren();
+  [mapPage,upgrades,notebook][tab](body);
+  if(started&&state==='chart'&&tab!==1){
+    body.insertAdjacentHTML('afterbegin','<p class="brief">다른 영업이나 복습을 시작하면 지금 판의 매출은 저장되지 않아요.</p>');
+  }
+  const text=$('#saveAlert').hidden?'영업 종료 · 설비 구입 시 이 브라우저에 자동 저장':'저장할 수 없어 현재 창에서만 유지돼요.';
+  body.insertAdjacentHTML('beforeend',`<div class="saved">${text}</div>`);
+  atlas.scrollTop=0;
+}
+function openChart(tab,region=currentRegion()){
+  mapRegion=region;
+  if(state==='paid')advance();
+  if(state==='play'){
+    if(!canPlay())return;
+    freeze();state='chart';playMusic();
+  }
+  page(tab);atlas.showModal();
+}
+function leaveChart(){
+  atlas.close();
+  if(state==='chart'){
+    state='play';resumeTime();playMusic();
+  }
+}
+stations.forEach((button,j)=>button.onclick=()=>select(j));
+choiceButtons.forEach((button,j)=>button.onclick=()=>select(j));
+replyButtons.forEach((button,i)=>button.onclick=()=>reply(i));
+tabs.forEach((button,i)=>button.onclick=()=>page(i));
+$('#chartBtn').onclick=()=>openChart(0);
+$('#ferry').onclick=()=>openChart(0,1-currentRegion());
+$('#bookBtn').onclick=()=>openChart(2);
+$('#fromReport').onclick=()=>openChart(1);
+$('#back').onclick=leaveChart;
+atlas.oncancel=e=>{e.preventDefault();leaveChart()};
+hint.onclick=useHint;$('#give').onclick=give;$('#undo').onclick=undo;
+$('#pause').onclick=pause;$('#resume').onclick=resume;
+$('#restart').onclick=()=>start(deck,timed,study);
+$('#switch').onclick=switchMode;
+mode.onclick=()=>{if(!canPlay())return;if(started||study)pause();else switchMode()};
+pauseMenu.oncancel=e=>{e.preventDefault();resume()};
+report.oncancel=e=>e.preventDefault();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden&&started&&(state==='play'||state==='paid'))pause();
+});
+document.addEventListener('click',e=>{
+  if(e.detail&&e.target.closest('button')===document.activeElement)document.activeElement.blur();
+},true);
+document.addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey||state!=='play')return;
+  if(e.target instanceof HTMLButtonElement&&(e.key==='Enter'||e.key===' '))return;
+  const act={Enter:give,' ':()=>select(1-target),Backspace:undo,Escape:pause,KeyH:useHint};
+  const fn=talking&&/^[12]$/.test(e.key)?()=>reply(Number(e.key)-1):/^[1-6]$/.test(e.key)?()=>add(Number(e.key)-1):act[e.key]||act[e.code];
+  if(fn){e.preventDefault();if(!e.repeat)fn()}
+});
+
+let audio,enabled=false;
+function tune(){
+  const ctx=new AudioContext(),beat=.24,rate=ctx.sampleRate;
+  const buffer=ctx.createBuffer(1,Math.round(rate*64*beat),rate),data=buffer.getChannelData(0);
+  function note(at,midi,len,gain){
+    const start=Math.round(rate*at*beat),size=Math.floor(rate*len*beat);
+    const f=2*Math.PI*440*2**((midi-69)/12)/rate;
+    for(let i=0;i<size;i++){
+      const envelope=Math.min(1,i/(rate*.012))*(1-i/size)**2;
+      data[start+i]+=gain*envelope*(Math.sin(f*i)+.18*Math.sin(f*i*2));
+    }
+  }
+  const chords=[[41,57,60,64],[43,59,62,65],[40,55,59,62],[45,55,60,64],[41,57,60,64],[43,59,62,65],[36,55,59,64],[36,55,58,64]];
+  const melody=[[72,76,79,81],[79,74,71,74],[76,79,83,79],[81,76,72,69],[72,77,81,84],[83,79,74,71],[72,76,79,76],[72,70,67,64]];
+  chords.forEach(([bass,...chord],i)=>{
+    const t=i*8;
+    note(t,bass,3,.12);note(t+4,bass+7,2.5,.085);
+    for(const at of [1,3,6])for(const pitch of chord)note(t+at,pitch,1.5,.036);
+    melody[i].forEach((pitch,j)=>note(t+[0,2,3,5][j],pitch,2,.055));
+  });
+  const source=ctx.createBufferSource();
+  source.buffer=buffer;source.loop=true;source.connect(ctx.destination);source.start();
+  return ctx;
+}
+function playMusic(){
+  if(!audio)return;
+  if(enabled&&(state==='play'||state==='paid'))audio.resume();
+  else audio.suspend();
+}
+music.onclick=()=>{
+  if(!audio)audio=tune();
+  enabled=!enabled;
+  music.setAttribute('aria-pressed',String(enabled));
+  music.title=enabled?'음악 끄기':'음악 켜기';
+  music.setAttribute('aria-label',music.title);
+  playMusic();
+};
+if(location.search==='?night')profile.region=1;
+explore();
+</script>
+</body>
+</html>
