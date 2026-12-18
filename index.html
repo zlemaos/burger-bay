@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#112644">
-<meta name="description" content="버거베이 미국편. 영어로 주문을 받거나 직접 손님이 되어 보세요. 가게 9곳에서 보내는 36일간의 여행.">
+<meta name="description" content="버거베이 공항편. 48일 동안 영어로 주문을 받고, 손님이 되어 영어 대답을 조립해 보세요. 놓친 주문은 무한 영업에서 다시 만나요.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23112644'/%3E%3Cpath fill='%23ffc64c' d='M4 14Q4 5 16 5T28 14ZM4 22H28Q28 27 22 27H10Q4 27 4 22'/%3E%3Cpath stroke='%2378f3a5' stroke-width='3' d='M3 16H29'/%3E%3Cpath stroke='%23ec6651' stroke-width='3' d='M4 20H28'/%3E%3C/svg%3E">
-<title>버거베이 RV3 · 미국편</title>
+<title>버거베이 RV4 · 공항편</title>
 <style>
 :root{--ink:#10213e;--deep:#09162d;--gold:#ffdb53;--mint:#78f3d1;--paper:#fff;--muted:#b9cfe8;--edge:#07162d;--face:"Segoe UI","Malgun Gothic",sans-serif;color-scheme:dark}
 *{box-sizing:border-box}
@@ -504,6 +504,246 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
  .road #meaning{margin-top:3px;padding-block:2px;line-height:1.25}
  .road .view:has(#meaning:not([hidden])) #speech{font-size:16px}
 }
+#hub{width:auto;padding:0 10px;display:flex;align-items:center;gap:6px;color:var(--ink);background:var(--mint);border-color:#affce6;font-weight:900;font-size:15px}
+#hub svg{transform:rotate(34deg);fill:var(--ink);width:18px;stroke-width:1}
+#terminal{width:min(788px,96vw);max-width:100vw;padding:0;max-height:96dvh;border:2px solid #42668b;background:#0f2541;border-radius:20px;overscroll-behavior:contain;scrollbar-color:#6086a7 #102642}
+body:has(#terminal[open]) .game{display:none}
+#terminal::backdrop{background:#07192ecc}
+#terminal button:focus-visible{outline-offset:0}
+#terminal button:disabled{filter:none}
+.gateHead,.gateClose,.goHome,.flightMeta,.gateLinks,.tripBar,.leg,.taskCue,.phraseActions,.arrivalBoard,.stampBook{display:flex;align-items:center}
+.gateHead{padding:14px 22px;gap:12px;box-shadow:inset 0 3px #2d4c6a;border-bottom:1px solid #082139}
+.gateHead canvas{width:58px}
+.gateHead h2{font-size:30px;font-weight:950;letter-spacing:-1.7px;line-height:1.25}
+.gateHead h2 span{display:inline-block;background:var(--mint);color:#09223f;font-size:16px;font-weight:900;letter-spacing:-.4px;vertical-align:4px;border-radius:6px;padding:4px 9px}
+.gateClose,.goHome{min-height:40px;justify-content:center;color:#d6ebfa;border:1px solid #4a6889;background:#183757;padding:0 11px;font-size:14px;gap:5px}
+.gateClose{margin-left:auto}
+.gateClose svg{width:18px}
+.panorama{overflow:hidden;position:relative;border-block:2px solid #061729}
+#skyline{width:100%}
+.takeoff{position:absolute;top:13%;left:-18%;width:15%;animation:depart 21s linear infinite;pointer-events:none}
+@keyframes depart{0%{transform:translate(0,36%) rotate(-4deg)}76%,100%{transform:translate(830%,-105%) rotate(-8deg)}}
+.view .takeoff{z-index:-2;width:12%;left:-14%;display:none}
+.airfield .takeoff{display:block}
+.airfield .sparkle,.airfield #boat{display:none}
+.airfield .awning{background:#123a55;border-bottom:3px solid #8bd7df;box-shadow:inset 0 4px #47708b,inset 0 -4px #09223d,0 4px #0e265c50}
+.airfield .awning:before{inset:48% 0 auto;height:3px;background:repeating-linear-gradient(90deg,transparent 0 2.5%,#c4fff4 2.5% 5.5%,transparent 5.5% 8%)}
+.airfield #ferry{color:var(--ink);background:var(--mint);border-color:#d2fff1}
+.airfield.revised .bubble{border-color:#804917;box-shadow:0 4px #fbbe48}
+.revised #ticket{color:#853416;background:#ffe09f;padding:3px 6px;border-radius:5px}
+.revised #answer{color:#415774}
+.revised #give:disabled{background:#afcee3;box-shadow:inset 0 2px #d8edfa,0 2px #165374}
+.amend{border-left:3px solid var(--gold);margin-top:8px;padding:4px 0 3px 10px}
+.lobby{padding:20px 24px 10px}
+.pass{display:grid;grid-template-columns:auto 1fr auto;align-items:center;background:#f5fbff;border-radius:14px;color:var(--ink);box-shadow:0 4px #06172e;position:relative}
+.stub{text-align:center;align-self:stretch;padding:20px;display:flex;flex-direction:column;justify-content:center;position:relative;border-right:2px dashed #9cb4c6}
+.stub:before,.stub:after{content:"";position:absolute;width:18px;height:18px;right:-10px;top:-9px;border-radius:50%;background:#0f2541}
+.stub:after{top:auto;bottom:-9px}
+.stub span{font-size:15px;color:#08645b;font-weight:900}
+.stub b{font:950 42px/1.15 "Arial Black",var(--face);letter-spacing:-2px}
+.stub small{font:850 19px var(--face);letter-spacing:-1px;margin-left:3px}
+.boarding{padding:16px 20px}
+.flightMeta{justify-content:space-between;gap:7px}
+.flightMeta b{font-size:20px;line-height:1.25;letter-spacing:-.7px}
+.flightMeta span{color:#37607a;white-space:nowrap;font-size:14px}
+.boarding p{font-size:14px;color:#3a516b;margin:0;line-height:1.4}
+.mileMarks{display:flex;gap:4px;margin:10px 0}
+.mileMarks i{height:6px;flex:1;background:#c4d8e6;border-radius:2px}
+.mileMarks i.visited{background:#098476}
+.mileMarks i.here{background:#ec9825}
+#depart{width:auto;margin-right:17px;min-height:60px;padding:9px 17px;font-size:19px;white-space:nowrap;box-shadow:inset 0 3px #fff6ad,inset 0 -4px #ffbc34,0 3px #b3c7d0}
+.destinations{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:18px}
+.destinations button{min-height:130px;display:flex;align-items:center;gap:12px;text-align:left;border-radius:13px;border:1px solid #436282;background:#193959;box-shadow:inset 0 3px #305377,0 4px #06172e;overflow:hidden;padding:10px 12px}
+.destinations button canvas{width:34%;max-width:100px}
+.destinations button b{display:block;letter-spacing:-.6px;font-size:21px;font-weight:900}
+.destinations button small,.destinations button em{display:block;font-size:15px;color:#d7eafe}
+.destinations button em{margin-top:7px;color:var(--mint);font-size:14px;font-style:normal}
+#goRush em{color:var(--gold)}
+.gateLinks{margin:15px 0 2px;justify-content:center;gap:20px}
+.gateLinks button{min-height:44px;font-size:15px;color:#c7ddf0;padding:0 10px}
+.gateLinks button:hover{text-decoration:underline}
+.keepShift,.gateAccess{min-height:44px;width:100%;background:#185453;border:1px solid #69ddc8;color:#bffff3}
+.gateAccess{margin-block:10px}
+#terminal .interrupt{margin:9px auto 14px;color:#ffdb99;text-align:center;font-size:14px}
+#terminal.passport{width:min(676px,97vw)}
+.passport .gateHead{padding:12px 18px}
+.passport .gateHead h2{font-size:23px;letter-spacing:-1px}
+.tripBody{padding:0 18px 18px}
+.tripBar{gap:10px;justify-content:space-between;padding:12px 0;font-size:15px;color:#bdd8f2}
+.tripBar select{background:#1b4064;color:white;font:inherit;padding:10px;flex:1;min-width:0;border:1px solid #4c7497;border-radius:8px}
+.tripBar button{border:1px solid #76cbbf;padding:8px;color:var(--mint);min-height:40px}
+.leg{gap:12px;line-height:1.45;margin:0 0 11px;color:#d1ecff;font-size:14px}
+.leg progress{flex:1;min-width:24px;width:auto;accent-color:var(--mint);height:12px}
+.leg b{font-weight:850;color:var(--mint)}
+.talkWindow{position:relative;isolation:isolate;display:flex;min-height:150px;align-items:center;border-radius:12px;overflow:hidden;padding:14px 14px 14px 23%;background:#317c98;border-bottom:4px solid #71cdd2}
+.talkWindow .outside{position:absolute;inset:0;z-index:-1;width:100%;height:100%;object-fit:cover}
+.talkWindow .agent{position:absolute;bottom:-2px;left:1%;width:22%}
+.staffLine{border:2px solid var(--ink);width:100%;border-radius:14px;background:white;color:var(--ink);padding:9px 16px 13px;box-shadow:0 4px #0b243e70;position:relative}
+.staffLine:before{content:"";position:absolute;right:99%;top:55%;border:8px solid transparent;border-right:13px solid white}
+.staffLine div{display:flex;align-items:center;justify-content:space-between}
+.staffLine strong{color:#08706b;font-size:15px}
+.staffLine b{font-size:21px;line-height:1.27;word-break:normal;display:block;margin-top:4px}
+.staffLine p{color:#24575a;font-size:15px;line-height:1.4;margin:6px 0 0}
+#listenText{background:#e6f3fe;color:#184267;padding:6px 10px;font-size:14px;border:1px solid #aad1e6}
+.taskCue{gap:11px;font-size:17px;line-height:1.4;margin:16px 0 12px}
+.taskCue span{flex:none;color:var(--mint);font-size:14px;font-weight:900}
+.wordTray{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:62px;padding:8px;background:#08192e;color:#b2c9dc;font-size:15px;border-radius:10px;border:1px dashed #6584a5}
+.wordTray button,.wordBank button{font-size:17px;font-weight:750;min-height:44px;padding:8px 12px;line-height:1.32;word-break:normal}
+.wordTray button{background:#205374;color:#fff;border:1px solid #5093b5}
+.wordTray.finishedLine{padding:13px;gap:0 5px;border-style:solid;border-color:#56cdb8}
+.finishedLine button{padding:0;min-height:0;color:#a2ffe1;font-size:20px;border:0;background:none;text-align:left}
+.wordBank{display:flex;justify-content:center;gap:9px;flex-wrap:wrap;padding:14px 0 8px}
+.wordBank button{background:white;color:#102642;box-shadow:0 3px #9cb7cc;border:1px solid #d0e4f3}
+.wordBank button:disabled{background:#153553;box-shadow:none;border-color:#274761;color:#87a5c2}
+.wordBank kbd{font:700 13px var(--face);padding-right:8px;color:#486782}
+.wordBank button:disabled kbd{color:inherit}
+.wordNote{font-size:15px;color:#c4deef;line-height:1.5;margin:9px 0 12px}
+.wordNote:empty{display:none}
+.wordNote:empty+.phraseActions{margin-top:10px}
+.wordNote.tryAgain{color:#ffc5be}
+.wordNote.gotIt{color:var(--mint)}
+.phraseActions{gap:8px}
+.phraseActions .action{width:auto;min-height:48px;padding:6px 16px}
+#sendLine{flex:1}
+.phraseActions button:disabled,.phraseActions #sendLine:disabled{background:#203855;color:#9eb8d2;box-shadow:none}
+.arrivalBoard{display:flex;gap:20px;padding:13px 0 16px}
+.arrivalBoard h3{font-size:22px;line-height:1.3;margin:0;color:white}
+.arrivalBoard p{margin:6px 0 0;color:#c6e0ef}
+.stamp{border:4px double var(--mint);color:var(--mint);min-width:81px;padding:9px;text-align:center;transform:rotate(-7deg);line-height:1.2;font-size:26px;border-radius:15px;font-weight:950}
+.stamp small{display:block;font-size:14px}
+.stamp.goldSeal{color:var(--gold);border-color:var(--gold)}
+.stampBook{display:grid;grid-template-columns:repeat(6,1fr);gap:6px}
+.stampBook button{min-height:44px;border:1px dashed #557086;color:#b4c7d7}
+.stampBook .seal1,.stampBook .seal2{border:2px solid var(--mint);background:#174553;color:var(--mint);font-weight:850}
+.stampBook .seal2{border-color:var(--gold);background:#4d4030;color:var(--gold)}
+.passport .line em{font-style:normal;color:#d1e8fc;font-size:16px;word-break:normal}
+.passport .line b{display:block;margin:6px 0}
+@media(max-width:930px){
+ .hud{gap:12px}.tools{gap:5px}.stats{gap:15px}
+}
+@media(max-width:760px){
+ .hud{gap:7px}.brand{display:none}.stats{flex:1;gap:6px;justify-content:space-evenly}.money,.clock{min-width:0}
+ #hub{padding:0 8px;gap:4px;font-size:14px}
+ #terminal{border-radius:14px}
+ .gateHead{padding:12px 15px;gap:9px}.gateHead h2{font-size:26px}.gateHead h2 span{font-size:14px;vertical-align:3px}
+ .gateHead canvas{width:48px}.gateClose,.goHome{padding:0 9px}
+ .lobby{padding:14px 14px 5px}
+ .pass{grid-template-columns:auto 1fr;padding:11px 12px 14px;gap:12px}
+ .stub{padding:0 13px 0 0}.stub b{font-size:34px}.stub small{font-size:15px}.stub span{font-size:14px}
+ .stub:before,.stub:after{display:none}
+ .boarding{padding:0}.flightMeta b{font-size:17px}.flightMeta span{font-size:13px}
+ .mileMarks{gap:3px;margin:7px 0}.mileMarks i{height:4px}
+ #depart{width:100%;min-height:48px;font-size:17px;margin:0;grid-column:1/-1}
+ .destinations{gap:9px;margin-top:13px}
+ .destinations button{padding:12px 6px;min-height:0;gap:5px;flex-direction:column;justify-content:center;text-align:center}
+ .destinations button canvas{height:63px;width:auto}.destinations button b{font-size:18px}
+ .destinations button em,.destinations button small{font-size:14px;line-height:1.4}
+ .gateLinks{justify-content:space-evenly;margin-top:7px;gap:3px}
+ .gateLinks button{font-size:14px;padding:0 4px}
+ .route{gap:5px}.route button{flex-direction:column;font-size:14px;gap:1px;padding:5px 1px}.route span{font-size:12px}
+ .airfield #repairs{overflow-x:auto;flex-wrap:nowrap;padding-bottom:2px}.airfield #repairs button{flex:none}
+ .airfield.exchange #answer{font-size:13px;line-height:1.25}
+ .passport .gateHead{padding:9px 11px}.passport .gateHead h2{font-size:20px}
+ .tripBody{padding:0 11px 14px}.tripBar{padding:9px 0;font-size:14px}.tripBar select{padding:8px 5px}
+ .leg{margin:0 0 8px;gap:8px}.talkWindow{padding:10px 7px 10px 21%;min-height:124px}
+ .talkWindow .agent{width:24%;left:-2%}.staffLine{padding:6px 9px 9px}.staffLine b{font-size:18px}.staffLine p{font-size:14px}
+ .taskCue{margin:12px 0 9px;font-size:16px;gap:8px}.wordTray{min-height:56px;padding:6px;gap:4px}
+ .wordTray button,.wordBank button{font-size:16px;padding:8px 10px}
+ .wordTray.finishedLine{padding:10px}.finishedLine button{font-size:18px;padding:0}
+ .wordBank{gap:8px;padding:10px 0 4px}.wordBank kbd{display:none}
+ .wordNote{font-size:14px;line-height:1.4;margin:10px 0}
+ .phraseActions{gap:6px}.phraseActions .action{padding:5px 10px;min-height:46px}
+ .stampBook{grid-template-columns:repeat(4,1fr)}.arrivalBoard h3{font-size:19px}.arrivalBoard{gap:12px}
+}
+@media(max-width:470px){
+ #skyline{height:clamp(109px,34vw,156px);object-fit:cover;object-position:49% center}
+ .hud{padding-inline:7px}.hud .stats{gap:6px;font-size:16px;justify-content:space-around}
+ .hud .clock svg,.hud .stats .done svg{display:none}
+ .pier{gap:4px;padding-inline:4px}.pier button{padding-inline:5px}
+ .airfield #location b{margin-right:4px}
+ .tripBar{gap:6px}
+}
+@media(max-width:380px){
+ .gateHead{padding:9px 10px;gap:6px}.gateHead h2{white-space:nowrap}.gateClose{padding-inline:7px}
+ #hub svg,.hud .coin{display:none}.hud .stats{font-size:15px}.hud .tools{gap:4px}.hud .done small{font-size:13px}
+ .gateHead h2{font-size:22px}.gateHead canvas{width:40px}.gateHead h2 span{padding:4px 6px;font-size:13px;vertical-align:2px}
+ .lobby{padding:11px 9px 4px}.pass{padding:10px 9px 12px;gap:9px}.stub{padding-right:8px}.stub b{font-size:30px}
+ .flightMeta b{font-size:15px}.boarding p{font-size:13px}.destinations button canvas{height:47px}
+ .destinations button{padding:9px 3px}.destinations button small,.destinations button em{font-size:13px}
+ .gateLinks button{font-size:13px;padding-inline:2px}
+ .pier,.pier button,.road .pier,.road .pier button{font-size:12px;gap:3px;padding-inline:3px}
+ .tripBody{padding-inline:8px}.wordTray button,.wordBank button{font-size:15px;padding:6px}.finishedLine button{padding:0}
+ .leg{font-size:13px}.staffLine b{font-size:17px}.wordTray.finishedLine{padding:10px 7px}
+ .phraseActions .action{padding-inline:7px;font-size:14px}
+}
+@media(orientation:portrait) and (max-height:660px){
+ .hud{min-height:40px;padding-block:3px}
+ .game #vessel{grid-template-columns:37% 1fr;gap:0}
+ .game .sizes{flex-direction:row;flex-wrap:nowrap;gap:4px}
+ .game .sizes button{font-size:12px;padding-inline:4px;min-height:32px}
+ .game .prep{margin-top:3px}.game .foot{min-height:39px;padding-block:3px}
+ .game .msg{flex-wrap:nowrap}.game #chain{font-size:12px;white-space:nowrap}
+ .game #speech{font-size:16px;line-height:1.2}.game .view{padding-block:20px 6px}
+ .game:is(.exchange,.talking,:has(#meaning:not([hidden]))) .view{min-height:0;padding:21px 6px 8px}
+ .game:is(.exchange,.talking,:has(#meaning:not([hidden]))) .visitor{z-index:1;inset:25px auto auto 16px;width:37px;height:34px}
+ .game:is(.exchange,.talking,:has(#meaning:not([hidden]))) .quoteHead{padding-left:42px}
+ .game:is(.exchange,.talking,:has(#meaning:not([hidden]))) .bubble:before,.game:is(.exchange,.talking,:has(#meaning:not([hidden]))) .bubble:after{display:none}
+ .game .bin{height:53px}.game .dish,.game.night #vessel .dish{height:65px}.game #message{font-size:13px}.game .ingredients{font-size:12px}
+ .game #answer,.game #meaning{font-size:13px;line-height:1.2;margin-top:3px;padding-block:2px}
+ .passport .gateHead{padding:5px 10px}.tripBar{padding:6px 0}.leg{margin-bottom:5px}
+ .talkWindow{min-height:96px;padding-block:5px}.taskCue{margin:7px 0}.wordTray button,.wordBank button{min-height:36px}
+ .wordTray{min-height:47px}.finishedLine button{min-height:0}
+ .wordNote{margin:7px 0}.wordBank{padding-top:8px}.tripBody{padding-bottom:9px}
+}
+@media(orientation:landscape) and (min-width:560px) and (max-height:520px){
+ #hub{padding-inline:6px;font-size:13px}#hub svg{display:none}
+ .hud{gap:4px}.tools{gap:4px}.stats{gap:6px;flex:1;justify-content:space-around}.hud .stats{font-size:15px}.hud .done small{font-size:13px}
+ .pier{gap:4px;padding-inline:4px}.pier button{font-size:12px;padding:4px}
+ #terminal{width:96vw;max-width:900px}
+ #terminal.departures[open]{display:grid;grid-template-columns:34% 1fr;grid-template-rows:auto 1fr}
+ .departures .gateHead{grid-column:1/3;padding:5px 12px}
+ .gateHead canvas{width:42px}.gateHead h2{font-size:22px}
+ .panorama{min-height:100%}#skyline{position:absolute;height:100%;object-fit:cover;object-position:49% center}
+ .lobby{padding:8px 10px 3px}.pass{grid-template-columns:auto 1fr auto;padding:7px;gap:8px}
+ .stub,.boarding{padding:0}.stub{border:0}.stub span{font-size:13px}.stub b{font-size:24px}.stub small{font-size:14px}
+ .stub:before,.stub:after,#depart svg,.destinations button small{display:none}.flightMeta b{font-size:15px}.boarding p,.flightMeta span{font-size:13px}
+ .mileMarks{margin:4px 0}.mileMarks i{height:4px}
+ #depart{grid-column:auto;font-size:14px;padding:6px;margin:0;min-height:45px}
+ .destinations{gap:7px;margin-top:9px}.destinations button{min-height:69px;flex-direction:row;padding:6px;gap:6px}
+ .destinations button canvas{width:28%;height:auto}.destinations button b{font-size:17px}.destinations button em{font-size:13px;margin-top:3px}
+ .gateLinks{margin:3px 0 0;gap:4px}.gateLinks button{min-height:36px;font-size:13px}
+ .passport .gateHead{padding:5px 10px}.goHome,.gateClose{min-height:33px}
+ .tripBody:has(.talkWindow){display:grid;grid-template-columns:40% 1fr;gap:6px 11px;padding:6px 11px 10px}
+ .tripBody:has(.talkWindow)>*{grid-column:2}
+ .tripBody:has(.talkWindow) :is(.tripBar,.leg,.talkWindow,.taskCue){grid-column:1;margin:0}
+ .tripBar{padding:0;gap:4px;font-size:13px}.tripBar select{padding:5px 3px}
+ .talkWindow{min-height:92px;padding:6px}.talkWindow .agent,.staffLine:before,.wordBank kbd{display:none}.staffLine{padding:3px 7px 6px}.staffLine b{font-size:16px}
+ #listenText{font-size:13px;padding:3px 6px}.taskCue{font-size:14px}
+ .wordTray{grid-row:1;min-height:39px;padding:4px}.wordBank{grid-row:2/4;align-content:center;gap:6px;padding:2px 0}
+ .wordTray button,.wordBank button{font-size:15px;min-height:36px;padding:5px 8px}.wordNote{grid-row:4;font-size:14px;margin:0}
+ .phraseActions{grid-row:5}.phraseActions .action{min-height:38px;font-size:15px;padding:5px 9px}
+ .wordNote:empty+.phraseActions{grid-row:4;margin:0}
+}
+@media(orientation:portrait) and (max-height:740px){
+ .passport .gateHead{padding-block:6px}.tripBar{padding-block:6px}
+ .tripBody:has(.talkWindow){padding-bottom:6px}
+ .talkWindow{min-height:98px;padding-block:5px}.staffLine b{font-size:17px}
+ .wordNote:empty+.phraseActions{margin-top:7px}
+ .phraseActions{position:sticky;bottom:0;background:#0f2541;padding-block:5px}
+ .wordTray button,.wordBank button{padding:6px 8px;min-height:38px}
+ .wordTray.finishedLine button{padding:0;min-height:0}
+}
+@media(orientation:portrait) and (max-height:600px){
+ #skyline{height:90px}
+ .gateHead{padding-block:6px}
+ .lobby{padding-top:8px}
+ .destinations{margin-top:10px}
+ .destinations button{padding:6px 2px}.destinations button em{margin-top:3px}
+ .gateLinks{margin:4px 0 0}.gateLinks button{min-height:36px}
+ .pass{padding-block:8px 10px}.boarding p{font-size:13px;line-height:1.28}
+ #depart{min-height:41px;padding-block:6px}
+}
+
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}#paid{bottom:55%}}
 </style>
 </head>
@@ -518,6 +758,7 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
       <div class="clock" role="timer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8.8"/><path d="M12 8v5l3 2M10 1h4M18.5 6 21 3.5"/></svg><span id="time">1:00</span></div>
     </div>
     <div class="tools">
+      <button id="hub" class="square" aria-label="공항 메뉴"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m2 10 8-4V3a2 2 0 0 1 4 0v3l8 4v3l-8-2v6l3 2v2l-5-1-5 1v-2l3-2v-6l-8 2Z"/></svg>공항</button>
       <button id="music" class="square" aria-label="음악 켜기" title="음악 켜기" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17V6l11-3v12"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="17" cy="16" rx="3" ry="2.5"/><path class="mute" d="M3 3l18 18"/></svg></button>
       <button id="pause" class="square" aria-label="일시정지 및 게임 방법" title="일시정지 · 게임 방법 (Esc)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button>
     </div>
@@ -533,6 +774,7 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
     <canvas class="sea" width="448" height="112" aria-hidden="true"></canvas>
     <canvas class="sparkle" width="448" height="112" aria-hidden="true"></canvas>
     <canvas id="boat" width="46" height="27" aria-hidden="true"></canvas>
+    <canvas class="takeoff" width="96" height="36" aria-hidden="true"></canvas>
     <div class="awning"></div>
     <canvas id="garland" width="448" height="32" aria-hidden="true" hidden></canvas>
     <div class="visitor"><canvas id="pet" width="112" height="100" aria-hidden="true"></canvas></div>
@@ -596,9 +838,12 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
     <p><b>다이너</b>달걀 두 개가 기본이에요. Scrambled는 풀어서, Sunny side up은 뒤집지 않고 한쪽만 익혀요.</p>
     <p><b>Extra</b>평소보다 더, double은 두 배예요. 이 게임에선 둘 다 두 번 누르세요. 세 번째엔 빠져요.</p>
     <p><b>손님 모드</b>이번엔 직접 영어로 주문하세요. 네 번 답하면 한 장면이 끝나요. 영업 시간과 매출은 그대로예요.</p>
+    <p><b>공항 영업</b>손님이 주문을 바꾸면 만든 음식은 그대로 남아요. 바뀐 부분만 고쳐 다시 건네세요. 변경 내용을 읽는 동안 시계가 멈춰요.</p>
+    <p><b>손님 미션</b>공항 메뉴에서 직접 영어 대답을 조립하세요. 틀리거나 힌트를 쓴 표현만 모아 연습할 수 있어요.</p>
+    <p><b>무한 영업</b>한 판에 여덟 명씩, 매번 가게와 주문이 달라져요. 지난 판에 나온 주문은 한 판 쉬었다가 다시 나와요.</p>
   </div>
   <p>한 명당 $5. 뜻을 안 보고 한 번에 맞히면 연속 성공 횟수만큼 팁을 받아요. 세 번 연속 성공할 때마다 3초를 더 드려요.</p>
-  <p>섬 지도에서 해변, 야시장, 미국편 중 어디부터든 시작하세요. 연습도 8명을 다 받으면 다음 날이 열려요. 영업을 마치면 이 브라우저에 저장돼요.</p>
+  <p>섬 지도에서 해변, 야시장, 미국편, 공항 중 어디부터든 시작하세요. 연습도 8명을 다 받으면 다음 날이 열려요. 영업을 마치면 이 브라우저에 저장돼요.</p>
   <p><strong>키보드</strong>　1~6 재료 · 1, 2 대답 · Space 접시나 용기 전환 · Enter 건네기 · Backspace 되돌리기 · H 뜻 보기 · Esc 쉬기</p>
   <div class="row"><button class="action hot" id="resume" autofocus>계속하기</button></div>
   <div class="row"><button class="action" id="restart">처음부터</button><button class="action" id="switch"></button></div>
@@ -619,6 +864,7 @@ dialog .row{align-items:stretch;gap:8px;margin-top:11px}
   <div class="waterfront"><canvas id="island" width="336" height="93" aria-label="바다 위 버거 가게, 카페, 아이스크림 가게"></canvas></div>
   <div id="chartBody"></div>
 </dialog>
+<dialog id="terminal" aria-labelledby="gateTitle"></dialog>
 <script>
 'use strict';
 const $ = selector => document.querySelector(selector);
@@ -963,7 +1209,7 @@ const nightChats = [
     ["I'm really hungry. Can I load it up?","배가 정말 고파요. 토핑을 듬뿍 넣어도 돼요?","Sure. Just tell me what to leave out.","그럼요. 뺄 것만 말씀해 주세요.","Sure. Just plain noodles, then?","네. 그럼 면만 드릴까요?","load it up은 듬뿍 넣어 달라는 뜻이에요."],
     ["I want lots of seaweed and garlic. Is double okay?","김이랑 마늘을 많이 먹고 싶어요. 두 배로 돼요?","Sure. Double both of them.","그럼요. 둘 다 두 배로 넣을게요.","Sure. Double the noodles.","네. 면을 두 배로 할게요.","김과 마늘을 둘 다 두 배로 넣어 달라는 말이에요."]
   ],[
-    ["I might change my mind halfway. Is that okay?","주문하다가 마음이 바뀔 수도 있어요. 괜찮아요?","No problem. Just tell me the changes.","괜찮아요. 바뀐 걸 말씀해 주세요.","Sorry, no changes allowed.","죄송해요. 변경은 안 돼요.","change my mind는 마음을 바꾼다는 뜻이에요."],
+    ["What are my options for seasoning?","간은 어떻게 해 주시나요?","Salt or sauce.","소금이나 소스 중에 고르시면 돼요.","Mushrooms or onions.","버섯이나 양파 중에 고르시면 돼요.","seasoning은 음식에 간을 하는 양념이에요. 꼬치에 꽂을 재료가 아니라 양념을 묻고 있어요."],
     ["I'm sharing this with a friend. Can both ends match?","친구랑 나눠 먹을 거예요. 양쪽 끝을 똑같이 해 줄 수 있어요?","Sure. Same thing on both ends.","그럼요. 양쪽 끝에 같은 재료를 꽂을게요.","Something different on each end?","양쪽 끝에 다른 걸 꽂을까요?","match는 똑같이 맞춘다는 뜻이에요."]
   ]
 ];
@@ -1262,7 +1508,205 @@ const shops=[
   {name:'선라이즈 다이너',food:[['Bacon','베이컨'],['Sausage','소시지'],['Toast','토스트'],['Hash browns','해시브라운'],['Pancakes','팬케이크'],['Fruit','과일']],choices:['Scrambled','Sunny side up'],tip:'달걀 두 개가 기본이에요. 풀어서 익히거나 뒤집지 않고 한쪽만 익혀요.'}
 ];
 const beachThemes=['첫 영업','크기와 온도','컵과 콘','재료 교체','시럽 양 조절','한 스쿱씩','주문 변경','뜨겁게 바꾸기','위와 아래','딱 하나만 빼고','마지막 정정','불꽃 축제'];
-const regions=['해변','야시장','미국편'],span=beachThemes.length;
+const flightDays = [
+  ['출발 라운지 첫 주문', [
+    [1,["Hi! Can I get a regular iced coffee with milk?","안녕하세요! 보통 사이즈 아이스커피에 우유 넣어 주실래요?","iced coffee","얼음을 넣은 차가운 커피예요. Ice도 넣어요.","135"],null,["Actually, can I make that a large?","아, 큰 사이즈로 바꿔도 될까요?","make that a large","방금 주문한 음료를 큰 사이즈로 바꿔 달라는 말이에요. 재료는 그대로예요.","135","L"]],
+    [1,["A large hot tea with milk to go, please.","따뜻한 차 큰 사이즈에 우유 넣어서 포장해 주세요.","to go","가져가서 먹는 포장 주문이에요. 재료와는 상관없어요.","23","L"],null,null],
+    [1,["A regular iced tea with lemon, then.","그럼 보통 사이즈 아이스티에 레몬 넣어 주세요.","…, then.","안내를 듣고 ‘그럼 …로 할게요’ 하고 정하는 말이에요.","256"],["What sizes do you have?","사이즈는 뭐가 있어요?","Regular or large.","보통과 큰 사이즈가 있어요.","Hot or iced.","따뜻한 것과 아이스가 있어요.","sizes는 컵 크기를 묻는 말이에요. 보통과 큰 사이즈를 안내하세요."],null],
+    [6,["Turkey and lettuce on wheat, please.","통밀빵에 칠면조랑 양상추 넣어 주세요.","on wheat","on 뒤에 빵 종류를 말해요. wheat는 통밀빵이에요.","14",1],null,null],
+    [6,["Can I get ham and tomato on white?","흰빵에 햄이랑 토마토 넣어 주실래요?","on white","흰빵으로 만들어 달라는 말이에요.","25",0],null,["Oh, and could you add a little mayo?","아, 마요네즈도 조금 발라 주실래요?","Oh, and …","깜빡한 걸 덧붙일 때 써요. a little mayo는 마요네즈를 한 번 넣어요.","256",0]],
+    [6,["I'll get turkey and cheese on wheat. Tomato too, please.","통밀빵에 칠면조랑 치즈로 할게요. 토마토도 넣어 주세요.","I'll get …","주문할 때 ‘…로 할게요’라고 편하게 말하는 표현이에요.","135",1],null,null],
+    [8,["Scrambled, please. And a side of toast.","스크램블로 해 주세요. 토스트도 곁들여 주세요.","scrambled","달걀을 풀어서 저어 가며 익히는 방식이에요.","13",0],["Can I get the two-egg breakfast with bacon?","달걀 두 개 아침 메뉴에 베이컨으로 주실래요?","Sure. How do you want your eggs?","네. 달걀은 어떻게 익혀 드릴까요?","Sure. Bacon or sausage?","네. 베이컨으로 드릴까요, 소시지로 드릴까요?","베이컨은 이미 골랐어요. 달걀 익히는 방법을 물어보세요."],null],
+    [8,["Two eggs sunny side up with sausage and fruit, please.","달걀 두 개는 한쪽만 익히고 소시지랑 과일 주세요.","sunny side up","뒤집지 않고 한쪽만 익혀 노른자가 위로 보이는 달걀이에요.","26",1],null,null]
+  ]],
+  ['따로 담고 더 올리기', [
+    [0,["Can I get a cheeseburger with lettuce and tomato?","치즈버거에 양상추랑 토마토 넣어 주실래요?","cheeseburger","치즈가 들어간 버거예요. 치즈를 꼭 넣어요.","134"],null,null],
+    [0,["A bacon burger with pickles, please.","베이컨 버거에 피클 넣어 주세요.","a bacon burger","베이컨을 넣은 버거예요.","25"],null,["Sorry, could I get some onions on the side?","죄송한데 양파도 좀 따로 주실래요?","on the side","버거에 넣지 말고 옆 접시에 따로 담아요.","25","6"]],
+    [0,["Great. Cheese and bacon on the burger, tomato on the side.","좋아요. 버거엔 치즈랑 베이컨, 토마토는 따로 주세요.","A on the burger, B on the side","버거에 넣을 것과 따로 담을 것을 나눠 말했어요.","12","4"],["I hate soggy buns. Can I get the tomato separately?","빵이 눅눅해지는 게 싫어요. 토마토는 따로 받을 수 있어요?","Sure, I'll put it on the side.","그럼요. 따로 담아 드릴게요.","Sure, I'll add extra tomato.","네. 토마토를 더 넣어 드릴게요.","separately는 따로라는 뜻이에요. 토마토를 옆 접시에 담겠다고 답하세요."],null],
+    [2,["One scoop of chocolate in a cup with a cherry on it.","컵에 초콜릿 한 스쿱 담고 위에 체리 하나 올려 주세요.","on it","아이스크림 위에 올려 달라는 말이에요.","26","C"],null,null],
+    [2,["Strawberry in a cone, please.","콘에 딸기 주세요.","in a cone","컵이 아니라 콘에 담아요.","3"],null,["Ooh, can I get sprinkles on that?","오, 그 위에 스프링클도 뿌려 주실래요?","on that","방금 만든 아이스크림 위에 더 올려 달라는 말이에요.","35"]],
+    [2,["Love it. Two scoops of mint in a cone, please.","맛있네요. 콘에 민트 두 스쿱 주세요.","two scoops of mint","민트만 두 스쿱이에요. 민트를 두 번 눌러요.","44"],["Can I try the mint first?","민트 맛을 먼저 먹어 봐도 돼요?","Sure. Here's a little taste.","그럼요. 조금 맛보세요.","Sure. I'll make it a double.","네. 두 스쿱으로 해 드릴게요.","try는 여기서 맛을 본다는 뜻이에요. 맛보기를 건네세요."],null],
+    [7,["Can I get a chicken bowl with brown rice and salsa?","현미밥에 닭고기랑 살사 넣은 볼 주실래요?","brown rice","현미밥이에요. white rice는 흰쌀밥이에요.","14",1],null,null],
+    [7,["Steak over white rice with black beans and cheese, please.","흰쌀밥 위에 스테이크, 검은콩, 치즈 올려 주세요.","over white rice","흰쌀밥 위에 얹어 달라는 말이에요.","236",0],null,null]
+  ]],
+  ['반반과 맵기 고르기', [
+    [3,["Pepperoni on the left half, peppers on the right half.","왼쪽 반엔 페퍼로니, 오른쪽 반엔 피망 올려 주세요.","left half · right half","피자의 왼쪽 절반과 오른쪽 절반이에요.","1","5"],null,null],
+    [3,["Mushrooms and olives on the left, corn on the right.","왼쪽엔 버섯이랑 올리브, 오른쪽엔 옥수수요.","on the left · on the right","어느 반쪽에 올릴지 나눠 말했어요.","23","6"],["Do you do half-and-half pizzas?","반반 피자도 돼요?","We sure do. What goes on each half?","그럼요. 반쪽마다 뭘 올릴까요?","Sorry, one topping per pizza.","죄송해요. 피자 한 판에 토핑 하나만 돼요.","이 가게는 반쪽마다 토핑을 따로 올려요. 반쪽마다 뭘 올릴지 물어보세요."],null],
+    [3,["Onions across the whole pizza, please.","양파를 피자 전체에 올려 주세요.","across the whole pizza","피자 전체, 즉 왼쪽과 오른쪽 반 모두에 올려요.","4","4"],null,["Oh, and could you add pepperoni on the right half?","아, 오른쪽 반에 페퍼로니도 올려 주실래요?","on the right half","오른쪽 반에만 하나 더 올려요.","4","14"]],
+    [4,["Spicy ramen with pork and an egg, please.","매운 라멘에 돼지고기랑 달걀 넣어 주세요.","spicy","매운맛 국물로 골라요.","12","1"],null,null],
+    [4,["Mild ramen with seaweed, corn and bean sprouts.","순한 라멘에 김, 옥수수, 숙주 넣어 주세요.","bean sprouts","숙주예요.","345","0"],null,null],
+    [4,["Can I get mild ramen with pork and garlic?","순한 라멘에 돼지고기랑 마늘 넣어 주실래요?","mild","맵지 않은 순한 맛이에요.","26","0"],null,["Actually, could you make it spicy?","아, 매운맛으로 바꿔 주실래요?","make it spicy","토핑은 그대로 두고 국물만 매운맛으로 바꿔요.","26","1"]],
+    [5,["Shrimp, onion, shrimp, with salt.","새우, 양파, 새우 순서로 소금 뿌려 주세요.","with salt","소스 대신 소금으로 간을 해요.","141","0"],["Can I pick what goes on my skewer?","꼬치에 들어갈 재료를 골라도 돼요?","Sure. Tell me, left to right.","그럼요. 왼쪽부터 말씀해 주세요.","Sorry, they come premade.","죄송해요. 미리 만들어 둔 것만 있어요.","pick은 고른다는 뜻이에요. 고를 수 있으니 왼쪽부터 순서를 물어보세요."],null],
+    [5,["Beef, then corn, then a mushroom. Sauce, please.","소고기, 그다음 옥수수, 그다음 버섯이요. 소스 발라 주세요.","then","앞의 것 다음에 꽂으라는 말이에요.","256","1"],null,null]
+  ]],
+  ['빼 달라는 말', [
+    [8,["Scrambled eggs with hash browns and toast. No meat, thanks.","스크램블드에그에 해시브라운이랑 토스트요. 고기는 빼 주세요.","No meat, thanks.","베이컨과 소시지를 둘 다 넣지 않아요.","34",0],null,null],
+    [8,["Eggs sunny side up, with hash browns and pancakes.","달걀은 한쪽만 익혀 주시고, 해시브라운이랑 팬케이크 주세요.","pancakes","팬케이크 한 접시예요. 복수형이어도 한 번만 눌러요.","45",1],null,["Could I add a side of fruit?","과일도 곁들여 주실래요?","a side of fruit","과일 한 접시를 곁들여 달라는 말이에요. 나머지는 그대로예요.","456",1]],
+    [8,["Perfect. With sausage and hash browns, please.","좋아요. 소시지랑 해시브라운 곁들여 주세요.","sausage and hash browns","고기는 소시지, 사이드는 해시브라운이에요.","24",1],["Can you do my eggs without flipping them?","달걀을 뒤집지 않고 익혀 줄 수 있어요?","Sure, sunny side up.","그럼요. 한쪽만 익혀 드릴게요.","Sure, scrambled.","네. 스크램블로 해 드릴게요.","뒤집지 않고 한쪽만 익히면 sunny side up이에요. 스크램블은 풀어서 저어요."],null],
+    [1,["A large hot coffee with two pumps of syrup. No milk.","큰 사이즈 따뜻한 커피에 시럽 두 번요. 우유는 빼 주세요.","No milk.","우유를 넣지 않아요. 따뜻한 커피라 얼음도 넣지 않아요.","144","L"],null,null],
+    [1,["Thanks. A regular iced tea with lemon, no syrup.","감사해요. 보통 사이즈 아이스티에 레몬 넣고 시럽은 빼 주세요.","no syrup","시럽을 넣지 않아요.","256"],["Can I get my tea unsweetened?","차를 달지 않게 해 주실 수 있나요?","Sure, no syrup.","그럼요. 시럽은 뺄게요.","Sure, extra syrup.","네. 시럽을 더 넣을게요.","unsweetened는 설탕이나 시럽으로 단맛을 내지 않았다는 뜻이에요."],null],
+    [0,["Cheeseburger, no pickles. Just lettuce and tomato.","치즈버거요. 피클은 빼고 양상추랑 토마토만 넣어 주세요.","no pickles","피클은 넣지 않아요. 치즈버거라 치즈는 넣어요.","134"],null,null],
+    [0,["Bacon and lettuce on my burger, please.","버거에 베이컨이랑 양상추 넣어 주세요.","on my burger","버거 안에 넣어 달라는 말이에요.","23"],null,["Sorry, can I get extra bacon on that?","죄송한데 베이컨을 더 넣어 주실래요?","extra bacon","베이컨을 더 달라는 말이에요. 한 번 더 눌러 두 번으로 만들어요.","223"]],
+    [0,["A bacon cheeseburger with pickles and onions.","베이컨 치즈버거에 피클이랑 양파 넣어 주세요.","bacon cheeseburger","베이컨과 치즈를 둘 다 넣은 버거예요.","1256"],null,null]
+  ]],
+  ['추가 요금과 두 배', [
+    [7,["That's fine. Chicken, brown rice, salsa and guac.","괜찮아요. 닭고기, 현미밥, 살사, 과카몰리요.","That's fine.","추가 요금을 내도 괜찮다는 뜻이에요. 과카몰리를 넣어요.","145",1],["How much more for guac?","과카몰리는 얼마 더 내요?","It's a dollar extra.","1달러 추가예요.","It's on the house.","무료로 드려요.","메뉴판에 과카몰리 추가는 1달러예요. on the house는 가게가 공짜로 준다는 말이에요."],null],
+    [7,["Steak bowl, white rice and black beans, please.","스테이크 볼에 흰쌀밥이랑 검은콩 넣어 주세요.","steak bowl","스테이크를 올린 볼이에요.","23",0],null,["Can I get cheese on that, too?","치즈도 올려 주실래요?","on that, too","이미 담은 볼에 하나 더 올려 달라는 말이에요.","236",0]],
+    [7,["Half chicken, half steak over brown rice. Just salsa on top.","현미밥에 닭고기와 스테이크 반반이요. 위에는 살사만 올려 주세요.","half chicken, half steak","닭고기와 스테이크를 한 번씩 담으면 반반이에요.","124",1],null,null],
+    [6,["Ham on wheat with cheese and extra lettuce.","통밀빵에 햄, 치즈, 양상추는 넉넉히요.","extra lettuce","양상추를 더 달라는 말이에요. 여기선 두 번 눌러요.","2344",1],null,null],
+    [6,["Can I get double turkey on white? Just mayo.","흰빵에 칠면조 두 배 넣어 주실래요? 다른 건 마요네즈만요.","double turkey","칠면조를 두 배로, 두 번 눌러요.","116",0],null,null],
+    [2,["Vanilla and strawberry in a cone, please.","콘에 바닐라랑 딸기 주세요.","A and B","두 가지 맛을 한 스쿱씩 담아요.","13"],["Can I get two flavors in one cone?","콘 하나에 두 가지 맛을 담을 수 있어요?","Sure. Which flavors?","그럼요. 어떤 맛으로 할까요?","Sorry, one flavor per cone.","죄송해요. 콘 하나엔 한 가지 맛만 돼요.","콘 하나에 두 맛을 담을 수 있어요. 어떤 맛인지 물어보세요."],null],
+    [2,["A cup of mint with sprinkles, please.","컵에 민트랑 스프링클 주세요.","a cup of mint","컵에 민트 한 스쿱이에요.","45","C"],null,["Could I get a cherry on top, too?","위에 체리도 올려 주실래요?","a cherry on top","맨 위에 체리 하나를 더 올려요.","456","C"]],
+    [2,["Two scoops of chocolate in a cup with double sprinkles.","컵에 초콜릿 두 스쿱, 스프링클은 두 배로요.","double sprinkles","스프링클을 두 배로, 두 번 눌러요.","2255","C"],null,null]
+  ]],
+  ['꼬치 순서와 양쪽', [
+    [5,["Mushrooms on both ends, with one piece of beef in the middle. Sauce, please.","양쪽 끝엔 버섯, 가운데엔 소고기 한 조각이요. 소스 발라 주세요.","on both ends","양쪽 끝에 하나씩 꽂아요.","626","1"],null,null],
+    [5,["Shrimp, pepper, corn, with salt.","새우, 피망, 옥수수 순서로 소금 뿌려 주세요.","with salt","양념을 소금으로 골라요.","135","0"],null,["Actually, can I switch to sauce?","아, 소스로 바꿔 주실래요?","switch to sauce","꼬치는 그대로 두고 양념만 소스로 바꿔요.","135","1"]],
+    [5,["Thanks. Beef, onion, pepper, then beef again. Just salt, please.","고마워요. 소고기, 양파, 피망, 다시 소고기 순서로요. 소금만 뿌려 주세요.","then beef again","마지막에 소고기를 한 번 더 꽂아요.","2432","0"],["I'm not a big fan of shrimp. Can I get mine without it?","새우를 별로 안 좋아해서요. 제 건 새우 빼고 해 주실래요?","Sure, we'll leave it off.","그럼요. 빼 드릴게요.","Sure, we'll put shrimp on both ends.","그럼요. 양쪽 끝에 새우를 꽂을게요.","not a big fan of는 별로 좋아하지 않는다는 말이에요. without it은 새우 없이 해 달라는 뜻이에요."],null],
+    [3,["Olives on both halves, mushrooms on the left only.","올리브는 양쪽 반 다, 버섯은 왼쪽에만 올려 주세요.","on the left only","왼쪽 반에만 올려요.","23","3"],null,null],
+    [3,["Peppers and olives on the left, pepperoni on the right.","왼쪽엔 피망이랑 올리브, 오른쪽엔 페퍼로니요.","on the right","오른쪽 반에 올려요.","35","1"],null,["Could you double the pepperoni on the right?","오른쪽 페퍼로니를 두 배로 해 주실래요?","double the pepperoni","오른쪽 페퍼로니를 한 번 더 눌러 두 배로 만들어요.","35","11"]],
+    [4,["Spicy ramen with corn, seaweed and garlic.","매운 라멘에 옥수수, 김, 마늘 넣어 주세요.","seaweed","김이에요.","346","1"],null,null],
+    [4,["Great. Mild, with an egg, sprouts and seaweed.","좋아요. 순한 맛에 달걀, 숙주, 김 넣어 주세요.","mild","맵지 않은 순한 맛이에요.","145","0"],["I don't eat pork. What toppings can I get?","저는 돼지고기를 안 먹어요. 어떤 토핑을 넣을 수 있어요?","Anything but the pork.","돼지고기만 빼면 다 돼요.","Just the pork.","돼지고기만 돼요.","돼지고기를 안 먹으니 돼지고기 말고 다른 토핑을 안내하세요."],null],
+    [4,["Mild ramen with two eggs and corn, please.","순한 라멘에 달걀 두 개랑 옥수수 넣어 주세요.","two eggs","달걀을 두 번 넣어요.","113","0"],null,null]
+  ]],
+  ['대신 바꾸기', [
+    [1,["A large iced tea with syrup instead of lemon.","큰 사이즈 아이스티에 레몬 대신 시럽 넣어 주세요.","syrup instead of lemon","레몬은 넣지 않고 그 대신 시럽을 한 번 넣어요.","245","L"],null,null],
+    [1,["Regular hot coffee with milk and one pump of syrup.","보통 사이즈 따뜻한 커피에 우유랑 시럽 한 번 넣어 주세요.","one pump of syrup","시럽 펌프를 한 번 눌러요.","134"],null,["Oh, wait. Could you make that iced?","아, 잠깐만요. 아이스로 해 주실래요?","make that iced","같은 음료에 얼음을 넣어 아이스로 바꿔요.","1345"]],
+    [7,["White rice, steak and salsa. Can I swap the salsa for guac?","흰쌀밥에 스테이크랑 살사요. 살사를 과카몰리로 바꿔 주실래요?","swap A for B","A를 빼고 B를 넣어요. 살사는 빼고 과카몰리를 넣어요.","25",0],null,null],
+    [7,["Awesome. White rice, black beans and cheese with that.","좋아요. 흰쌀밥에 검은콩이랑 치즈도 넣어 주세요.","with that","반반 고기에 함께 넣어 달라는 말이에요.","1236",0],["Can I get chicken and steak in one bowl?","닭고기랑 스테이크를 한 그릇에 같이 받을 수 있어요?","Sure, half and half.","그럼요. 반반으로 해 드릴게요.","Sorry, only one meat.","죄송해요. 고기는 한 가지만 돼요.","이 가게에선 닭고기와 스테이크를 한 번씩 담으면 반반이에요."],null],
+    [5,["Corn, shrimp, beef, with salt. Actually, swap the corn for beef.","옥수수, 새우, 소고기에 소금이요. 아, 옥수수를 소고기로 바꿔 주세요.","swap the corn for beef","옥수수 자리에 소고기를 꽂아요. 순서는 그대로예요.","212","0"],null,null],
+    [5,["Onion, beef, pepper, and a mushroom at the end. Sauce, please.","양파, 소고기, 피망에 맨 끝엔 버섯이요. 소스 발라 주세요.","at the end","맨 끝, 즉 맨 오른쪽에 꽂아요.","4236","1"],null,null],
+    [2,["Thanks. Strawberry with sprinkles, in a cup.","감사해요. 딸기에 스프링클 뿌려서 컵에 주세요.","in a cup","콘이 아니라 컵에 담아요.","35","C"],["I'd rather eat it with a spoon. Is that okay?","숟가락으로 먹고 싶어요. 괜찮을까요?","Sure, I'll put it in a cup.","그럼요. 컵에 담아 드릴게요.","Sure, I'll put it in a cone.","그럼요. 콘에 담아 드릴게요.","숟가락으로 먹으려면 콘보다 컵이 맞아요."],null],
+    [2,["Vanilla on the bottom, chocolate on top, in a cone.","콘에 바닐라를 아래, 초콜릿을 위에 담아 주세요.","on the bottom · on top","아래에 담을 맛과 위에 올릴 맛이에요. 바닐라부터 담아요.","12","",true],null,["Actually, can I get that in a cup instead?","아, 콘 말고 컵에 담아 주실래요?","in a cup instead","맛과 순서는 그대로 두고 콘 대신 컵에 담아요.","12","C",true]]
+  ]],
+  ['샌드위치와 반쪽 토핑', [
+    [6,["Turkey and ham on wheat with lettuce and tomato. No mayo.","통밀빵에 칠면조, 햄, 양상추, 토마토요. 마요네즈는 빼 주세요.","No mayo.","마요네즈는 넣지 않아요.","1245",1],null,null],
+    [6,["Cheese, lettuce, tomato and a little mayo on white.","흰빵에 치즈, 양상추, 토마토, 마요네즈 조금이요.","a little mayo","마요네즈를 조금만, 한 번 눌러요. 고기는 넣지 않아요.","3456",0],["Can you make me a sandwich with no meat?","고기 없이 샌드위치를 만들어 줄 수 있어요?","Sure. What do you want on it?","그럼요. 뭘 넣어 드릴까요?","Sure. Turkey or ham?","네. 칠면조로 드릴까요, 햄으로 드릴까요?","고기를 빼 달라고 했으니 고기 종류를 묻지 마세요."],null],
+    [6,["Ham and cheese on white with tomato, please.","흰빵에 햄, 치즈, 토마토 넣어 주세요.","ham and cheese","햄과 치즈를 둘 다 넣어요.","235",0],null,["Sorry, can I do wheat bread instead?","죄송한데 통밀빵으로 바꿔도 될까요?","wheat bread instead","속은 그대로 두고 빵만 통밀빵으로 바꿔요.","235",1]],
+    [6,["Turkey on white with lettuce and double cheese.","흰빵에 칠면조, 양상추, 치즈는 두 배로요.","double cheese","치즈를 두 배로, 두 번 눌러요.","1334",0],null,null],
+    [3,["Peppers and corn on the left. Keep the right half plain cheese.","왼쪽엔 피망이랑 옥수수요. 오른쪽 반은 치즈만 그대로 두세요.","plain cheese","토핑 없이 기본 치즈만이라는 뜻이에요. 오른쪽엔 아무것도 올리지 않아요.","56",""],null,null],
+    [3,["Pepperoni on the left. Mushrooms, onions and peppers on the right.","왼쪽엔 페퍼로니, 오른쪽엔 버섯, 양파, 피망이요.","mushrooms, onions and peppers","채소 토핑 세 가지예요. 셋 다 오른쪽에 올려요.","1","245"],["My kid only eats pepperoni, but I want veggies. Can we split it?","아이는 페퍼로니만 먹고 저는 채소가 좋아요. 반으로 나눠도 돼요?","Sure. Pepperoni on one half, veggies on the other.","그럼요. 한쪽은 페퍼로니, 다른 쪽은 채소로 할게요.","Sure. Pepperoni all over.","네. 피자 전체에 페퍼로니를 올릴게요.","split은 나눈다는 뜻이에요. 반쪽마다 다르게 올리세요."],null],
+    [3,["Mushrooms on the left, corn on the right.","왼쪽엔 버섯, 오른쪽엔 옥수수요.","corn on the right","오른쪽 반에 옥수수를 올려요.","2","6"],null,["Could you add onions to both halves?","양쪽 반에 양파도 올려 주실래요?","both halves","왼쪽과 오른쪽에 양파를 하나씩 올려요.","24","46"]],
+    [3,["Pepperoni and olives on the left. Double mushrooms on the right.","왼쪽엔 페퍼로니랑 올리브, 오른쪽엔 버섯 두 배요.","double mushrooms","오른쪽 버섯을 두 번 눌러요.","13","22"],null,null]
+  ]],
+  ['두 배와 따로 담기', [
+    [4,["Thanks. Spicy, with pork, corn and double garlic.","감사해요. 매운맛에 돼지고기, 옥수수, 마늘 두 배로요.","double garlic","마늘을 두 번 넣어요.","2366","1"],["Can I get extra garlic?","마늘을 더 넣어 줄 수 있어요?","Sure. I'll double the garlic.","그럼요. 마늘을 두 배로 넣을게요.","Sure. I'll leave out the garlic.","네. 마늘은 뺄게요.","extra garlic은 마늘을 더 달라는 뜻이에요."],null],
+    [4,["Mild ramen with seaweed and sprouts, please.","순한 라멘에 김이랑 숙주 넣어 주세요.","sprouts","숙주예요. bean sprouts를 줄여 부르기도 해요.","45","0"],null,["Could I add an egg to that?","달걀도 넣어 주실래요?","add an egg","나머지는 그대로 두고 달걀 하나를 더해요.","145","0"]],
+    [0,["Cheese, lettuce and onions. Pickles on the side.","치즈, 양상추, 양파요. 피클은 따로 주세요.","on the side","피클은 버거에 넣지 말고 옆 접시에 담아요.","136","5"],null,null],
+    [0,["A burger with bacon, tomato and double cheese.","베이컨, 토마토, 치즈 두 장 넣은 버거 주세요.","double cheese","치즈를 두 번 넣어요.","1124"],null,null],
+    [0,["Thanks! Then bacon and pickles on the burger, onions on the side.","감사해요! 그럼 버거엔 베이컨이랑 피클, 양파는 따로 주세요.","onions on the side","양파는 빼지 않고 옆 접시에 따로 담아요.","25","6"],["I want onions, just not on the burger. Is that okay?","양파는 먹고 싶은데 버거에만 안 넣으면 돼요. 괜찮을까요?","Sure, I'll put them on the side.","그럼요. 따로 담아 드릴게요.","Sure, I'll leave them off.","네. 양파는 아예 뺄게요.","양파를 먹고 싶다고 했으니 빼지 말고 옆 접시에 담으세요."],null],
+    [8,["Scrambled eggs, please. Bacon and sausage, plus some fruit.","스크램블드에그 주세요. 베이컨이랑 소시지, 과일도요.","bacon and sausage","둘 중 하나가 아니라 베이컨과 소시지 둘 다예요.","126",0],null,null],
+    [8,["Sunny side up with toast and fruit, please.","한쪽만 익힌 달걀에 토스트랑 과일 주세요.","toast and fruit","곁들임으로 토스트와 과일을 골랐어요.","36",1],null,["Actually, can I get pancakes instead of the toast?","아, 토스트 대신 팬케이크로 바꿔 주실래요?","pancakes instead of the toast","토스트를 빼고 그 자리에 팬케이크를 넣어요.","56",1]],
+    [8,["Eggs scrambled, with hash browns and fruit. I'll skip the meat.","달걀은 스크램블로, 해시브라운이랑 과일 주세요. 고기는 안 먹을게요.","I'll skip the meat.","베이컨과 소시지를 둘 다 넣지 않아요.","46",0],null,null]
+  ]],
+  ['이것만 빼고 전부', [
+    [2,["In a cup: chocolate on the bottom, strawberry on top. Sprinkles, too.","컵에 초콜릿을 아래, 딸기를 위에 담아 주세요. 스프링클도요.","on the bottom","맨 아래예요. 초콜릿부터 담아요.","235","C",true],null,null],
+    [2,["Vanilla and mint in a cone, with two cherries.","콘에 바닐라랑 민트, 체리 두 개 올려 주세요.","two cherries","체리 두 개, 두 번 눌러요.","1466"],["What flavors do you have?","무슨 맛이 있어요?","Vanilla, chocolate, strawberry and mint.","바닐라, 초콜릿, 딸기, 민트요.","Sprinkles and cherries.","스프링클과 체리요.","flavors는 아이스크림 맛이에요. 스프링클과 체리는 토핑이에요."],null],
+    [6,["Turkey on wheat with lettuce and mayo.","통밀빵에 칠면조, 양상추, 마요네즈요.","turkey on wheat","통밀빵에 칠면조를 넣어요.","146",1],null,["Sorry, could you swap the mayo for cheese?","죄송한데 마요네즈를 치즈로 바꿔 주실래요?","swap the mayo for cheese","마요네즈를 빼고 치즈를 넣어요.","134",1]],
+    [6,["White, please. Cheese and mayo on it.","흰빵으로요. 치즈랑 마요네즈 넣어 주세요.","White, please.","빵 종류를 물었으니 흰빵이라고 짧게 답했어요.","236",0],["Can I get a ham sandwich with no veggies?","햄 샌드위치를 채소 없이 받을 수 있어요?","Sure. What kind of bread?","그럼요. 빵은 어떤 걸로 드릴까요?","Sure. Lettuce and tomato?","네. 양상추랑 토마토요?","no veggies는 채소를 빼 달라는 말이에요. 빵 종류를 물어보세요."],null],
+    [6,["Everything but the ham and mayo, on wheat.","햄이랑 마요네즈만 빼고 다 넣어서 통밀빵으로 주세요.","everything but …","말한 것만 빼고 전부예요. 칠면조, 치즈, 양상추, 토마토를 넣어요.","1345",1],null,null],
+    [4,["Spicy ramen with two eggs and pork. Throw in some sprouts, too.","매운 라멘에 달걀 두 개랑 돼지고기요. 숙주도 넣어 주세요.","throw in","하나 더 넣어 달라는 편한 말이에요.","1125","1"],null,null],
+    [4,["Everything except seaweed and garlic. Mild, please.","김이랑 마늘만 빼고 다 넣어 주세요. 순한 맛으로요.","everything except …","말한 것만 빼고 전부예요. 달걀, 돼지고기, 옥수수, 숙주를 넣어요.","1235","0"],null,null],
+    [4,["Mild ramen with corn and pork.","순한 라멘에 옥수수랑 돼지고기요.","corn and pork","옥수수와 돼지고기를 넣어요.","23","0"],null,["Sorry, could I get double pork?","죄송한데 돼지고기를 두 배로 해 주실래요?","double pork","돼지고기를 한 번 더 눌러 두 배로 만들어요.","223","0"]]
+  ]],
+  ['긴 비행 전 든든하게', [
+    [0,["Everything except pickles, with double cheese.","피클만 빼고 다 넣고, 치즈는 두 장으로 주세요.","everything except pickles","피클만 빼고 토핑을 전부 넣어요. 치즈는 두 번 눌러요.","112346"],null,null],
+    [0,["Cheese and bacon, with lettuce on the side.","치즈랑 베이컨 넣고 양상추는 따로 주세요.","lettuce on the side","양상추는 버거에 넣지 말고 옆 접시에 담아요.","12","3"],null,["Oh, can I get some tomato on the side, too?","아, 토마토도 따로 좀 주실래요?","on the side, too","토마토도 옆 접시에 따로 담아요.","12","34"]],
+    [1,["Then a large iced coffee with milk and two pumps of syrup.","그럼 큰 사이즈 아이스커피에 우유랑 시럽 두 번 넣어 주세요.","a large iced coffee","큰 사이즈 아이스커피예요. Large를 고르고 Ice를 넣어요.","13445","L"],["I've got a long flight. What's your biggest size?","비행이 길어요. 제일 큰 사이즈가 뭐예요?","That'd be our large.","라지가 제일 커요.","That'd be our regular.","보통 사이즈예요.","biggest는 가장 크다는 뜻이에요. 이 가게에선 large가 가장 커요."],null],
+    [1,["Regular hot tea with milk and two pumps of syrup, please.","보통 사이즈 따뜻한 차에 우유랑 시럽 두 번 넣어 주세요.","two pumps","펌프를 두 번 누른 양이에요.","2344"],null,null],
+    [3,["Mushrooms on the left, olives on the right.","왼쪽엔 버섯, 오른쪽엔 올리브요.","mushrooms · olives","버섯은 왼쪽, 올리브는 오른쪽에 올려요.","2","3"],null,["Actually, can I get corn on the whole thing?","아, 옥수수를 피자 전체에 올려 주실래요?","the whole thing","피자 전체라서 왼쪽과 오른쪽에 하나씩 올려요.","26","36"]],
+    [3,["Pepperoni on both halves. Add peppers on the left and double corn on the right.","양쪽 반에 페퍼로니요. 왼쪽엔 피망을, 오른쪽엔 옥수수 두 배를 더해 주세요.","double corn on the right","오른쪽에만 옥수수를 두 번 눌러요.","15","166"],null,null],
+    [8,["Scrambled, with two orders of bacon, plus toast and hash browns.","스크램블로 해 주시고, 베이컨 두 인분에 토스트랑 해시브라운도 주세요.","two orders of bacon","베이컨 두 인분이에요. 두 번 눌러요.","1134",0],null,null],
+    [8,["Great. Two eggs sunny side up with sausage and fruit, then.","좋아요. 그럼 달걀 두 개는 한쪽만 익히고 소시지랑 과일로 주세요.","… then","상대의 답을 듣고 ‘그럼 이걸로 할게요’라고 정했어요.","26",1],["Could I get fruit instead of hash browns with my eggs?","달걀에 딸려 나오는 해시브라운 대신 과일로 바꿀 수 있나요?","Sure, we can swap those out.","네, 바꿔 드릴게요.","Sure, I'll add fruit and keep the hash browns.","네, 해시브라운도 그대로 드리고 과일도 추가할게요.","instead of라고 했으니 추가가 아니라 교체예요. swap out은 바꾼다는 뜻이에요."],null]
+  ]],
+  ['마지막 탑승 안내', [
+    [7,["Half chicken, half steak over brown rice, with double black beans and salsa.","현미밥에 닭고기와 스테이크 반반, 검은콩 두 배랑 살사요.","double black beans","검은콩만 두 번 눌러요.","12334",1],null,null],
+    [7,["That's fine. Chicken over white rice with black beans, salsa, cheese and guac.","괜찮아요. 흰쌀밥에 닭고기, 검은콩, 살사, 치즈, 과카몰리요.","That's fine.","여기서는 추가 요금이 있어도 괜찮다는 뜻이에요.","13456",0],["Does it cost more if I get all the toppings?","토핑을 다 넣으면 돈을 더 내야 하나요?","Just for the guac. It's a dollar extra.","과카몰리만 1달러 추가예요.","No, they're all included.","아뇨, 전부 가격에 포함돼요.","과카몰리만 추가 요금이 있어요. included는 가격에 포함된다는 뜻이에요."],null],
+    [7,["Steak over white rice with salsa and cheese.","흰쌀밥 위에 스테이크, 살사, 치즈요.","steak over white rice","흰쌀밥 위에 스테이크를 얹어요.","246",0],null,["Can I add guac? The extra dollar's fine.","과카몰리도 넣어 주실래요? 1달러 추가돼도 괜찮아요.","The extra dollar's fine.","1달러 추가 요금을 내도 괜찮다는 말이에요.","2456",0]],
+    [5,["Five pieces: shrimp on both ends, and beef, corn, beef in the middle. Sauce, please.","다섯 조각이요. 양쪽 끝엔 새우, 가운데엔 소고기, 옥수수, 소고기요. 소스 발라 주세요.","in the middle","양 끝 사이에 말한 순서대로 꽂아요.","12521","1"],null,null],
+    [5,["Left to right: pepper, mushroom, shrimp, onion, corn. Salt, please.","왼쪽부터 피망, 버섯, 새우, 양파, 옥수수요. 소금 뿌려 주세요.","left to right","왼쪽부터 오른쪽으로 말한 순서대로 꽂아요.","36145","0"],["Can I get seafood and veggies on one skewer?","꼬치 하나에 해산물이랑 채소를 같이 꽂아 줄 수 있어요?","Sure. In what order?","그럼요. 어떤 순서로 꽂을까요?","Sure. Beef only, then?","네. 그럼 소고기만요?","꼬치는 손님이 말한 순서대로 왼쪽부터 꽂아요. 순서를 물어보세요."],null],
+    [5,["Beef, onion, beef, with salt.","소고기, 양파, 소고기 순서로 소금 뿌려 주세요.","beef, onion, beef","양파를 가운데 두고 양쪽에 소고기를 꽂아요.","242","0"],null,["Could I get a shrimp at the end?","맨 끝에 새우 하나 더 꽂아 주실래요?","at the end","맨 끝, 즉 맨 오른쪽에 하나 더 꽂아요.","2421","0"]],
+    [1,["Large iced tea with two slices of lemon and extra ice. No syrup.","큰 사이즈 아이스티에 레몬 두 조각, 얼음은 넉넉히요. 시럽은 빼 주세요.","extra ice","얼음을 더 달라는 말이에요. 여기선 두 번 눌러요.","25566","L"],null,null],
+    [1,["I'm boarding in five! Regular iced coffee with extra milk and two pumps of syrup. Actually, make it a large.","5분 뒤에 탑승이에요! 보통 사이즈 아이스커피에 우유 넉넉히, 시럽 두 번요. 아, 큰 사이즈로 해 주세요.","make it a large","마지막에 사이즈만 큰 것으로 바꿨어요. 재료는 그대로예요.","133445","L"],null,null]
+  ]]
+];
+
+const trips=[
+  ['미소의 커피는 어디에?',[
+    ["Hi! Are you here to order?","안녕하세요! 주문하시려고요?","미소 이름으로 주문한 커피를 찾으러 왔다고 하세요.","I'm picking up|a coffee|for Miso.","I'm ordering|for Pepper.","찾으러 왔다면 I'm picking up …, 주문을 지금 넣는다면 I'm ordering …라고 해요. for 뒤에는 주문자 이름이 와요."],
+    ["Was that hot or iced?","따뜻한 거였나요, 아이스였나요?","아이스 라테였다고 알려 주세요.","It was|an iced|latte.","a hot|tea.","주문한 음료를 확인할 때는 It was …라고 답할 수 있어요."],
+    ["Here you go. One iced latte with whole milk.","여기요. 일반 우유로 만든 아이스 라테 한 잔입니다.","오트밀크로 부탁했다고 말하고, 일반 우유는 아니라고 덧붙이세요.","I asked for|oat milk,|not whole milk.","whole milk,|not oat milk.","I asked for A, not B.는 부탁한 게 A였다고 바로잡는 말이에요."],
+    ["Oh, sorry about that. I'll make you another one.","아, 죄송해요. 다시 만들어 드릴게요.","다시 만드는 데 얼마나 걸릴지 물어보세요.","How long|will that|take?","How much|cost?","How long은 시간, How much는 여기서 가격을 물어요."]
+  ]],
+  ['탑승까지 10분',[
+    ["Morning! What can I get started for you?","안녕하세요! 뭘 준비해 드릴까요?","비행기 탑승이 10분 뒤라고 먼저 알려 주세요.","My flight|boards in|ten minutes.","leaves in|twenty minutes.","board는 비행기에 타는 거예요. 탑승 시작 시각과 출발 시각은 달라요."],
+    ["In that case, I'd go with something from the case.","그렇다면 진열대에 있는 메뉴가 좋겠어요.","바로 가져갈 수 있는 메뉴가 뭔지 물어보세요.","What's|ready to go|right now?","on sale|tomorrow?","ready to go는 준비가 끝나서 바로 가져갈 수 있다는 뜻이에요."],
+    ["We have turkey wraps and ham sandwiches.","칠면조 랩이랑 햄 샌드위치가 있어요.","칠면조 랩 하나를 고르세요.","I'll take|one|turkey wrap.","two|ham sandwich.","여기서 I'll take …는 그걸로 사겠다는 뜻이에요."],
+    ["Do you need a bag?","봉투 필요하세요?","괜찮다고 하고, 냅킨만 요청하세요.","No, thanks.|Just a napkin,|please.","Yes, please.|A bag too,","No, thanks.로 봉투는 거절하고 Just …로 필요한 것만 부탁해요."]
+  ]],
+  ['매진된 아침 메뉴',[
+    ["Just a heads-up, we're out of bagels.","미리 말씀드리면 베이글은 다 나갔어요.","잉글리시 머핀은 아직 있는지 물어보세요.","Do you still|have|English muffins?","need|bagels?","We're out of …는 그게 다 떨어졌다는 뜻이에요. still은 아직도 있는지 확인할 때 써요."],
+    ["We do. Want an egg sandwich on one?","네. 거기에 달걀 샌드위치로 해 드려요?","좋다고 하고 베이컨도 넣어 달라고 하세요.","Yes,|with bacon,|please.","No,|without bacon,","on one의 one은 방금 말한 잉글리시 머핀이에요. with는 넣고, without은 빼고예요."],
+    ["Do you want cheese on that?","치즈도 넣을까요?","이번엔 치즈를 빼겠다고 하세요.","I'll skip|the cheese|this time.","I'll add|the egg","I'll skip …은 이번에는 그 메뉴나 재료를 안 먹겠다는 말이에요."],
+    ["For here or to go?","매장에서 드시겠어요, 포장해 드릴까요?","여기서 먹겠다고 하세요.","I'll eat|here,|thanks.","I'll take it|to go,","I'll eat here.는 여기서 먹겠다는 말이에요. 짧게 For here, thanks.라고도 해요."]
+  ]],
+  ['드레싱은 따로',[
+    ["Hi there. What sounds good?","안녕하세요. 뭐가 당기세요?","그릴에 구운 닭고기 샐러드를 주문하세요.","Could I get|the grilled chicken|salad?","the fried chicken|sandwich?","grilled는 구운 것, fried는 기름에 튀기거나 지진 거예요."],
+    ["Ranch or vinaigrette?","랜치랑 비네그레트 중 어떤 드레싱으로 드릴까요?","랜치로 고르고 드레싱은 따로 부탁하세요.","Ranch,|on the side,|please.","Vinaigrette,|mixed in,","on the side는 따로 달라는 뜻이고 mixed in은 음식에 섞어 달라는 뜻이에요."],
+    ["It comes with a roll. Is that okay?","빵이 하나 같이 나와요. 괜찮으세요?","빵을 과일로 바꿀 수 있는지 물어보세요.","Could I swap|the roll|for fruit?","the fruit|for a roll?","swap A for B는 원래 있던 A를 빼고 B를 받겠다는 말이에요."],
+    ["Sure. Anything else?","그럼요. 또 필요한 거 있으세요?","포크도 넣어 달라고 하세요.","Could you|throw in|a fork, too?","leave out|a spoon, too?","throw in은 이 상황에서 봉투에 함께 넣어 달라는 말이에요."]
+  ]],
+  ['추가 요금 피하기',[
+    ["The sandwich comes with chips.","샌드위치에는 감자칩이 같이 나와요.","감자칩 대신 수프를 받으면 추가 요금이 있는지 물어보세요.","Is there|an extra charge|for soup instead?","a discount|for extra chips?","an extra charge는 추가 요금이고 a discount는 할인입니다."],
+    ["It's two dollars more for soup.","수프로 바꾸시면 2달러 더 내셔야 해요.","그럼 원래 나오는 감자칩으로 하겠다고 하세요.","I'll stick with|the chips,|then.","I'll switch to|the soup,","stick with는 처음 고른 걸 유지하고, switch to는 다른 걸로 바꾸는 거예요."],
+    ["Do you want to add a drink?","음료를 추가하시겠어요?","일반 물 한 잔만 부탁하세요.","Could I get|a cup of|tap water?","a bottle of|sparkling water?","tap water는 수돗물이에요. 병에 든 물을 주문하는 것과 달라요."],
+    ["Sure. Ice in that?","네. 얼음 넣을까요?","얼음은 안 넣어도 괜찮다고 하세요.","No ice|for me,|thanks.","Extra ice|for him,","No ice는 얼음 없이, extra ice는 얼음을 더 넣어 달라는 말이에요."]
+  ]],
+  ['같은 메뉴 두 개',[
+    ["What can I get you two?","두 분은 뭘 드릴까요?","치즈버거 두 개를 주문하세요.","Can we get|two|cheeseburgers?","three|hamburgers?","we를 쓰면 일행 몫까지 함께 주문할 수 있어요."],
+    ["Any changes to those?","두 개 중에 바꿀 게 있나요?","두 개 중 하나에만 양파를 빼 달라고 하세요.","Could you|leave the onions off|one of them?","add onions to|both of them?","leave the onions off는 양파를 빼 달라는 뜻이에요. one of them은 두 개 중 하나예요."],
+    ["And the other one?","나머지 하나는요?","나머지는 원래 나오는 대로 달라고 하세요.","The other one's|fine|as it is.","Mine's|without cheese.","as it is는 별도로 바꿀 것 없이 원래대로 달라는 말이에요."],
+    ["Want those in the same bag?","같은 봉투에 넣을까요?","봉투를 따로 써 달라고 하세요.","Could you|bag them|separately?","wrap it|together?","bag은 봉투에 넣는다는 동사로도 써요. separately는 각각 따로라는 뜻이에요."]
+  ]],
+  ['잘못 받은 봉투',[
+    ["Here's your order. Have a good one!","주문하신 거 나왔어요. 좋은 하루 보내세요!","다른 사람의 주문을 받은 것 같다고 하세요.","I think|I got|someone else's order.","I lost|my receipt.","I think …로 말을 꺼내면 단정하지 않고 문제를 알릴 수 있어요."],
+    ["Oh, what's the name on the order?","아, 주문자 성함이 어떻게 되세요?","페퍼 이름으로 주문했다고 하세요.","It should be|under|Pepper.","next to|Miso.","under 뒤에 이름을 붙이면 그 이름으로 접수됐다는 뜻이에요."],
+    ["Was yours the veggie wrap?","채소 랩이 손님 거였나요?","아니라고 하고 닭고기 랩이었다고 정정하세요.","No,|mine was|the chicken wrap.","Yes,|the veggie wrap.","mine은 내 것, 여기서는 내가 주문한 음식을 가리켜요."],
+    ["Found it! Sorry about the mix-up.","찾았어요! 뒤바뀌어서 죄송해요.","괜찮다며 확인해 줘서 고맙다고 하세요.","No worries.|Thanks for|checking.","It's still wrong.|coming.","No worries.는 사과를 받고 괜찮다고 답하는 가벼운 표현이에요."]
+  ]],
+  ['갈아타기 전 브런치',[
+    ["Can I start you off with coffee?","먼저 커피 좀 드릴까요?","커피가 디카페인인지 물어보세요.","Is that|coffee|decaf?","tea|iced?","decaf는 카페인을 대부분 뺀 커피를 말해요."],
+    ["That's regular, but I can make a fresh pot of decaf.","이건 일반 커피인데 디카페인으로 새로 내려 드릴게요.","기다리는 동안에는 물만 마시겠다고 하세요.","Just water|for now,|please.","Just coffee|to go,","for now는 일단 지금은 그렇다는 말이에요."],
+    ["How would you like your eggs?","달걀은 어떻게 익혀 드릴까요?","달걀은 스크램블로, 토스트는 통밀로 주문하세요.","Scrambled,|with wheat toast,|please.","Over easy,|with white toast,","스크램블은 풀어서 익혀요. over easy는 뒤집어서 노른자를 살짝만 익혀요."],
+    ["More time, or are you all set?","시간이 더 필요하세요, 아니면 다 고르셨어요?","일행 모두 이걸로 주문을 마치겠다고 하세요.","That's it|for us,|thanks.","More time|for him,","That's it for us.는 우리 일행은 여기까지 주문한다는 뜻이에요."]
+  ]],
+  ['놓친 사이드 메뉴',[
+    ["Did you get everything?","주문하신 거 다 받으셨어요?","감자튀김 한 인분이 빠졌다고 하세요.","We're missing|an order of|fries.","We're sharing|onion rings.","We're missing …은 받기로 했던 게 없다는 말이에요."],
+    ["Was that a medium or a large?","중간 사이즈였나요, 큰 사이즈였나요?","큰 사이즈 두 개 중 하나만 받았다고 하세요.","We ordered two large fries|but only got|one.","We ordered two medium fries|two.","음식점에서 two large fries는 큰 감자튀김 두 인분이에요."],
+    ["I'll grab the other one. Any ketchup?","나머지 하나 가져올게요. 케첩 드릴까요?","케첩은 두 봉지만 부탁하세요.","Just two|packets of ketchup,|please.","Just four|cups of ranch,","packet은 케첩이나 설탕이 든 작은 봉지예요."],
+    ["Here you go. Do you need anything else?","여기요. 또 필요한 거 있으세요?","이제 다 받았다고 하고 고맙다고 하세요.","We're all set|now,|thanks.","We're still waiting|outside,","We're all set.은 이 상황에서 더 필요한 게 없다는 말이에요."]
+  ]],
+  ['탑승구로 배달',[
+    ["Hi, are you calling about an order?","안녕하세요. 주문 건으로 전화하셨어요?","탑승구로 받기로 한 배달 주문을 확인하려 한다고 하세요.","I'm checking on|a delivery|to my gate.","I'm canceling|to my hotel.","check on은 어떻게 되고 있는지 확인하는 거예요. cancel은 취소예요."],
+    ["What gate are you at?","몇 번 탑승구에 계세요?","원래 A12였는데 B12로 바뀌었다고 하세요.","My gate changed|from A12|to B12.","from B12|to A12.","from은 출발점, to는 바뀐 뒤의 도착점이에요."],
+    ["The driver's already at A12. Can you meet her there?","배달 직원이 벌써 A12에 계세요. 거기서 만나실 수 있나요?","지금 그쪽으로 가는 중이라고 하세요.","I'm heading|over there|right now.","I'm staying|right here","head over는 상대가 말한 장소로 가는 거예요."],
+    ["She's by the windows. What are you wearing?","창가에 계세요. 어떤 옷을 입고 계신가요?","빨간 재킷을 입고 있다고 하세요.","I'm wearing|a red|jacket.","a blue|sweater.","I'm wearing …은 지금 입고 있는 옷을 설명해요."]
+  ]],
+  ['계산서 다시 보기',[
+    ["Here's your check whenever you're ready.","준비되실 때 계산하시면 돼요. 여기 계산서입니다.","커피 요금이 두 번 찍힌 것 같다고 하세요.","I think|I was charged twice|for the coffee.","I paid cash|for the tea.","be charged twice는 요금이 두 번 청구됐다는 뜻이에요."],
+    ["You're right. I'll take one off.","맞네요. 하나 빼 드릴게요.","고맙다고 하고 수정된 계산서를 볼 수 있는지 물어보세요.","Thanks.|Could I see|the updated check?","Could I keep|the menu?","take one off는 항목 하나를 빼겠다는 뜻이에요. updated는 수정된 거예요."],
+    ["Here you are. Are you paying together?","여기 있습니다. 같이 계산하시나요?","금액을 두 카드에 반씩 나눠 결제해 달라고 하세요.","Could you split it|evenly|between two cards?","unevenly|three ways?","evenly는 같은 금액으로 나누자는 뜻이에요. 각자 먹은 만큼 내는 것과는 달라요."],
+    ["Would you like your receipts printed or emailed?","영수증은 인쇄해 드릴까요, 이메일로 보내 드릴까요?","각자 종이 영수증을 한 장씩 달라고 하세요.","One paper receipt|for each of us,|please.","One email|for all of us,","each of us는 우리 각자에게 하나씩이라는 뜻이에요."]
+  ]],
+  ['마지막 탑승 방송',[
+    ["How's everything tasting?","음식은 입에 맞으세요?","맛있지만 방금 탑승 안내가 나왔다고 하세요.","It's great,|but they just called|my flight.","and I just missed|my ride.","call a flight는 그 항공편 승객을 부르는 거예요. miss a flight는 비행기를 놓치는 거예요."],
+    ["Would you like a box?","담아 가실 용기를 드릴까요?","남은 음식을 대신 포장해 줄 수 있는지 물어보세요.","Could you|box up|the rest for me?","clear away|the empty plates?","box up은 용기에 담아 주는 거예요. the rest는 남은 음식을 말해요."],
+    ["Of course. Do you need the check now?","물론이죠. 계산서도 지금 필요하세요?","네, 바로 결제할 수 있는지 물어보세요.","Yes,|can I pay|right now?","No,|in ten minutes?","right now는 나중이 아니라 바로 지금이에요."],
+    ["You're all set. Enjoy your flight!","다 됐어요. 즐거운 비행 되세요!","고맙다고 하고 도와줘서 정말 고맙다는 말도 건네세요.","Thanks!|I really appreciate|your help.","I'm still waiting for|my flight.","I really appreciate your help.는 도움을 받은 뒤 고마움을 전하는 표현이에요."]
+  ]]
+];
+
+const regions=['해변','야시장','미국편','공항'],span=beachThemes.length;
 const themes=beachThemes.concat(nightThemes,roadThemes);
 const regionOf=d=>Math.floor(d/span);
 const shopOf=d=>regionOf(d)*3+d%3;
@@ -1276,17 +1720,30 @@ const lessons=themes.map((_,day)=>{
     talk:id===1?chats[0]:id===5?chats[1]:null
   }));
 });
+const flightStart=lessons.length,airport=regionOf(flightStart),rushDay=-2;
+for(const [theme,tickets] of flightDays){
+  const day=lessons.length;
+  themes.push(theme);
+  lessons.push(tickets.map(([shop,order,talk,change],id)=>({shop,order,talk,change,day,id,code:day*names.length+id})));
+}
 const catalog=lessons.flat();
+const missions=trips.flatMap(([title,steps],trip)=>steps.map(([q,ko,goal,parts,foils,tip],step)=>({title,trip,step,q,ko,goal,parts:parts.split('|'),foils:foils.split('|'),tip})));
+const itineraries=trips.map((_,index)=>missions.filter(m=>m.trip===index));
+missions.forEach((m,id)=>m.id=id);
 const equipment=[
   ['조개 팁통',40,'뜻을 보지 않고 한 번에 맞히면 팁을 $2 더 받아요.'],
   ['등대 시계',80,'도전 시간이 60초에서 68초로 늘어나요.'],
   ['축제 조명',160,'천막에 불을 켜요. 마지막 손님을 한 번에 맞히면 $20을 더 받아요.']
 ];
-const saveKey='burgerbay.island.v3';
+const saveKey='burgerbay.island.v4';
 function load(){
   let data={};
-  try{data=JSON.parse(localStorage.getItem(saveKey)??localStorage.getItem('burgerbay.island.v2')??localStorage.getItem('burgerbay.island.v1'))||{}}
-  catch{$('#saveAlert').hidden=false}
+  for(const key of [saveKey,'burgerbay.island.v3','burgerbay.island.v2','burgerbay.island.v1']){
+    try{
+      const value=JSON.parse(localStorage.getItem(key));
+      if(value&&typeof value==='object'&&!Array.isArray(value)){data=value;break}
+    }catch{$('#saveAlert').hidden=false}
+  }
   const field=(key,n,max)=>Array.from({length:n},(_,i)=>{
     const value=data[key]?.[i];
     return Number.isInteger(value)&&value>=0&&value<=max?value:0;
@@ -1294,7 +1751,11 @@ function load(){
   return {
     stars:field('stars',lessons.length,3),notes:field('notes',catalog.length,2),
     scenes:field('scenes',scenes.length,2),
-    owned:field('owned',equipment.length,1),relaxed:data.relaxed===true,region:[0,1,2].includes(data.region)?data.region:data.stars?0:2,
+    owned:field('owned',equipment.length,1),relaxed:data.relaxed===true,region:Number.isInteger(data.region)&&regions[data.region]?data.region:data.stars?0:airport,
+    phrases:field('phrases',missions.length,2),stamps:field('stamps',trips.length,2),
+    round:Number.isSafeInteger(data.round)&&data.round>=0?data.round:0,
+    peak:Number.isSafeInteger(data.peak)&&data.peak>=0?data.peak:0,
+    recent:Array.isArray(data.recent)?data.recent.slice(0,names.length).filter(i=>Number.isInteger(i)&&catalog[i]):[],
     coins:Number.isSafeInteger(data.coins)&&data.coins>=0?data.coins:0,
     date:Number.isInteger(data.date)?data.date:0,record:Number.isSafeInteger(data.record)&&data.record>=0?data.record:0
   };
@@ -1312,9 +1773,9 @@ function frontier(region){
 function progress(){
   return profile.stars.filter(Boolean).length;
 }
-function continueIn(region){
-  for(let i=0;i<regions.length;i++){
-    const r=(region+i)%regions.length,d=frontier(r);
+function continueIn(region,regionCount=regions.length){
+  for(let i=0;i<regionCount;i++){
+    const r=(region+i)%regionCount,d=frontier(r);
     if(d<(r+1)*span)return d;
   }
   return -1;
@@ -1334,6 +1795,21 @@ function special(date){
   });
 }
 function missed(){return catalog.filter(item=>profile.notes[item.code]===1)}
+function shuffle(list,seed){
+  const result=list.slice();
+  for(let i=result.length-1;i>0;i--){
+    seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+    const j=Math.floor((seed/4294967296)*(i+1));
+    [result[i],result[j]]=[result[j],result[i]];
+  }
+  return result;
+}
+function rush(){
+  const pool=shuffle(catalog.filter(item=>!profile.recent.includes(item.code)),profile.round+1);
+  const review=pool.filter(item=>profile.notes[item.code]===1).slice(0,2);
+  const orders=review.concat(pool.filter(item=>!review.includes(item))).slice(0,names.length);
+  return shuffle(orders,profile.round+17);
+}
 const ink = '#17223b';
 function painter(canvas) {
   const g = canvas.getContext('2d');
@@ -2187,7 +2663,401 @@ return {icon,dish};
 })();
 function nightIcon(p,shop,id){nightKit.icon(p,shop,id)}
 function nightDish(p,shop,dishes,target){nightKit.dish(p,shop,dishes,target)}
+const runwayKit=(()=>{
+function dome(p,c,x,y,rx,ry){
+  for(let j=-ry;j<=0;j++){
+    const s=Math.round(rx*Math.sqrt(1-j*j/((ry+.3)**2)));
+    p.box(c,x-s,y+j,s*2+1,1);
+  }
+}
+function slab(p,x,y,w,h,e,f,l,d){
+  const {box}=p;
+  box(e,x+1,y,w-2,h);box(e,x,y+1,w,h-2);
+  box(d,x+1,y+1,w-2,h-2);
+  box(f,x+1,y+1,w-2,h-3);
+  if(l)box(l,x+2,y+1,w-4,1);
+}
+function glow(p,c,x,y,r){
+  for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)
+    if(i*i+j*j<=r*r&&(i+j+x+y&1)===0)p.box(c,x+i,y+j,1,1);
+}
+
+const jetSets=[
+  {w:['#ffffff','#f1f7fb','#d3e2ee','#a9bfd4'],t:['#4fd6c8','#12a4a6','#0b5560'],r:['#ff7a6b','#e8454e','#a8344d'],n:['#2c4a86','#1b2d5e','#121c40'],win:'#2a3f73',glint:'#8fc2e6'},
+  {w:['#fff3e6','#ffe0d2','#e0b4bf','#b58aa6'],t:['#45c3bd','#0f8f98','#0b4a5c'],r:['#ff7a6b','#e8454e','#a8344d'],n:['#2c4a86','#1b2d5e','#121c40'],win:'#3a3b78',glint:'#ffc98a'},
+  {w:['#c7d6f0','#9fb4da','#6c82b4','#4a5d92'],t:['#2fa9b0','#0e7e86','#094a58'],r:['#e8626a','#c93a4a','#8a2c48'],n:['#27407a','#182752','#101838'],win:'#ffe289',glint:'#feba62'}
+];
+
+function jet(p,ox,oy,s){
+  const {box,oval,poly}=p,W=s.w,T=s.t,R=s.r,N=s.n;
+  const b=(c,x,y,w,h)=>box(c,ox+x,oy+y,w,h);
+  const q=(c,...a)=>poly(c,...a.map((v,i)=>v+(i&1?oy:ox)));
+  const rr=(c,x,y,w,h)=>{b(c,x+1,y,w-2,h);b(c,x,y+1,w,h-2)};
+  const wheel=(x,y)=>{b(ink,x,y,5,5);b('#2f3955',x+1,y+1,3,3);b('#a6b2c8',x+2,y+2,1,1)};
+
+  for(let y=0;y<16;y++){
+    const l=Math.round(7-y*2/16),r=Math.round(16+y*15/16);
+    if(y===0){b(ink,l-1,0,r-l+3,1);continue}
+    b(ink,l-1,y,1,1);b(ink,r+1,y,1,1);
+    b(y<4?N[1]:y>=12&&y<14?R[1]:T[1],l,y,r-l+1,1);
+    b(T[2],l,y,1,1);b(T[0],r,y,1,1);
+  }
+  oval(W[0],ox+16,oy+7,5,5);oval(R[1],ox+16,oy+7,4,4);oval(R[0],ox+15,oy+6,2,1);
+  for(const y of [8,10]){const s=Math.round(5*Math.sqrt(1-(y-7)**2/28.1));b(T[1],16-s,y,s*2+1,1)}
+
+  const top=[],bot=[];
+  for(let x=3;x<=94;x++){
+    let t=14,e=26;
+    if(x>78){const u=(x-78)/17,h=6*Math.sqrt(1-u**2.4),c=20+1.5*u;t=c-h;e=c+h}
+    else if(x<30){const v=(30-x)/27;t=14+1.5*v*v;e=26-6.5*v**1.5}
+    top[x]=Math.round(t);bot[x]=Math.round(e);
+  }
+  for(let x=2;x<=95;x++){const k=Math.min(94,Math.max(3,x));b(ink,x,top[k]-1,1,bot[k]-top[k]+2)}
+  for(let x=3;x<=94;x++)for(let y=top[x];y<bot[x];y++){
+    const d=bot[x]-1-y;
+    let c=W[1];
+    if(x>=91)c=y===top[x]?N[0]:d<1?N[2]:N[1];
+    else if(y===top[x])c=W[0];
+    else if(d<1)c=N[2];
+    else if(d<3)c=N[1];
+    else if(d<4)c=R[1];
+    else if(d<6)c=d===5?T[0]:T[1];
+    else if(d<7)c=W[2];
+    b(c,x,y,1,1);
+  }
+  for(let x=31;x<=73;x+=3){b(s.win,x,15,2,2);b(s.glint,x,15,1,1)}
+  for(const x of [76,24]){
+    b(W[3],x,15,1,9);b(W[3],x+4,15,1,9);b(W[3],x,15,5,1);b(W[3],x,23,5,1);b(R[1],x+2,19,1,2);
+  }
+  for(const x of [38,54,66])b(W[2],x,17,1,3);
+  for(let x=84;x<=91;x++){b(N[2],x,top[x]+1,1,2);if(x%2===0)b('#8fd0f0',x,top[x]+1,1,1)}
+  b(ink,53,12,1,2);b(ink,57,12,1,2);b(ink,54,11,3,1);b(R[1],54,12,3,2);b(R[0],54,12,1,1);
+
+  b(ink,45,25,3,6);b('#8c9ab4',46,25,1,5);wheel(44,30);
+  b(ink,82,26,3,5);b('#8c9ab4',83,26,1,4);wheel(81,30);
+
+  q(ink,72,21,44,21,24,31,36,33);
+  q(W[2],70,22,46,22,27,30,36,32);
+  q(W[1],70,22,52,22,32,30,36,31);
+  b(W[0],55,22,15,1);
+  b(ink,23,25,5,7);b(R[1],24,26,3,5);b(R[0],24,26,1,3);
+
+  b(ink,58,23,7,3);b(W[2],59,23,5,2);
+  rr(ink,53,25,19,9);rr(W[1],54,26,17,7);
+  b(W[0],56,26,10,1);b(T[1],55,29,12,2);b(W[2],55,31,14,2);
+  b(R[1],67,26,2,7);b(R[0],67,26,1,1);b(N[2],69,27,2,5);b('#8fd0f0',70,28,1,1);b('#39425e',54,27,2,5);
+
+  q(ink,25,19,12,19,5,24,12,27);
+  q(T[1],24,20,13,20,7,24,12,26);
+  b(T[0],14,20,10,1);
+}
+
+function scene(canvas,phase){
+  const ph=phase>=1.5?2:phase>=.5?1:0;
+  const p=painter(canvas),{box,oval,poly}=p;
+  const S=[
+    {sky:['#59cafa','#74d6fc','#98e4ff','#b6f0ff'],haze:'#c8f6ff',foam:'#dffff8',sea:'#27bdcf',deep:'#1685b4',rock:'#5399ba',far:'#8ccfe6',cloud:'#fffefa',cloudS:'#cfeef7',grass:'#459a71',grassD:'#29766c',wall:'#fff6da',wallS:'#e8d6b0',roof:'#233a62',roofL:'#4a6fa0',glass:'#8fd3ea',glassL:'#d9f7ff',glassD:'#4a97b8',asph:'#4d5b7a',asphL:'#5d6c8c',apron:'#a9b8cb',apronL:'#c3cfdd',apronD:'#8b9bb3',shadow:'#6f809c',mark:'#f4f8fb',palm:['#12475b','#14656a','#258875']},
+    {sky:['#5a63b0','#a76ba8','#f08f8e','#ffc88a'],haze:'#ffd9a8',foam:'#fff7d7',sea:'#4a8fb3',deep:'#2c5a94',rock:'#786da0',far:'#c58fa8',cloud:'#ffd9c2',cloudS:'#e9a5ae',grass:'#3e8566',grassD:'#2a6063',wall:'#ffdcb8',wallS:'#e0a98f',roof:'#2b2f5c',roofL:'#6a5a90',glass:'#e3a6a8',glassL:'#ffe0c0',glassD:'#8a6a9c',asph:'#47476c',asphL:'#58587e',apron:'#b3a4b8',apronL:'#d1bdc4',apronD:'#8f829e',shadow:'#6f6590',mark:'#fff3e6',palm:['#143e56','#176264','#2c8570']},
+    {sky:['#0f1b46','#16275a','#22397a','#3c5598'],haze:'#556aa6',foam:'#8ee4f4',sea:'#254879',deep:'#16285b',rock:'#24305e',far:'#2e4478',cloud:'#34457e',cloudS:'#26356b',grass:'#1f4d5c',grassD:'#153a4c',wall:'#2f3d6e',wallS:'#232f58',roof:'#161f44',roofL:'#33477f',glass:'#3f5a98',glassL:'#6f8cc4',glassD:'#2a3f78',asph:'#222d4e',asphL:'#2c3a62',apron:'#38487a',apronL:'#4a5b90',apronD:'#2a3764',shadow:'#1e2850',mark:'#c9d8f0',palm:['#0b2342','#10404f','#175c60']}
+  ][ph];
+  const J=jetSets[ph],R=J.r,T=J.t,N=J.n;
+  const warm='#ffe289',warmL='#fff6c4',warmD='#feba62';
+  const lit=k=>ph===2||(ph===1&&k%3!==0)||(ph===0&&k%4===1);
+  function pane(x,y,w,h,on){
+    box(on?warm:S.glass,x,y,w,h);
+    box(on?warmL:S.glassL,x,y,w,1);
+    box(on?warmD:S.glassD,x,y+h-1,w,1);
+    if(!on&&w>3)box(S.glassL,x+1,y+1,1,Math.min(2,h-2));
+  }
+
+  for(let i=0;i<4;i++)box(S.sky[i],0,i*12+(i?2:0),448,12+(i===0?2:0)+(i===3?2:0));
+  for(const y of [14,26,38]){
+    const a=S.sky[(y-14)/12],c=S.sky[(y-14)/12+1];
+    for(let x=0;x<448;x+=2){box(c,x,y-1,1,1);box(a,x+1,y,1,1)}
+  }
+  for(let i=0;i<448;i+=13)box(S.haze,i,44+(i%7)/2,17,6);
+
+  if(ph===2){
+    for(let i=1;i<62;i++){
+      const x=(i*73)%445,y=4+i*i%41;
+      if(x>376&&x<418&&y<46)continue;
+      box(i%9===0?'#ffffff':'#fffad4',x,y,1,1);
+      if(i%13===0){box('#c9d8ff',x-1,y,3,1);box('#c9d8ff',x,y-1,1,3)}
+    }
+    glow(p,'#4b66b0',396,26,18);
+    oval('#fff3dd',396,26,11,11);oval('#e9dfcb',398,28,8,8);oval('#fff3dd',395,25,8,8);
+    box('#d6ccc0',391,23,3,2);box('#d6ccc0',397,30,4,3);box('#d6ccc0',399,21,2,2);
+  }else if(ph===1){
+    glow(p,'#ffb07a',396,44,28);glow(p,'#ffd28a',396,44,20);
+    oval('#ffb04e',396,44,14,14);oval('#ffe29a',396,44,11,11);oval('#fff3c0',395,42,6,6);
+  }else{
+    glow(p,'#d6f7ff',396,26,20);
+    oval('#fff98e',396,26,12,12);oval('#fffde0',394,24,7,7);
+  }
+
+  function puff(x,y,r){
+    for(const [dx,dy,w] of [[-14,0,8],[-6,-3,10],[4,-7,12],[14,-1,8],[21,0,4]])oval(S.cloud,x+dx*r,y+dy,w*r,Math.ceil(w*.65*r));
+    box(S.cloudS,x-24*r,y+3,53*r,3);box(S.cloud,x-29*r,y,59*r,2);
+  }
+  puff(50,22,1);puff(216,27,1.2);puff(316,16,1);puff(440,46,.8);
+  if(ph<2)for(const [x,y] of [[88,30],[100,22],[286,36],[262,26]]){
+    box(S.rock,x,y,3,1);box(S.rock,x+3,y+1,3,1);box(S.rock,x+6,y,3,1);
+  }
+
+  poly(S.far,0,50,0,40,22,36,46,44,70,38,104,46,140,42,180,48,200,50);
+  poly(S.far,300,50,318,44,340,41,372,46,404,43,448,38,448,50);
+  poly(S.rock,0,50,0,45,30,43,60,48,90,46,120,50);
+  poly(S.rock,330,50,360,46,400,47,448,44,448,50);
+  const bt=(x,y,h)=>{box(S.far,x-1,y,3,h);box(S.far,x-3,y+5,7,1)};
+  bt(206,36,15);bt(322,36,15);
+  box(S.far,104,50,344,1);
+  for(let x=104;x<=448;x++){
+    const y=x<206?50-14*(x-104)/102:x<=322?47-11*((x-264)/58)**2:36+10*(x-322)/126;
+    box(S.far,x,Math.round(y),1,1);
+    if(x%6===0&&x>206&&x<322)box(S.far,x,Math.round(y),1,50-Math.round(y));
+    if(x%8===0&&(x<206||x>322))box(S.far,x,Math.round(y),1,50-Math.round(y));
+  }
+  if(ph===2){box('#ff6a6a',206,34,1,1);box('#ff6a6a',322,34,1,1)}
+
+  box(S.far,232,47,38,3);box(S.far,226,49,48,2);
+  for(let i=0;i<5;i++)box([R[1],T[1],'#f6e8c8',R[1],T[1]][i],236+i*6,44,5,3);
+  box(S.far,258,41,2,6);box(S.far,254,41,10,1);
+
+  box(S.sea,0,50,448,14);box(S.deep,0,58,448,6);
+  box(ph===1?'#ffd9a8':S.foam,0,50,448,1);
+  for(let i=0;i<64;i++)box(i%3===0?S.deep:S.sea,(i*103)%450,52+(i*37)%10,3+i%11,1);
+  const refl=ph===1?'#ffd98a':ph===2?'#b9e8ff':S.foam;
+  for(let k=0;k<12;k++){
+    if(k%3===2)continue;
+    const w=3+k+(k%2)*2;
+    box(refl,396-w,51+k,w*2,1);
+  }
+  for(let i=0;i<40;i++)box(S.foam,(i*131)%440,52+(i*29)%10,2+i%6,1);
+  function sail(x,y,s){
+    box(ink,x,y-12*s,1,12*s);
+    poly('#f64458',x,y-12*s,x-9*s,y-3*s,x,y-3*s);
+    poly('#fffdf2',x+1,y-9*s,x+1,y-3*s,x+7*s,y-3*s);
+    poly(N[1],x-8*s,y-1*s,x+9*s,y-1*s,x+6*s,y+2*s,x-5*s,y+2*s);
+    box('#ecfff9',x-9*s,y-2*s,19*s,1);
+  }
+  sail(330,57,1);sail(306,55,.7);
+  if(ph===2)box(warm,330,44,1,1);
+
+  box(S.rock,0,61,448,3);box(S.deep,0,63,448,1);
+  for(let i=0;i<36;i++)box(S.foam,(i*37)%440,61,3+i%4,1);
+  box(S.grass,0,64,448,3);
+  for(let x=2;x<448;x+=11){
+    oval(S.grassD,x,64,5,2);oval(S.grass,x-1,63,3,1);
+  }
+
+  box(S.asph,0,67,448,9);
+  box(S.asphL,0,68,448,1);
+  for(let i=0;i<70;i++)box(i%2?S.asphL:S.asph,(i*61)%446,69+i%6,2+i%3,1);
+  box(S.mark,0,67,448,1);box(S.mark,0,75,448,1);
+  for(let x=-6;x<448;x+=24)box(S.mark,x,71,12,2);
+  for(let i=0;i<6;i++)box(S.mark,412+i*5,68,3,7);
+  box(S.mark,296,69,16,2);box(S.mark,296,73,16,2);
+  for(let x=4;x<448;x+=16){
+    box(ph?'#fff4a8':'#ffefa0',x,66,2,1);
+    if(ph===2)glow(p,'#6f7f86',x+1,66,2);
+  }
+  box(S.asphL,0,76,448,4);
+  box('#ffc94d',0,76,448,1);
+  for(let x=0;x<448;x+=12)box('#ffc94d',x,78,6,1);
+  if(ph)for(let x=8;x<448;x+=24)box('#58c8ff',x,79,2,1);
+
+  box(S.apron,0,80,448,32);box(S.apronD,0,80,448,1);box(S.apronL,0,81,448,1);
+  for(let x0=-480;x0<1000;x0+=36)
+    for(let y=82;y<112;y++){
+      const x=Math.round(224+(x0-224)*(y-44)/38);
+      if(x>=0&&x<448)box(S.apronD,x,y,1,1);
+    }
+  for(const y of [88,97,108]){box(S.apronD,0,y,448,1);box(S.apronL,0,y+1,448,1)}
+  for(let x=250;x<448;x++){
+    const y=Math.round(101+8*(1-Math.exp(-(x-250)/16)));
+    box('#ffc94d',x,y,1,2);
+  }
+  box('#ffc94d',250,99,1,3);
+  box(S.apronD,0,109,448,3);
+
+  const sc=(c,x,y,w,h)=>box(c,x,y,w,h);
+  { // hangar
+    dome(p,ink,322,82,31,17);dome(p,T[2],322,82,30,16);dome(p,T[1],322,82,29,15);
+    for(let x=293;x<352;x+=6){
+      for(let y=67;y<81;y++){
+        const s=Math.round(29*Math.sqrt(1-((82-y)**2)/(15.3**2)));
+        if(Math.abs(x-322)<=s)box(T[2],x,y,1,1);
+      }
+    }
+    for(let y=67;y<72;y++){
+      const s=Math.round(29*Math.sqrt(1-((82-y)**2)/(15.3**2)));
+      box(T[0],322-s+4,y,Math.max(0,s*2-7),1);
+    }
+    box(ink,305,70,34,12);box(ph?warm:S.wallS,306,71,32,10);box(ph?warmD:S.apronD,306,77,32,4);
+    for(let x=306;x<338;x+=8)box(ink,x,71,1,10);
+    box(R[1],305,68,34,2);box(R[0],305,68,34,1);
+    box(ink,291,80,62,2);box(S.wallS,292,80,60,1);
+  }
+
+  { // tower
+    const cx=136;
+    box(ink,119,68,34,14);box(S.wall,120,69,32,12);box(S.wallS,120,77,32,4);
+    slab(p,117,65,38,4,ink,S.roof,S.roofL,S.roof);
+    pane(122,71,5,4,lit(3));pane(145,71,5,4,lit(5));
+    box(ink,132,73,8,8);box(lit(1)||ph?warm:S.glass,133,74,6,7);box(ink,136,74,1,7);
+    for(let y=38;y<68;y++){
+      const l=Math.round(132-(y-38)*2/29),r=Math.round(140+(y-38)*2/29);
+      box(ink,l-1,y,1,1);box(ink,r,y,1,1);
+      box(S.wall,l,y,r-l,1);
+      box(S.wallS,l+Math.round((r-l)*.62),y,r-l-Math.round((r-l)*.62),1);
+      if((y>=50&&y<54)||(y>=58&&y<62))box(R[1],l,y,r-l,1);
+    }
+    poly(ink,121,27,151,27,145,41,127,41);
+    poly(N[1],122,28,150,28,144,40,128,40);
+    for(let y=30;y<37;y++){
+      const l=Math.round(122+(y-28)*.5)+1,r=Math.round(150-(y-28)*.5)-1;
+      for(let x=l;x<r;x++){
+        const on=ph===2||(ph===1&&(x>>2)%3!==0)||(ph===0&&(x>>2)%4===1);
+        box(y===30?(on?warmL:S.glassL):y===36?(on?warmD:S.glassD):(on?warm:S.glass),x,y,1,1);
+      }
+    }
+    for(let x=127;x<146;x+=5)box(ink,x,30,1,7);
+    box(ink,125,41,22,2);box(R[1],126,41,20,1);
+    poly(ink,119,28,153,28,145,21,127,21);poly(N[1],121,27,151,27,144,22,128,22);box(S.roofL,128,22,16,1);
+    box(ink,135,8,2,14);box(R[1],134,6,4,3);box(R[0],134,6,1,1);
+    box(ink,129,17,16,3);box(J.w[1],130,17,14,1);box(J.w[2],130,18,14,1);box(ink,139,19,2,3);
+    if(ph===2)glow(p,'#6a3a68',136,7,4);
+  }
+
+  { // terminal
+    box(ink,0,56,99,6);box(S.roof,1,57,97,4);box(S.roofL,1,57,97,1);box(T[1],1,61,97,1);
+    box(ink,2,62,94,20);box(S.wall,3,63,92,18);
+    for(let k=0;k<11;k++){
+      const x=5+k*8;
+      pane(x,64,6,8,lit(k));
+      if(ph>0&&k%3===1){box(ink,x+2,67,2,5);box(ink,x+2,66,2,1)}
+    }
+    box(ink,2,72,94,1);
+    for(let x=2;x<96;x+=4){
+      const c=(x>>2&1)?'#fff6da':R[1];
+      box(c,x,73,4,3);box(c,x,76,4,1);box(ink,x+1,77,2,1);
+    }
+    box(R[0],2,73,94,1);
+    for(let k=0;k<7;k++){
+      const x=4+k*13;
+      box(ink,x,78,10,3);pane(x+1,78,8,2,lit(k+2));
+      box(ink,x+10,77,1,4);
+    }
+    box(S.wallS,3,80,92,1);
+    for(let i=0;i<18;i++)box(ink,2+i*5,62,1,1);
+    poly(ink,60,57,77,36,94,57);
+    poly(S.glass,62,56,77,39,92,56);
+    for(let y=39;y<56;y++){
+      const half=Math.round((y-38)*15/18),on=ph>0;
+      box(on?(y<48?warmL:warm):(y<48?S.glassL:S.glass),77-half+1,y,half*2-1,1);
+      if(y%4===0)box(on?warmD:S.glassD,77-half+1,y,half*2-1,1);
+    }
+    for(let i=-2;i<=2;i++){
+      for(let y=38;y<56;y++){
+        const x=Math.round(77+i*(y-37)*15/18/2);
+        box(S.roof,x,y,1,1);
+      }
+    }
+    box(S.roof,62,55,31,2);
+    oval(ink,77,47,6,6);oval(R[1],77,47,5,5);
+    box('#ffffff',72,46,11,2);box('#ffffff',83,46,1,2);
+    poly('#ffffff',77,46,74,41,77,41,81,46);poly('#ffffff',77,48,74,53,77,53,81,48);
+    poly('#ffffff',72,46,70,43,72,43,75,46);
+    box(ink,20,46,1,10);box(ink,17,48,7,1);box(ink,18,46,5,1);
+    box(ink,30,51,16,6);box(S.wallS,31,52,14,4);box(S.wall,31,52,14,1);box(ink,36,52,1,4);box(ink,41,52,1,4);
+    if(ph===2)box('#ff6a6a',20,45,1,1);
+  }
+
+  function palm(x,y,s,base){
+    const dk=S.palm[0],sh=S.palm[1],lf=S.palm[2],mid=(base+y)/2;
+    poly(dk,x-26*s,base,x-19*s,mid,x,y,x+3*s,y+7,x-10*s,mid,x-14*s,base);
+    poly(ph===2?'#2a3a60':'#685061',x-23*s,base-3,x-16*s,mid,x+1*s,y+2,x-12*s,mid+1,x-16*s,base-3);
+    for(const dir of [-1,1]){
+      const d=dir*s*.62;
+      poly(dk,x,y,x+d*21,y-10,x+d*33,y-8,x+d*48,y+1,x+d*30,y-3,x+d*23,y+1,x+d*12,y+1);
+      poly(sh,x,y,x+d*24,y-9,x+d*36,y-5,x+d*20,y-5,x+d*12,y);
+      poly(dk,x,y,x+d*15,y-2,x+d*29,y+5,x+d*38,y+20,x+d*25,y+11,x+d*28,y+17,x+d*16,y+8,x+d*12,y+9);
+      poly(lf,x,y,x+d*16,y,x+d*28,y+6,x+d*33,y+13,x+d*20,y+5);
+      poly(sh,x,y,x+d*8,y+2,x+d*16,y+15,x+d*16,y+29,x+d*10,y+20,x+d*8,y+12,x+d*6,y+18);
+    }
+  }
+  palm(108,40,.62,82);
+  palm(440,36,-.62,80);
+
+  { // windsock
+    box(ink,374,48,1,19);box(ink,372,66,5,1);
+    for(let i=0;i<5;i++){
+      const h=[6,5,4,3,2][i];
+      box(i%2?'#fffdf2':'#ff8a3d',370-i*3,48+(6-h)/2,3,h);
+      box(ink,370-i*3,48+(6-h)/2-1,3,1);
+    }
+    box(ink,373,47,3,2);
+  }
+
+  for(const [x,by] of [[284,84],[418,80]]){
+    const top=by-34;
+    box(ink,x,top,2,by-top);box('#7a88a3',x,top,1,by-top);
+    box(ink,x-5,top-3,12,3);
+    for(let k=0;k<4;k++)box(ph?warmL:S.glassL,x-4+k*3,top-2,2,1);
+    if(ph===2)glow(p,'#5f75ae',x+1,top-1,6);
+  }
+
+  box(S.shadow,172,98,96,2);oval(S.shadow,220,100,48,3);
+  jet(p,172,64,J);
+
+  function wheelv(x,y){oval(ink,x,y,2,2);box('#a6b2c8',x,y,1,1)}
+  function cart(x,y,c1,c2){
+    box(ink,x,y-9,16,9);box(S.wall,x+1,y-8,14,7);
+    box(c1,x+2,y-8,5,5);box(c2,x+8,y-8,6,4);box(R[1],x+9,y-4,4,3);
+    box(ink,x+1,y-2,14,1);box(S.roof,x+1,y-3,14,1);
+    wheelv(x+3,y);wheelv(x+12,y);
+    box(ink,x+16,y-3,3,1);
+  }
+  cart(298,102,R[1],T[1]);cart(317,102,warmD,N[1]);
+  slab(p,337,92,16,9,ink,T[1],T[0],T[2]);
+  box(ink,346,86,8,7);box(S.glass,347,87,6,5);box(S.glassL,347,87,6,1);box(R[1],345,84,3,2);box(warm,345,83,3,1);
+  box(ink,337,100,18,2);box(R[1],338,98,3,1);
+  wheelv(342,102);wheelv(351,102);
+  box(ink,334,98,3,1);
+
+  slab(p,120,92,30,10,ink,S.mark,'#ffffff',S.apronD);
+  box(R[1],122,96,26,2);box(N[1],122,99,26,1);box(ink,134,89,6,3);box(ink,135,88,4,1);
+  slab(p,150,93,12,9,ink,N[1],N[0],N[2]);
+  box(S.glass,156,95,4,3);box(S.glassL,156,95,4,1);
+  wheelv(126,103);wheelv(144,103);wheelv(156,103);
+  box(ink,113,100,8,1);box(ink,113,95,1,5);
+
+  function cone(x,y){
+    box(ink,x-2,y,6,1);box('#ff8a3d',x-1,y-1,4,1);box('#ff8a3d',x,y-3,2,2);box('#fffdf2',x,y-2,2,1);box(ink,x,y-4,2,1);
+  }
+  cone(168,106);cone(274,106);cone(396,104);cone(18,104);
+  function crew(x,y,v){
+    box(ink,x,y,3,1);box('#f2c29b',x,y-1,3,2);box(ink,x,y-2,3,1);
+    box(v,x,y+1,3,5);box(ink,x,y+6,1,3);box(ink,x+2,y+6,1,3);
+    box('#fffdf2',x,y+3,3,1);
+  }
+  crew(280,92,'#ff8a3d');crew(160,92,'#ff8a3d');crew(366,98,'#f4d03f');
+
+  return canvas;
+}
+
+return {scene,jetSets,jet};
+})();
+
+function runway(canvas,phase){return runwayKit.scene(canvas,phase)}
+function airliner(canvas){
+  const p=painter(canvas);
+  runwayKit.jet(p,0,0,runwayKit.jetSets[0]);
+  return canvas;
+}
+
 function coast(phase) {
+  if(game.classList.contains('airfield')){runway($('.sea'),phase);return}
   const {box,oval,poly}=painter($('.sea'));
   const night=currentRegion()===1;
   const [sky,haze,foam,sea,deep,rock,cloud] = night?[
@@ -2715,6 +3585,12 @@ function lights(){
   }
 }
 function landscape(region){
+  const view=$('#island');
+  if(region===airport){
+    view.width=448;view.height=112;view.setAttribute('aria-label','버거베이 공항 활주로');
+    runway(view,flightLight());return;
+  }
+  view.width=336;view.height=93;
   $('#island').setAttribute('aria-label',shops.slice(region*3,region*3+3).map(s=>s.name).join(', '));
   const p=painter($('#island')),{box,oval,poly}=p;
   const end=region===1||progress()===lessons.length;
@@ -2784,7 +3660,7 @@ function landscape(region){
     poly('#ff8d79',x+10,75,x+10,82,x+16,82);box('#e0faf5',x+2,89,14,1);
   }
 }
-yacht();lights();
+yacht();lights();airliner($('.view .takeoff'));
 burger(painter($('#logo')),48,53,[3,4,1],false);
 const atlas=$('#atlas'),choiceButtons=[...document.querySelectorAll('.sizes button')];
 const replyButtons=[...document.querySelectorAll('.reply')],tabs=[...document.querySelectorAll('.tab')];
@@ -2823,14 +3699,19 @@ function counter(index){
 let day,shop,date,deck,pos,points,streak,longest,answers,timed,study,started,state,perks;
 let dishes,target,log,assisted,mistake,lastPhrase,talking,badReply,rightButton;
 let remaining,since,frame,transition,lastSecond,limit;
-let mapRegion;
+let mapRegion,revised,readingChange,initialMistake;
+const terminal=$('#terminal');
+function itemOrder(){return revised?deck[pos].change:deck[pos].order}
+function dayName(d){return d>=flightStart?themes[d]:shops[shopOf(d)].name}
+function airportDay(){const d=frontier(airport);return d===lessons.length?flightStart:d}
+function flightLight(){return Math.min(2,Math.floor((frontier(airport)-flightStart)/4))}
 function currentRegion(){return Math.floor(shop/3)}
 function divided(){return shop===0||shop===PIZZA}
 function banner(){
-  const label=study?'복습':day<0?'특선':`${day+1}일차`;
+  const label=study?'복습':day===rushDay?`무한 ${profile.round+1}판`:day<0?'특선':`${day+1}일차`;
   $('#location').innerHTML=`<b>${label}</b>${shops[shop].name}`;
-  $('#mission').textContent=study?'뜻을 보지 않고 맞히면 복습 끝':day<0?'오늘의 특선 · 가게를 옮겨 가며 8명 받기':`${themes[day]}  ·  ${day%span<2?`8명을 받으면 ${shops[shopOf(day+1)].name} 영업 가능`:`${day+1} / ${lessons.length}일`}`;
-  $('#ferry').textContent=shop>=DELI?'손님 모드':regions[currentRegion()+1];
+  $('#mission').textContent=study?'뜻을 보지 않고 맞히면 복습 끝':day===rushDay?`무한 영업 · 최고 매출 $${profile.peak}`:day<0?'오늘의 특선 · 가게를 옮겨 가며 8명 받기':day>=flightStart?`공항 · ${themes[day]}`:`${themes[day]}  ·  ${day%span<2?`8명을 받으면 ${dayName(day+1)} 영업 가능`:`${day+1} / ${lessons.length}일`}`;
+  $('#ferry').textContent=game.classList.contains('airfield')?'손님 미션':shop>=DELI?'손님 모드':regions[currentRegion()+1];
   $('#pending').textContent=missed().length||'';
 }
 function applyPerks(){
@@ -2862,7 +3743,7 @@ function tick(){
   else frame=requestAnimationFrame(tick);
 }
 function resumeTime(){
-  if(!timed||!started||talking)return;
+  if(!timed||!started||talking||readingChange)return;
   since=performance.now();
   frame=requestAnimationFrame(tick);
 }
@@ -2875,6 +3756,7 @@ function start(list,challenge,reviewing=false){
   clearTimeout(transition);
   cancelAnimationFrame(frame);
   if(atlas.open)atlas.close();
+  if(terminal.open)terminal.close();
   if(report.open)report.close();
   if(pauseMenu.open)pauseMenu.close();
   deck=list;pos=points=streak=longest=0;answers=[];timed=challenge;study=reviewing;started=false;
@@ -2886,10 +3768,11 @@ function start(list,challenge,reviewing=false){
 function travel(destination){
   day=destination;date=today();
   if(day>=0)profile.region=regionOf(day);
-  start(day<0?special(date):lessons[day],!profile.relaxed);
+  start(day===rushDay?rush():day<0?special(date):lessons[day],!profile.relaxed);
 }
 function explore(){
-  travel(continueIn(profile.region));
+  const nextDay=continueIn(profile.region);
+  travel(nextDay<0?rushDay:nextDay);
 }
 function tally(){
   $('#count').textContent=pos;
@@ -2908,8 +3791,10 @@ function info(){
       list.scrollWidth>list.clientWidth?`<b>고칠 곳 ${list.childElementCount}개</b> · 목록을 옆으로 밀어 보고 하나씩 누르세요.`:
       '<b>수정할 재료</b>를 누르면 한 번씩 고칠 수 있어요.';
   }else if(!meaning.hidden){
-    const order=deck[pos].order;
+    const order=itemOrder();
     message.innerHTML=`<b>${order[2]}</b> · ${order[3]}`;
+  }else if(revised){
+    message.innerHTML=readingChange?`<b>주문 변경</b> · 만든 음식에서 바뀐 부분만 고치세요.${timed?' 지금은 시간이 멈춰 있어요.':''}`:'<b>바뀐 주문</b> · 재료는 세 번째 누르면 빠져요. 다 고쳤으면 건네세요.';
   }else if(!started){
     const lead=study?'복습':timed?`첫 선택부터 ${limit/1000}초`:'시간 제한 없음';
     message.innerHTML=`<b>${lead}</b> · ${!shop&&day===0?'재료를 올린 뒤 건네기를 누르세요.':shops[shop].tip}`;
@@ -2917,22 +3802,27 @@ function info(){
     if(shop===SKEWER)message.innerHTML='<b>왼쪽부터</b> 차례대로 꽂으세요. 순서를 바꾸려면 되돌리기를 누르세요.';
     else if(shop===PIZZA)message.innerHTML=`지금은 <b>${target?'오른쪽':'왼쪽'}</b>에 올려요. 양쪽은 한쪽씩 눌러 주세요.`;
     else if(shop===BOWL)message.innerHTML='고기를 한 번씩 고르면 <b>반반</b>이에요. Guac은 과카몰리예요.';
-    else if(deck[pos].order[6])message.innerHTML='먼저 고른 맛이 <b>아래</b>로 가요. 위아래 순서를 확인하세요.';
+    else if(itemOrder()[6])message.innerHTML='먼저 고른 맛이 <b>아래</b>로 가요. 위아래 순서를 확인하세요.';
     else if(lastPhrase)message.innerHTML=lastPhrase;
     else message.innerHTML='같은 재료를 <b>두 번 누르면 두 배</b>, 세 번 누르면 빠져요.';
   }
 }
 function next(){
   state='play';dishes=[[],[]];target=0;log=[];assisted=false;mistake='';
+  revised=readingChange=false;initialMistake='';
+  game.classList.remove('revised');
+  game.classList.toggle('airfield',deck[pos].day>=flightStart);
+  $('#give').disabled=false;
   const {id,order,talk,code}=deck[pos];
   counter(deck[pos].shop);banner();
   talking=!!talk;badReply=false;
-  rightButton=(Math.floor(code/8)+Math.floor(id/4))%2;
+  rightButton=(Math.floor(code/8)+Math.floor(id/4)+(day===rushDay?profile.round:0))%2;
   game.classList.toggle('talking',talking);
   game.classList.remove('exchange');
   $('#talk').hidden=!talking;$('#answer').hidden=true;
   replyButtons.forEach(b=>b.disabled=false);
-  coast(id>=7?2:id>=4?1:0);
+  const phase=game.classList.contains('airfield')?Math.floor((deck[pos].day-flightStart)/4):id>=7?2:id>=4?1:0;
+  coast(phase);
   guest(id,'idle');
   game.classList.remove('mistake','happy');
   const visitor=$('.visitor');
@@ -2950,9 +3840,12 @@ function showMeaning(visible){
   hint.setAttribute('aria-pressed',String(visible));
   hint.textContent=visible?'뜻 닫기':'뜻 보기';
   meaning.hidden=!visible;
-  const {talk,order}=deck[pos];
+  const {talk}=deck[pos],order=itemOrder();
   meaning.textContent=talking?talk[1]:order[1];
-  if(!talking&&talk&&shop>=DELI){
+  if(revised){
+    $('#answer').textContent=deck[pos].order[visible?1:0];
+    $('#answer').lang=visible?'ko':'en';
+  }else if(!talking&&talk&&shop>=DELI){
     $('#answer').innerHTML=`<span>${names[deck[pos].id]}: ${talk[visible?1:0]}</span>${visible?'나':'You'}: ${talk[visible?3:2]}`;
     $('#answer').lang=visible?'ko':'en';
   }
@@ -3013,7 +3906,7 @@ function paint(){
     button.querySelector('.ingredients').textContent=describe(dishes[j])||(j?'빈 접시':'빵 + 패티');
     plate(button.querySelector('canvas'),j,dishes[j],selected);
   });
-  const changes=mistake?difference(deck[pos].order):[];
+  const changes=mistake?difference(itemOrder()):[];
   const repairs=$('#repairs');
   repairs.replaceChildren();repairs.hidden=changes.length===0;
   for(const change of changes){
@@ -3052,7 +3945,7 @@ function changed(){
   info();
 }
 function remember(){
-  if(!started){started=true;resumeTime()}
+  if(!started||readingChange){started=true;readingChange=false;$('#give').disabled=false;resumeTime()}
   log.push([target,dishes]);
   dishes=dishes.slice();
 }
@@ -3109,8 +4002,8 @@ function fix({size,flip,sequence,j,id,delta}){
   changed();
 }
 function give(){
-  if(!canPlay()||talking)return;
-  const item=deck[pos],order=item.order;
+  if(!canPlay()||talking||readingChange)return;
+  const item=deck[pos],order=itemOrder();
   const diff=difference(order);
   if(diff.length){
     mistake=mistake||diff.map(c=>c.text).join(', ');
@@ -3120,7 +4013,16 @@ function give(){
     paint();showMeaning(true);
     return;
   }
+  if(item.change&&!revised){
+    freeze();readingChange=revised=true;log=[];
+    initialMistake=mistake;mistake='';
+    game.classList.remove('mistake');game.classList.add('revised','exchange');
+    $('#answer').hidden=false;$('#ticket').textContent='주문 변경';
+    speech.textContent=item.change[0];$('#give').disabled=true;
+    guest(item.id,'idle');paint();showMeaning(false);return;
+  }
   freeze();state='paid';
+  mistake=[initialMistake,mistake].filter(Boolean).join(' / ');
   const clean=!mistake&&!assisted;
   streak=clean?streak+1:0;longest=Math.max(longest,streak);
   const gift=clean?perks[0]*2+(pos===deck.length-1?perks[2]*20:0):0;
@@ -3143,14 +4045,15 @@ function advance(){
   else next();
 }
 function line(item,tag='',correction=''){
-  const [en,ko,word,note]=item.order,t=item.talk;
+  const [en,ko,word,note]=item.order,t=item.talk,c=item.change;
   const conversation=t?`<em><span lang="en">${t[0]}</span><br>${t[1]}<br><strong lang="en">${t[2]}</strong> · ${t[3]}</em>`:'';
-  return `<div class="line">${conversation}${tag?`<span class="tag">${tag}</span>`:''}<b lang="en">${en}</b><p>${ko}</p><div class="why">${word} · ${note}</div>${correction?`<small>${correction}</small>`:''}</div>`;
+  const change=c?`<div class="amend"><span class="tag">주문 변경</span><b lang="en">${c[0]}</b><p>${c[1]}</p><div class="why">${c[2]} · ${c[3]}</div></div>`:'';
+  return `<div class="line">${conversation}${tag?`<span class="tag">${tag}</span>`:''}<b lang="en">${en}</b><p>${ko}</p><div class="why">${word} · ${note}</div>${change}${correction?`<small>${correction}</small>`:''}</div>`;
 }
 function finish(){
   freeze();drawClock();state='finished';
   const complete=pos===deck.length;
-  if(!complete)answers.push({item:deck[pos],assisted,mistake,badReply,timeout:true});
+  if(!complete)answers.push({item:deck[pos],assisted,mistake:[initialMistake,mistake].filter(Boolean).join(' / '),badReply,timeout:true});
   const weak=answers.filter(a=>a.assisted||a.mistake||a.timeout).map(a=>a.item);
   const clean=answers.length-weak.length;
   const stars=complete?1+Number(clean>=6)+Number(timed&&!weak.length):0;
@@ -3158,6 +4061,13 @@ function finish(){
   profile.coins+=points;
   let reward='',destination=day,finale=false;
   if(study)reward=`도움 없이 성공 ${clean}개 · 수첩에 남은 복습 ${missed().length}개`;
+  else if(day===rushDay){
+    if(complete){
+      profile.recent=deck.map(item=>item.code);profile.round++;
+      if(timed)profile.peak=Math.max(profile.peak,points);
+      reward=`무한 영업 ${profile.round}판 완료 · 혼자 맞힌 주문 ${clean}개${timed?` · 최고 매출 $${profile.peak}`:' · 연습 매출은 최고 기록에 포함되지 않아요.'}`;
+    }else reward='같은 여덟 주문에 다시 도전해 보세요.';
+  }
   else if(day<0){
     if(timed&&complete){
       profile.record=profile.date===date?Math.max(profile.record,points):points;profile.date=date;
@@ -3168,13 +4078,13 @@ function finish(){
     profile.stars[day]=Math.max(profile.stars[day],stars);
     destination=nextShift();
     finale=newlyOpen&&progress()===lessons.length;
-    const unlock=destination<0?`${lessons.length}일 영업을 모두 마쳤어요. 손님 모드에서 직접 주문해 보세요!`:
-      `${(day+1)%span===0?regions[regionOf(day)]+' 완주! ':''}다음 영업 · ${destination+1}일차 ${shops[shopOf(destination)].name}${newlyOpen&&progress()===3?' · 오늘의 특선도 열렸어요!':''}`;
+    const unlock=destination<0?`${lessons.length}일 영업을 모두 마쳤어요. 무한 영업에서 새로운 조합에 도전해 보세요!`:
+      `${(day+1)%span===0?regions[regionOf(day)]+' 완주! ':''}다음 영업 · ${destination+1}일차 ${dayName(destination)}${newlyOpen&&progress()===3?' · 오늘의 특선도 열렸어요!':''}`;
     reward=`<span class="stars">${rating(stars)}</span>　${unlock}`;
   }else reward='같은 주문을 다시 받거나 시간 없이 연습해 보세요.';
   save();banner();
   report.classList.toggle('dialog-end',finale);
-  $('#headline').textContent=!complete?'영업시간 종료':study?'복습 완료!':finale?'해변, 야시장, 미국편 모두 완주!':!weak.length?'완벽한 영업!':'오늘 영업 끝!';
+  $('#headline').textContent=!complete?'영업시간 종료':study?'복습 완료!':finale?'버거베이 48일 완주!':complete&&day===lessons.length-1?'공항 영업 완료!':!weak.length?'완벽한 영업!':'오늘 영업 끝!';
   $('#total').textContent=study?`${pos} / ${deck.length}명`:`${pos} / ${deck.length}명 · +$${points}`;
   $('#best').textContent=longest?'최고 '+longest+'연속 성공':'';
   $('#newBest').innerHTML=reward;
@@ -3188,8 +4098,8 @@ function finish(){
   review.textContent=`복습 ${weak.length}개`;
   review.onclick=()=>start(weak,false,true);
   const go=$('#fresh');
-  go.textContent=study?'영업 계속하기':!complete?'다시 도전':day<0?'특선 다시 하기':destination<0?'오늘의 특선':`${destination+1}일차 · ${shops[shopOf(destination)].name}`;
-  go.onclick=()=>study?explore():travel(destination);
+  go.textContent=study?'영업 계속하기':!complete?'다시 도전':day===rushDay?'다음 8명 받기':day<0?'특선 다시 하기':destination<0?'무한 영업 시작':`${destination+1}일차 · ${dayName(destination)}`;
+  go.onclick=()=>study?explore():day===rushDay&&!complete?start(deck,timed):travel(day>=0&&destination<0?rushDay:destination);
   report.showModal();recap.scrollTop=0;playMusic();
 }
 function pause(){
@@ -3219,9 +4129,12 @@ function mapPage(body){
     <p>한 판에 8명을 받으면 별 1개, 그중 6명 이상을 도움 없이 맞히면 2개. 시간 안에 8명 모두 한 번에 맞히면 3개예요.</p>`;
   body.querySelectorAll('.route button').forEach((b,i)=>b.onclick=()=>{mapRegion=i;page(0)});
   const grid=body.querySelector('.itinerary');
-  shops.slice(mapRegion*3,mapRegion*3+3).forEach((s,i)=>{
-    const col=document.createElement('div');col.className='harbor';col.innerHTML=`<strong>${s.name}</strong>`;
-    for(let d=start+i;d<start+span;d+=3){
+  const flying=mapRegion===airport;
+  const columns=flying?['아침 비행','노을 비행','야간 비행']:shops.slice(mapRegion*3,mapRegion*3+3).map(s=>s.name);
+  columns.forEach((name,i)=>{
+    const col=document.createElement('div');col.className='harbor';col.innerHTML=`<strong>${name}</strong>`;
+    for(let j=0;j<span/3;j++){
+      const d=start+(flying?i*4+j:j*3+i);
       const b=document.createElement('button'),n=profile.stars[d];
       b.className='day'+(d===day&&!study?' here':'');b.disabled=d>unlocked;
       const badge=b.disabled?'<svg viewBox="0 0 20 20" aria-label="잠김"><path d="M4 9h12v9H4zM6 9V6a4 4 0 0 1 8 0v3"/></svg>':n?rating(n):'시작';
@@ -3231,6 +4144,9 @@ function mapPage(body){
     grid.append(col);
   });
   $('#special').onclick=()=>travel(-1);
+  const access=document.createElement('button');
+  access.className='action gateAccess';access.textContent='공항 메뉴 · 손님 미션과 무한 영업';
+  access.onclick=()=>openGate();body.append(access);
 }
 function upgrades(body){
   body.innerHTML='<p>영업으로 번 게임 속 돈으로 장만하세요. 아홉 가게 모두에 적용돼요.</p>';
@@ -3257,6 +4173,12 @@ function notebook(body){
   const errors=missed(),known=catalog.filter(item=>profile.notes[item.code]===2);
   const list=errors.slice(0,names.length);
   body.innerHTML=`<div class="barline"><strong>혼자 맞힌 주문 ${known.length} / ${catalog.length}</strong><span class="stars">복습 ${errors.length}개</span></div>`;
+  const review=weakPhrases();
+  if(review.length){
+    const b=document.createElement('button');b.className='action gateAccess';
+    b.textContent=`손님 미션 · 표현 ${review.length}개 다시 조립하기`;
+    b.onclick=()=>openGate('retry');body.append(b);
+  }
   if(list.length){
     const b=document.createElement('button');b.className='action hot';
     b.textContent=`${list.length}개 복습하기 · 시간 제한 없음`;
@@ -3287,17 +4209,23 @@ function page(tab){
   body.insertAdjacentHTML('beforeend',`<div class="saved">${text}</div>`);
   atlas.scrollTop=0;
 }
-function openChart(tab,region=currentRegion()){
-  mapRegion=region;
+function holdShift(){
   if(state==='paid')advance();
   if(state==='play'){
-    if(!canPlay())return;
+    if(!canPlay())return false;
     freeze();state='chart';playMusic();
   }
+  return true;
+}
+function openChart(tab,region=deck[Math.min(pos,deck.length-1)].day>=flightStart?airport:currentRegion()){
+  if(!holdShift())return;
+  if(terminal.open)terminal.close();
+  mapRegion=region;
   page(tab);atlas.showModal();
 }
 function leaveChart(){
-  atlas.close();
+  if(terminal.open)terminal.close();
+  if(atlas.open)atlas.close();
   if(state==='chart'){
     state='play';resumeTime();playMusic();
   }
@@ -3307,7 +4235,9 @@ choiceButtons.forEach((button,j)=>button.onclick=()=>select(j));
 replyButtons.forEach((button,i)=>button.onclick=()=>reply(i));
 tabs.forEach((button,i)=>button.onclick=()=>page(i));
 $('#chartBtn').onclick=()=>openChart(0);
-$('#ferry').onclick=()=>shop>=DELI?openChart(3):openChart(0,currentRegion()+1);
+$('#ferry').onclick=()=>game.classList.contains('airfield')?openGate('mission'):shop>=DELI?openChart(3):openChart(0,currentRegion()+1);
+$('#hub').onclick=()=>openGate();
+terminal.oncancel=e=>{e.preventDefault();leaveChart()};
 $('#bookBtn').onclick=()=>openChart(2);
 $('#fromReport').onclick=()=>openChart(1);
 $('#back').onclick=leaveChart;
@@ -3327,6 +4257,14 @@ document.addEventListener('click',e=>{
 },true);
 document.addEventListener('keydown',e=>{
   if(e.altKey||e.ctrlKey||e.metaKey)return;
+  if(terminal.open){
+    if(!(e.target instanceof HTMLSelectElement)&&!e.repeat){
+      if(/^[1-6]$/.test(e.key))terminal.querySelectorAll('.wordBank button')[Number(e.key)-1]?.click();
+      if(e.key==='Backspace'){e.preventDefault();$('#takeBack')?.click()}
+      if(e.key==='Enter'&&$('#sendLine')&&!(e.target instanceof HTMLButtonElement)){e.preventDefault();$('#sendLine').click()}
+    }
+    return;
+  }
   if(atlas.open&&/^[12]$/.test(e.key)&&!(e.target instanceof HTMLSelectElement)){
     if(!e.repeat)atlas.querySelectorAll('.roleScene .reply')[Number(e.key)-1]?.click();
     return;
@@ -3375,10 +4313,191 @@ music.onclick=()=>{
   music.setAttribute('aria-label',music.title);
   playMusic();
 };
-const entry=['?beach','?night','?usa'].indexOf(location.search);
+function weakPhrases(){return missions.filter(m=>profile.phrases[m.id]===1)}
+function gateNumber(i){return 'ABC'[Math.floor(i/4)]+(i%4+1)}
+function openGate(view){
+  if(!holdShift())return;
+  if(atlas.open)atlas.close();
+  if(view==='mission')startTrip();
+  else if(view==='retry')startTrip(-1);
+  else departures();
+  terminal.showModal();terminal.scrollTop=0;
+}
+function terminalHead(label,home=false){
+  return `<div class="gateHead">
+    ${home?'<button class="goHome" aria-label="공항으로 돌아가기"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 5-7 7 7 7M8 12h13"/></svg></button>':'<canvas width="96" height="70" aria-hidden="true"></canvas>'}
+    <h2 id="gateTitle">${label}</h2>
+    <button class="gateClose" aria-label="영업으로 돌아가기">닫기<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button></div>`;
+}
+function bindHead(){
+  $('.gateClose').onclick=leaveChart;
+  if($('.goHome'))$('.goHome').onclick=departures;
+  else burger(painter($('.gateHead canvas')),48,53,[3,4,1],false);
+  terminal.scrollTop=0;
+}
+function departures(){
+  const d=airportDay(),visits=profile.stars.slice(flightStart).filter(Boolean).length,complete=visits===flightDays.length;
+  const badges=profile.stamps.filter(Boolean).length,redo=weakPhrases().length;
+  const returning=state==='chart'&&(started||study||pos>0);
+  const oldDay=Math.max(0,continueIn(profile.region,airport));
+  terminal.className='departures';
+  terminal.innerHTML=`${terminalHead('버거베이 <span>공항편</span>')}
+    <div class="panorama"><canvas id="skyline" width="448" height="112" aria-label="바다가 보이는 버거베이 공항"></canvas><canvas class="takeoff" width="96" height="36" aria-hidden="true"></canvas></div>
+    <div class="lobby">
+      ${returning?'<button class="keepShift">현재 영업 계속하기</button><p class="interrupt">다른 영업을 시작하면 지금 판의 매출은 저장되지 않아요.</p>':''}
+      <div class="pass">
+        <div class="stub"><span>${complete?'공항 완주':'공항 영업'}</span><b>${d+1}<small>일차</small></b></div>
+        <div class="boarding"><div class="flightMeta"><b>${themes[d]}</b><span>${visits} / ${flightDays.length}일</span></div>
+          <div class="mileMarks" aria-hidden="true">${flightDays.map((_,i)=>`<i class="${profile.stars[i+flightStart]?'visited':i===d-flightStart?'here':''}"></i>`).join('')}</div>
+          <p>주문이 바뀌면 만든 음식에서 바뀐 부분만 고쳐 주세요.</p></div>
+        <button class="action hot" id="depart" aria-label="공항 영업 ${d+1}일차 ${complete?'다시 하기':'시작'}" autofocus>${complete?'다시 하기':'영업 시작'}<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+      </div>
+      <div class="destinations">
+        <button id="beGuest"><canvas width="112" height="100" aria-hidden="true"></canvas><span><b>손님 미션</b><small>영어 문장 조립</small><em>도장 ${badges} / ${trips.length}${redo?` · 복습 ${redo}`:''}</em></span></button>
+        <button id="goRush"><canvas width="136" height="114" aria-hidden="true"></canvas><span><b>무한 영업</b><small>한 판에 새 조합 8개</small><em>${profile.round}판 완료 · 최고 $${profile.peak}</em></span></button>
+      </div>
+      <div class="gateLinks"><button id="toMap">섬 지도</button><button id="oldCounter">${oldDay?`${oldDay+1}일차 이어 하기`:'1일차부터'}</button><button id="oldRole">기존 손님 모드</button></div>
+      ${$('#saveAlert').hidden?'':'<p class="interrupt">이 창을 닫으면 기록이 남지 않을 수 있어요.</p>'}
+    </div>`;
+  bindHead();
+  runway($('#skyline'),flightLight());airliner($('#terminal .takeoff'));
+  guest(0,'happy',$('#beGuest canvas'));roadDish(painter($('#goRush canvas')),DELI,[1,3,4,5],1);
+  if(returning)$('.keepShift').onclick=leaveChart;
+  $('#depart').onclick=()=>travel(d);
+  $('#beGuest').onclick=()=>startTrip();
+  $('#goRush').onclick=()=>travel(rushDay);
+  $('#toMap').onclick=()=>openChart(0,airport);
+  $('#oldCounter').onclick=()=>travel(oldDay);
+  $('#oldRole').onclick=()=>openChart(3);
+}
+function startTrip(index=profile.stamps.indexOf(0)){
+  const review=index===-1&&weakPhrases().length>0;
+  if(!review&&index<0)index=0;
+  const queue=review?weakPhrases():itineraries[index];
+  let turn=0;
+  const results=[];
+  function tripBar(){
+    const retry=weakPhrases().length;
+    return `<div class="tripBar"><select aria-label="손님 미션 선택">
+      ${review?'<option value="-1" selected>틀린 표현 다시 조립하기</option>':''}
+      ${trips.map(([name],i)=>`<option value="${i}" ${i===index?'selected':''}>${gateNumber(i)} · ${name}${['',' · 완료',' · 금도장'][profile.stamps[i]]}</option>`).join('')}
+      </select>${retry&&!review?`<button id="redoWords">복습 ${retry}개</button>`:`<span>도장 ${profile.stamps.filter(Boolean).length}/${trips.length}</span>`}</div>`;
+  }
+  function screen(html){
+    terminal.className='passport';
+    terminal.innerHTML=terminalHead('손님 미션',true)+`<div class="tripBody">${tripBar()}${html}</div>`;
+    bindHead();
+    $('.tripBar select').onchange=e=>startTrip(Number(e.target.value));
+    if($('#redoWords'))$('#redoWords').onclick=()=>startTrip(-1);
+  }
+  function end(){
+    const clean=results.filter(Boolean).length;
+    const next=profile.stamps.findIndex((s,i)=>!s&&i!==index);
+    const replay=weakPhrases().length;
+    const mainText=review?'공항으로':next>=0?'다음 미션':replay?'틀린 표현 복습':'공항으로';
+    screen(`<div class="arrivalBoard">
+      <div class="stamp ${clean===queue.length?'goldSeal':''}">${review?'복습':gateNumber(index)}<small>${review?'완료':clean===queue.length?'금도장':'도장'}</small></div>
+      <div><h3>${review?'표현 복습 완료':clean===queue.length?'도움 없이 해냈어요!':'미션 완료!'}</h3>
+      <p>혼자 맞힌 대답 ${clean} / ${queue.length} · 남은 복습 ${replay}개</p></div></div>
+      ${review?'':`<div class="stampBook">${trips.map(([title],i)=>`<button aria-label="${gateNumber(i)} ${title} ${['미완료','완료','금도장'][profile.stamps[i]]}" class="seal${profile.stamps[i]}" data-hop="${i}">${gateNumber(i)}</button>`).join('')}</div>`}
+      <div class="endActions"><button class="action" id="tryTrip">${review&&!replay?'미션 선택':'다시 연습'}</button><button class="action hot" id="nextTrip">${mainText}</button></div>
+      <div class="saved">${$('#saveAlert').hidden?'이 브라우저에 저장했어요.':'여기서만 기록을 유지할 수 있어요.'}</div>
+      ${queue.map((m,i)=>`<div class="line"><span class="tag">${results[i]?'혼자 성공':'다시 볼 표현'}</span><em lang="en">${m.q}</em><p>${m.ko}</p><b lang="en">${m.parts.join(' ')}</b><div class="why">${m.tip}</div></div>`).join('')}`);
+    $('#tryTrip').onclick=()=>startTrip(review&&!replay?0:index);
+    $('#nextTrip').onclick=()=>review||next<0&&!replay?departures():startTrip(next);
+    terminal.querySelectorAll('[data-hop]').forEach(b=>b.onclick=()=>startTrip(Number(b.dataset.hop)));
+  }
+  function ask(){
+    const m=queue[turn];
+    const bank=shuffle([...m.parts,...m.foils],(m.id+1)*917+profile.stamps[m.trip]*37+(review?79:0));
+    let picked=[],helped=false,answered=false;
+    screen(`<div class="leg"><span>${review?m.title:`${gateNumber(m.trip)} · ${m.step+1}번째 대답`}</span><progress value="${turn}" max="${queue.length}"></progress><b>${turn+1} / ${queue.length}</b></div>
+      <div class="talkWindow"><canvas class="outside" width="448" height="112" aria-hidden="true"></canvas><canvas class="agent" width="112" height="100" aria-hidden="true"></canvas>
+        <div class="staffLine"><div><strong>직원</strong><button id="listenText" aria-expanded="false">뜻 보기</button></div><b lang="en">${m.q}</b><p hidden>${m.ko}</p></div>
+      </div>
+      <div class="taskCue"><span>내 차례</span>${m.goal}</div>
+      <div class="wordTray" role="group" aria-label="내 대답"></div>
+      <div class="wordBank" role="group" aria-label="고를 표현">${bank.map((text,i)=>`<button lang="en"><kbd aria-hidden="true">${i+1}</kbd>${text}</button>`).join('')}</div>
+      <div class="wordNote" role="status"></div>
+      <div class="phraseActions"><button class="action" id="takeBack">되돌리기</button><button class="action" id="firstWord">힌트</button><button class="action hot" id="sendLine">대답하기</button></div>`);
+    const tray=$('.wordTray'),note=$('.wordNote'),answer=$('#sendLine'),hint=$('#firstWord'),undo=$('#takeBack'),meaning=$('#listenText');
+    const keys=[...terminal.querySelectorAll('.wordBank button')];
+    const face=mood=>guest(m.trip%names.length,mood,$('.agent'));
+    runway($('.outside'),Math.floor(m.trip/4));face('idle');
+    function paintLine(){
+      tray.replaceChildren();
+      if(!picked.length)tray.textContent=`표현 ${m.parts.length}개를 순서대로 눌러 대답하세요.`;
+      for(const [i,slot] of picked.entries()){
+        const b=document.createElement('button');
+        b.lang='en';b.textContent=bank[slot];b.disabled=answered;
+        b.onclick=()=>{picked.splice(i,1);paintLine()};
+        tray.append(b);
+      }
+      keys.forEach((b,i)=>{b.disabled=answered||picked.includes(i)||picked.length===m.parts.length});
+      $('.wordBank').hidden=picked.length===m.parts.length;
+      undo.disabled=!picked.length||answered;
+      answer.disabled=picked.length!==m.parts.length;
+      hint.disabled=answered||picked.every((id,i)=>bank[id]===m.parts[i])&&picked.length===m.parts.length;
+    }
+    function assist(){
+      helped=true;
+      profile.phrases[m.id]=1;save();
+    }
+    function firstGap(){
+      return m.parts.findIndex((word,i)=>word!==bank[picked[i]]);
+    }
+    keys.forEach((b,i)=>b.onclick=()=>{picked.push(i);paintLine()});
+    undo.onclick=()=>{picked.pop();paintLine()};
+    hint.onclick=()=>{
+      const i=firstGap();
+      assist();picked=picked.slice(0,i);picked.push(bank.indexOf(m.parts[i]));
+      note.textContent=`${i+1}번째 표현을 넣었어요. ${m.tip}`;paintLine();
+    };
+    meaning.onclick=()=>{
+      const text=$('.staffLine p');
+      text.hidden=!text.hidden;
+      meaning.setAttribute('aria-expanded',String(!text.hidden));
+      meaning.textContent=text.hidden?'뜻 보기':'뜻 닫기';
+      if(!text.hidden&&!answered)assist();
+    };
+    answer.onclick=()=>{
+      if(answered){
+        if(++turn===queue.length)end();else ask();
+        return;
+      }
+      const at=firstGap();
+      if(at!==-1){
+        assist();face('sad');
+        const choice=bank[picked[at]];
+        note.className='wordNote tryAgain';
+        note.textContent=(m.foils.includes(choice)?`‘${choice}’는 이번 부탁과 달라요. `:`${at+1}번째부터 순서를 다시 맞춰 보세요. `)+m.tip;
+        picked=picked.slice(0,at);paintLine();return;
+      }
+      answered=true;results.push(!helped);face('happy');
+      profile.phrases[m.id]=helped?1:2;
+      const last=turn+1===queue.length;
+      if(last&&!review)profile.stamps[index]=Math.max(profile.stamps[index],results.every(Boolean)?2:1);
+      save();
+      paintLine();$('.leg progress').value=turn+1;
+      tray.classList.add('finishedLine');
+      note.className='wordNote gotIt';
+      note.textContent=(helped?'완성! 복습 목록에 남겼어요. ':'정확해요! ')+m.tip;
+      undo.hidden=hint.hidden=true;answer.textContent=last?'결과 보기':'다음 대화';
+      answer.focus({preventScroll:true});
+    };
+    paintLine();
+  }
+  ask();
+}
+
+const entry=['?beach','?night','?usa','?airport'].indexOf(location.search);
 if(entry>=0)profile.region=entry;
-explore();
+if(location.search==='?rush')travel(rushDay);
+else if(entry===airport)travel(airportDay());
+else explore();
 if(location.search==='?order')openChart(3);
+if(location.search==='?mission')openGate('mission');
+if(!location.search&&(!progress()||progress()===lessons.length||(!profile.stars[flightStart]&&day===flightStart)))openGate();
 </script>
 </body>
 </html>
