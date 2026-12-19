@@ -286,7 +286,7 @@ dialog>section{padding:16px 22px 22px}dialog h3{margin:8px 0}dialog p{font-size:
 .studyScores{align-items:center;gap:10px;color:var(--gray);font-size:15px;margin-bottom:13px}
 .studyScores b{color:var(--ink);font-size:17px}.studyScores .grow{background:var(--soft);height:7px;border-radius:8px;overflow:hidden}
 .studyScores i{display:block;background:var(--mint);height:100%}
-.chapters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:19px 15px}
+.chapters{display:grid;grid-template-columns:repeat(auto-fit,minmax(164px,1fr));gap:19px 15px}
 .chapter{display:block;text-align:left;min-width:0}
 .postcard,.routeArt{background:var(--place) center/cover;display:block;isolation:isolate;position:relative;overflow:hidden;border-radius:14px}
 .postcard{aspect-ratio:1.75;margin-bottom:7px;transition:transform .2s}
@@ -350,6 +350,68 @@ dialog>section{padding:16px 22px 22px}dialog h3{margin:8px 0}dialog p{font-size:
 @media(max-width:370px){.chapter b{font-size:15px}.chapter .nums{font-size:12px}.studyMode button span,.studyTools svg{display:none}.studyMode button{padding-inline:0;letter-spacing:-.04em;white-space:nowrap}.studyTools button{gap:4px;font-size:14px}.road .tools button{font-size:13px;padding-inline:5px}.road .head h3{font-size:16px}}
 @media(max-width:599px) and (max-height:625px){.routeArt{height:78px}.road .wordGoal small{display:none}}
 @media(min-width:600px) and (max-height:500px){.routeBody{flex-direction:row;align-items:flex-start}.routePrompt,.routeForm{flex:1}.routeArt{height:103px}.road{padding:9px max(14px,env(safe-area-inset-left));gap:8px}.routeForm,.routePrompt{gap:9px}.routeAnswers button{min-height:50px}}
+.arrival{display:grid;grid-template-columns:1fr 1.03fr;min-height:clamp(535px,76svh,650px)}
+.arrival .scene:before{background:var(--place) 78% center/cover}
+.arrival .scene:after{background:linear-gradient(90deg,#03193273,transparent 78%),linear-gradient(180deg,#061e40b5,transparent 25%,transparent 44%,#061e40ef)}
+.arrival .scene{gap:50px}.arrival .brand{letter-spacing:.08em}.arrival .brand svg{width:22px;height:22px}
+.arrival .tag{letter-spacing:.04em;font-size:15px}.arrival h1{font-size:clamp(34px,4vw,48px);letter-spacing:-.065em;line-height:1.16;margin:6px 0}
+.arrival .scene p{font-size:18px}.arrival .road{padding:30px 34px;gap:22px;min-width:0}
+.itinerary{display:flex;align-items:center;gap:12px;color:var(--blue);font-size:15px}
+.itinerary .track{gap:5px}.itinerary .track i{height:8px}.itinerary .track .now{background:var(--blue)}
+.arrival .cueLine{margin:auto 0 0}.arrival .cueLine h2{font-size:clamp(28px,3vw,36px);letter-spacing:-.045em}
+.speakerLine{font-size:15px;color:var(--blue);font-weight:700;margin-bottom:8px}
+.arrival .routeForm{flex:none;gap:13px;margin-bottom:auto}
+.arrival .routeForm h3{font-size:17px}.arrival .routeForm h3 small{display:inline;margin-left:8px}
+.arrival .tools button{font-size:14px}.arrival .note{padding:12px 15px}
+.arrival .routeAnswers button{min-height:58px}.arrival .routeAnswers button:not(:disabled) i{font-weight:700}
+.departure{font-size:15px;color:var(--gray);border-top:1px solid var(--line);padding-top:16px}
+.departure b{color:var(--ink);font-size:16px}.departure small{font-size:14px;margin-top:3px}
+.arrival .earned{color:var(--mint);font-size:18px}.arrival .earned small{font-size:15px;color:#225747}
+.arrival .launch{min-height:60px}.launch svg{width:24px;height:24px}
+.morning{padding-bottom:0}.morning .overlook{padding-bottom:26px}
+.morning .overlook h1{display:flex;align-items:center;gap:16px;margin:18px 0 8px}
+.morning .overlook h1 .round{color:var(--ink);background:#fff}
+.cityPlan{position:relative;isolation:isolate;background:#e4eee7;margin:0 calc(-1 * var(--pad));height:clamp(330px,43svh,420px);overflow:hidden}
+.cityPlan>svg{position:absolute;inset:0;width:100%;height:100%;z-index:-1;stroke:none}
+.destination{position:absolute;width:26%;min-height:96px;display:flex;align-items:center;background:#fff;text-align:left;padding:7px 14px 7px 7px;gap:12px;border-radius:16px;box-shadow:0 4px 15px #113a6330;border:1px solid #b4c9da}
+.destination:after{content:"";position:absolute;bottom:-17px;left:calc(50% - 9px);width:18px;height:18px;border-radius:100%;background:var(--blue);box-shadow:0 0 0 4px #fff,0 1px 6px 5px #10355236}
+.destination .postcard{width:37%;height:82px;aspect-ratio:auto;margin:0;border-radius:11px}
+.destination b{display:block;font-size:20px}.destination small{font-size:14px;margin-top:3px}
+.destination .grow{white-space:nowrap}.destination svg{color:var(--blue)}
+.place0{left:5%;bottom:63%}.place1{left:37%;bottom:22%}.place2{left:69%;bottom:54%}
+.mapFoot{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0}.mapFoot .pill{font-size:15px;min-height:44px}
+.mapFoot b{color:var(--mint);font-size:16px}
+@media(max-width:900px){
+ .arrival .road{padding:22px;gap:16px}.destination{width:30%;gap:8px;padding:6px}.destination b{font-size:18px}
+ .place0{left:3%}.place1{left:35%}.place2{left:67%}
+}
+@media(max-width:740px){
+ .arrival{display:flex;flex-direction:column;min-height:100svh}
+ .arrival .scene{min-height:clamp(175px,30svh,285px);padding:calc(16px + env(safe-area-inset-top)) 20px 18px;gap:24px}
+ .arrival .brand{font-size:13px}.arrival .tag,.arrival .scene p{font-size:15px}
+ .arrival h1{font-size:34px;margin:3px 0}.arrival .road{min-height:0;flex:1;gap:16px;padding:14px 20px calc(20px + env(safe-area-inset-bottom))}
+ .arrival .routeForm{gap:12px}.arrival .cueLine h2{font-size:29px}.arrival .cueLine p{font-size:15px}
+ .arrival .routeForm h3 small{font-size:14px;margin-left:6px}.speakerLine{margin-bottom:4px;font-size:14px}
+ .arrival .routeAnswers button{min-height:54px}.arrival .tools button{padding:5px 3px}
+ .arrival .departure{padding-top:12px}.arrival .departure b{font-size:15px}
+ .morning{display:flex;flex-direction:column;min-height:100svh}
+ .morning .overlook{padding-bottom:20px}.morning .overlook h1{margin:16px 0 5px;gap:10px}
+ .cityPlan{flex:auto;height:clamp(396px,59svh,520px)}.destination{width:min(72%,292px);min-height:86px;gap:12px;padding:6px 12px 6px 6px}
+ .destination .postcard{height:72px;width:34%}.place0{left:6%;bottom:73%}.place1{right:6%;left:auto;bottom:41%}.place2{left:8%;bottom:10%}
+ .mapFoot{padding:15px 0 calc(15px + env(safe-area-inset-bottom));flex-wrap:wrap}.mapFoot b,.mapFoot .pill{font-size:14px}
+}
+@media(max-width:740px) and (max-height:750px){
+ .arrival .scene{min-height:145px;gap:15px;padding:calc(10px + env(safe-area-inset-top)) 16px 12px}.arrival h1{font-size:28px}
+ .arrival .road{gap:10px;padding:10px 15px calc(14px + env(safe-area-inset-bottom))}.arrival .routeForm{gap:9px}
+ .arrival .routeAnswers button{min-height:48px}.arrival .cueLine h2{font-size:25px}
+ .arrival .tools button{font-size:13px}.arrival .routeForm h3 small{display:block;margin:2px 0 0}
+}
+@media(max-width:740px) and (max-height:660px){
+ .arrival:has(.tools) .scene{min-height:108px;gap:5px}.arrival:has(.tools) .scene .tag{display:none}
+ .arrival:has(.paid) .scene{min-height:0;padding:8px 15px}
+ .arrival:has(.paid) .scene .brand,.arrival:has(.paid) .scene p{display:none}
+ .arrival:has(.paid) .scene h1{font-size:23px;margin:0}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <body>
@@ -488,6 +550,7 @@ const topics=[
  ['마지막 주문','Closing time','넉넉히 주세요','Give me plenty. A combo is a burger, fries and a cola.']
 ];
 const paths={
+ plane:'M2 11 22 2l-7 20-4-8-9-3Zm9 3L22 2',
  home:'M3 10 12 3l9 7v11h-6v-7H9v7H3Z',next:'M5 12h14m-6-6 6 6-6 6',back:'M19 12H5m6 6-6-6 6-6',more:'m9 5 7 7-7 7',
  shop:'M3 4h18l2 7q-2 4-5 0-3 4-6 0-3 4-6 0-3 4-5 0ZM4 14v7h16v-7M9 21v-5h6v5M7 4l-1 7m6-7v7m5-7 1 7',
  book:'M5 3h15v18H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2ZM3 19q0-2 2-2h15M7 3v14m4-9h5',
@@ -519,7 +582,7 @@ const chapters=[['공항 도착','Airport'],['길과 교통','Getting around'],[
 const skills=[['뜻 찾기','Listen'],['대답 고르기','Reply'],['문장 만들기','Build']];
 const situations=JSON.parse($('#situations').textContent);
 const key='burgerbay.seoul.v1',valid=id=>Number.isInteger(id)&&id>=0&&id<144;
-let temporary=false,store={best:{},talk:{},review:[],chain:0,rounds:0,voice:true,fx:true,music:false,listen:false,slow:false,session:null,level:0,learned:skills.map(()=>[])};
+let temporary=false,store={best:{},talk:{},review:[],chain:0,rounds:0,voice:true,fx:true,music:false,listen:false,slow:false,session:null,level:1,learned:skills.map(()=>[])};
 try{
  const p=JSON.parse(localStorage.getItem(key));
  if(p){
@@ -941,24 +1004,72 @@ function report(){
  <div class="act">${round('home','home','홈 · Home')}${btn(cta,advance+ic('next'),'primary')}</div>
  ${btn(redo,fixed?'한 번 더 · Play again':'표현 수첩 · Notebook','pill wide','style="margin-top:14px"')}</section></div>`)
 }
-let trip=null;
+let trip=null,district;
 const chapterIds=d=>seq(d*10,10);
-const marks=()=>store.learned[store.level];
-const passed=id=>['fixed','clear'].includes(marks()[id]);
+const firstDay=[
+ {ko:'인천공항 도착',en:'Arriving at Incheon Airport',art:0,ids:[2,3,4],places:['입국 심사','짐 찾는 곳','분실 수하물 센터'],result:'검은 가방을 찾았어요!',after:'You got your suitcase back. Now you need mobile data.'},
+ {ko:'인터넷이 안 돼요',en:'Getting connected',art:0,ids:[6,5,11],places:['유심 판매점','환전소','교통카드 충전'],result:'서울에 갈 준비가 됐어요.',after:'Your phone works and your transit card is ready.'},
+ {ko:'서울로 가는 길',en:'On the way to Seoul',art:1,ids:[7,17,18],places:['공항철도 안내소','서울역 택시 승강장','숙소 앞'],result:'숙소 앞에 도착했어요.',after:'You made it to the hotel. Time to check in.'},
+ {ko:'숙소에 짐 맡기기',en:'Leaving your bags at the hotel',art:2,ids:[20,21,24],places:['호텔 프런트','예약 확인','짐 보관'],result:'가방을 맡겼어요.',after:'Your bag is safe at the front desk. Let’s find something to eat.'},
+ {ko:'한국에서의 첫 끼',en:'Your first meal in Korea',art:3,ids:[30,33,45],places:['식당 입구','메뉴 고르기','계산대'],result:'첫날을 무사히 보냈어요!',after:'You made it through day one. Tomorrow, you decide where to go.'}
+];
+const dayIds=firstDay.flatMap(part=>part.ids);
+const freeStops=chapters.map(([ko,en],art)=>({ko,en,art,ids:chapterIds(art).filter(id=>!dayIds.includes(id))}));
+const districts=[
+ {ko:'여행하기',en:'Travel',art:1,stops:freeStops.slice(0,5)},
+ {ko:'생활하기',en:'Daily life',art:5,stops:freeStops.slice(5,8)},
+ {ko:'일하기',en:'Work',art:9,stops:freeStops.slice(8)},
+ {ko:'첫날 다시 보기',en:'Day one',stops:firstDay}
+];
+const levelNow=()=>trip?.guided?1:store.level;
+const marks=()=>store.learned[levelNow()];
+const solved=mark=>mark==='fixed'||mark==='clear';
+const passed=id=>solved(marks()[id]);
+const earned=id=>store.learned.some(level=>solved(level[id]));
 const repeatIds=()=>situations.flatMap((_,id)=>['miss','fixed'].includes(marks()[id])?[id]:[]);
+function nextChapter(){return firstDay.findIndex(part=>!part.ids.every(earned))}
+function arrival(waiting){
+ pauseScene();g=null;
+ const stage=nextChapter();
+ if(stage<0){cityMap(!waiting);return}
+ const part=firstDay[stage];
+ trip={guided:true,waiting,stage,part,ids:part.ids.filter(id=>!earned(id)),pos:0,points:0};
+ beginStop()
+}
+function cityMap(welcome=false){
+ pauseScene();g=null;trip=null;view='atlas';
+ const question=firstDay[2].ids[0],line=situations[question];
+ mount(`<div class="atlas morning">
+ <div class="overlook"><div class="between"><span class="brand">한국살이 100 · DAY 2</span>${btn('shops',ic('shop')+'단골 골목 · Shops','pill')}</div>
+ <h1>${line.ko}${round('word:q'+question,'sound','다시 듣기 · Replay')}</h1><p lang="en">${line.en} Choose your own route.</p></div>
+ <div class="cityPlan" role="group" aria-label="자유 여행 지도 · Choose a destination">
+ <svg viewBox="0 0 900 360" preserveAspectRatio="none" aria-hidden="true">
+  <defs><pattern id="blocks" width="100" height="82" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+   <path fill="#f4f6f4" d="M3 3h60v46H3zM69 3h28v46H69zM3 55h94v24H3z"/><path fill="#dae9dd" d="M69 55h28v24H69z"/>
+  </pattern></defs>
+  <path fill="url(#blocks)" d="M0 0h900v360H0z"/>
+  <path stroke="#c6e3f6" stroke-width="52" d="M-20 205C160 145 225 275 396 199S662 197 736 228 870 268 930 224"/>
+  <path stroke="#fff" stroke-width="9" d="M-10 75 280 362M-15 330 420 40 780 0M261-15 465 390M575-15 500 240 930 350M563 383 892-24M907 62 610 96 390 72 40 360"/>
+  <path stroke="#90b8ce" stroke-width="3" stroke-dasharray="7 6" d="M-10 125H248L400 280H670L950 80M-10 300H160L394 64H641L934 320"/>
+ </svg>
+ ${districts.slice(0,3).map(({ko,en,art,stops},i)=>btn('zone:'+i,`<span class="postcard city${art}"></span><span class="grow">${label(ko,en+' · '+sum(stops.map(s=>s.ids.length)))}</span>${ic('more')}`,'destination place'+i)).join('')}</div>
+ <div class="mapFoot"><b>${ic('check')} ${situations.filter((_,id)=>earned(id)).length} / ${situations.length} 장면</b>
+ ${btn('zone:3',ic('undo')+'첫날 다시 보기 · Day 1','pill')}</div></div>`);
+ if(welcome&&store.voice)talk('q'+question)
+}
 function atlas(){
  pauseScene();g=null;trip=null;view='atlas';
  const completed=situations.filter((_,id)=>passed(id)).length,r=repeatIds().length;
  mount(`<div class="atlas">
- <div class="overlook"><div class="between"><span class="brand">FLY KOREAN</span>${btn('shops',ic('shop')+'단골 골목 · Shops','pill')}</div>
- <h1>한국살이 <em>100</em></h1><p lang="en">Korean for travel, daily life and work</p></div>
+ <div class="overlook"><div class="between">${btn('map',ic('back')+'지도 · Map','pill')}<span class="brand">FLY KOREAN</span></div>
+ <h1>${district.ko}</h1><p lang="en">${district.en}</p></div>
  <div class="studyBar"><div class="studyMode" role="group" aria-label="난이도 · Level">${skills.map(([ko,en],i)=>btn('level:'+i,`<span>${i+1} </span>${ko}<small>${en}</small>`,'',pressed(store.level===i))).join('')}</div>
  <div class="studyTools">${btn('echo:0',ic('sound')+'말하기 30 · Speak','center')}${btn('redo',ic('undo')+`복습 · Review ${r}`,`center ${r?'missed':''}`,off(!r))}</div></div>
  <div class="studyScores"><b>${completed===situations.length?'완주 · Complete':'챕터 선택 · Pick a chapter'}</b><span class="grow"><i style="width:${100*completed/situations.length}%"></i></span><strong class="nums">${completed} / ${situations.length}</strong></div>
- <div class="chapters">${chapters.map(([ko,en],d)=>{
-  const score=chapterIds(d).filter(passed).length;
-  return btn('chapter:'+d,`<span class="postcard city${d}"><i>${String(d+1).padStart(2,'0')}</i>${score===10?`<i class="sealed">${ic('check')}</i>`:''}</span>
-  <span class="between"><b>${ko}</b><span class="nums ${score?'started':''}">${score}/10</span></span><small lang="en">${en}</small>`,'chapter')
+ <div class="chapters">${district.stops.map(({ko,en,art,ids},d)=>{
+  const score=ids.filter(passed).length;
+  return btn('chapter:'+d,`<span class="postcard city${art}"><i>${String(d+1).padStart(2,'0')}</i>${score===ids.length?`<i class="sealed">${ic('check')}</i>`:''}</span>
+  <span class="between"><b>${ko}</b><span class="nums ${score?'started':''}">${score}/${ids.length}</span></span><small lang="en">${en}</small>`,'chapter')
  }).join('')}</div>
  <p class="atlasHint" lang="en">Each level saves its own progress on this device. Missed lines go to Review.</p></div>`)
 }
@@ -975,37 +1086,55 @@ function echoes(d){
  ${btn('close','닫고 돌아가기 · Back','secondary wide')}`,'echo')
 }
 function takeTrip(d,review=false){
- const ids=review?repeatIds().slice(0,10):chapterIds(d);
+ const part=district.stops[d],ids=review?repeatIds().slice(0,10):part.ids;
  const left=ids.filter(id=>!passed(id));
- trip={review,ids:!review&&left.length?left:ids,pos:0,points:0};
+ trip={review,part,index:d,ids:!review&&left.length?left:ids,pos:0,points:0};
  beginStop()
 }
 function beginStop(){
  view='street';
  const id=trip.ids[trip.pos],c=situations[id],d=Math.floor(id/10);
  let bank;
- if(store.level===0){
+ if(levelNow()===0){
   const alternatives=mix(chapterIds(d).filter(i=>i!==id)).slice(0,2);
   bank=[c.en,...alternatives.map(i=>situations[i].en)]
- }else if(store.level===1)bank=[c.chunks.join(' '),...c.other];
+ }else if(levelNow()===1)bank=[c.chunks.join(' '),...c.other];
  else bank=[...c.chunks,c.spare];
- Object.assign(trip,{id,c,d,paid:false,bank:mix(bank),pick:[],wrong:[],miss:false,unavailable:false});
+ Object.assign(trip,{id,c,d,paid:false,bank:mix(bank),pick:[],wrong:[],miss:!!trip.guided&&marks()[id]==='miss',unavailable:false});
  paintTrip();window.scrollTo(0,0);
- if(store.voice)talk('q'+id)
+ if(store.voice&&!trip.waiting)talk('q'+id)
+}
+function paintArrival(content,tools,hidden){
+ const {part,stage,id,c,waiting,paid,miss}=trip;
+ const step=part.ids.indexOf(id),last=paid&&trip.pos+1===trip.ids.length;
+ const place=part.places[step],en=id===2?'Passport control':c.scene.split(' · ')[0];
+ const returning=store.session||store.rounds||done('best')||done('talk')||store.review.length;
+ const intro=`<div class="departure"><b>5장을 마치면 갈 곳을 직접 골라요.</b><small lang="en">Finish five short chapters to unlock the map.</small></div>
+ ${btn('startLine',ic(store.voice?'sound':'next')+'대화 시작 <small>Start</small>','primary launch')}
+ ${returning?btn('shops',ic('shop')+'단골 골목 · Shops','pill','style="align-self:center"'):''}`;
+ mount(`<div class="arrival city${part.art}">
+ <section class="scene"><div class="brand">${ic('plane')} FLY KOREAN <span>·</span> 한국살이 100</div>
+ <div><div class="tag">한국에서의 첫날 · Day 1</div><h1>${part.ko}</h1><p lang="en">${part.en}</p></div></section>
+ <div class="road"><header class="itinerary"><b>${stage+1}장 / ${firstDay.length}</b>
+ <div class="track" aria-hidden="true">${firstDay.map((_,i)=>`<i class="${i<stage||i===stage&&last?'won':i===stage?'now':''}"></i>`).join('')}</div>${soundButton()}</header>
+ <div class="cueLine" aria-live="polite"><div class="between speakerLine"><span>${place} · ${en}</span><span class="nums">${step+1} / ${part.ids.length}</span></div>
+ ${hidden?waveform():`<h2>${c.ko}</h2>`}${paid||miss?`<p lang="en">${c.en}</p>`:''}</div>
+ ${waiting?'':tools}<section class="routeForm">${waiting?intro:content}</section></div></div>`)
 }
 function paintTrip(){
- const {c,bank,id,d,paid,miss,wrong,ids,pos}=trip,level=store.level;
- const hidden=store.listen&&store.voice&&!trip.unavailable&&!paid;
+ const {c,bank,id,d,paid,miss,wrong,ids,pos,part,guided}=trip,level=levelNow();
+ const hidden=store.listen&&store.voice&&!trip.unavailable&&!paid&&!trip.waiting;
  const context=level===0&&!paid?c.scene.split(' · ')[0]:c.scene;
- const name=chapters[d],progress=trip.review?ids:chapterIds(d);
  let content;
  if(paid){
   const next=pos+1<ids.length;
+  const finish=guided&&!next,upcoming=finish?nextChapter():-1;
+  const action=finish?(upcoming<0?'다음 날 아침 · Day 2':`${upcoming+1}장 · ${firstDay[upcoming].ko}`):next?'다음 · Next':'결과 보기 · Results';
   content=`<div class="feedback good" role="status">${ic('check')}${miss?'다시 풀었어요 · Saved for review':'정답이에요 · Correct!'}</div>
    <div class="note"><strong>${c.chunks.join(' ')}</strong><p lang="en">${c.goal}</p>
    ${c.sample?btn('word:y'+id,ic('sound')+'대답 듣기 · Hear reply','pill'):''}</div>
-   <p lang="en">${c.tip}</p>
-   ${btn('onward',`${next?'다음 · Next':'결과 보기 · Results'}${ic('next')}`,'primary paid')}`
+   ${finish?`<div class="earned"><b>${trip.stage+1}장 완료 · ${part.result}</b><small lang="en">${part.after}</small></div>`:`<p lang="en">${c.tip}</p>`}
+   ${btn('onward',action+ic('next'),'primary paid')}`
  }else if(level===2){
   content=wordPanel(c,trip)+`<div role="status" class="feedback ${miss?'bad':''}">${miss?`Start with “${c.chunks[0]}”`:'Tap a blue word to put it back.'}</div>
    ${btn('checkLine','대답하기 · Check '+ic('check'),'primary',off(trip.pick.length!==c.chunks.length))}`
@@ -1014,18 +1143,21 @@ function paintTrip(){
    <div class="routeAnswers">${bank.map((v,i)=>btn('answer:'+i,`<i>${wrong.includes(i)?ic('cancel'):i+1}</i>${v}`,'',off(wrong.includes(i))+` lang="${level?'ko':'en'}"`)).join('')}</div>
    <div role="status" class="feedback bad">${miss?'다시 골라 보세요 · Try again.':''}</div>`
  }
- mount(`<div class="road city${d}">
-  <header class="head">${round('atlas','back','챕터 목록 · Chapters')}<div class="grow"><h3>${trip.review?'복습 · Review':name[0]}</h3><small>${name[1]}</small></div>${soundButton()}</header>
+ const tools=`<div class="tools">
+  ${btn('hear',ic('sound')+'다시','pill','aria-label="다시 듣기 · Replay"')}
+  ${btn('slow','0.8×','pill','aria-label="천천히 듣기 · Slow"')}
+  ${btn('captions',paid?'정답 · Answer':`자막 ${hidden?'OFF':'ON'}`,'pill',pressed(!hidden)+` ${off(paid||!store.voice||trip.unavailable)}`)}</div>
+  ${trip.unavailable?'<small>Audio unavailable. Tap Replay to try again.</small>':''}`;
+ if(guided){paintArrival(content,tools,hidden);return}
+ const progress=trip.review?ids:part.ids;
+ mount(`<div class="road city${part?.art??d}">
+  <header class="head">${round('atlas','back','챕터 목록 · Chapters')}<div class="grow"><h3>${trip.review?'복습 · Review':part.ko}</h3><small>${trip.review?chapters[d][1]:part.en}</small></div>${soundButton()}</header>
   <div class="progress"><b>${skills[level][1]}</b><div class="track">${progress.map(v=>`<i class="${ids.indexOf(v)<pos||v===id&&paid?'won':v===id?'now':''}"></i>`).join('')}</div>
   <span>${progress.indexOf(id)+1} / ${progress.length}</span></div>
   <div class="routeBody"><section class="routePrompt">
   <div class="routeArt"><strong lang="en">${context}</strong></div>
   <div class="cueLine" aria-live="polite">${hidden?waveform():`<h2>${c.ko}</h2>`}${paid?`<p lang="en">${c.en}</p>`:''}</div>
-  <div class="tools">
-  ${btn('hear',ic('sound')+'다시','pill','aria-label="다시 듣기 · Replay"')}
-  ${btn('slow','0.8×','pill','aria-label="천천히 듣기 · Slow"')}
-  ${btn('captions',paid?'정답 · Answer':`자막 ${hidden?'OFF':'ON'}`,'pill',pressed(!hidden)+` ${off(paid||!store.voice||trip.unavailable)}`)}</div>
-  ${trip.unavailable?'<small>Audio unavailable. Tap Replay to try again.</small>':''}</section>
+  ${tools}</section>
   <section class="routeForm">${content}</section></div></div>`)
 }
 function scoreLine(correct){
@@ -1042,20 +1174,23 @@ function scoreLine(correct){
  paintTrip()
 }
 function endTrip(){
- const {points,ids,review,d}=trip;
+ const {points,ids,review,index,part}=trip;
  const left=repeatIds().length;
  view='recap';pauseScene();effect('paid');
- const more=review?left>0:d+1<chapters.length;
+ const upcoming=district.stops[index+1],more=review?left>0:!!upcoming;
  mount(`<div class="result"><div class="slip recap">
- <div class="between"><div><small>${skills[store.level].join(' · ')}</small><h2>${review?'복습 완료':chapters[d][0]+' 완료'}</h2></div>
+ <div class="between"><div><small>${skills[store.level].join(' · ')}</small><h2>${review?'복습 완료':part.ko+' 완료'}</h2></div>
  <div class="stamp"><b>${points}/${ids.length}</b><i>FIRST TRY</i></div></div>
  <p lang="en">${points===ids.length?'Every answer right on the first try!':`You got ${points} of ${ids.length} right the first time. Try the others again in Review.`}</p>
  <div class="summary"><div>이 단계 · Level progress <b>${situations.filter((_,i)=>passed(i)).length} / ${situations.length}</b></div></div>
- ${more?btn(review?'redo':'chapter:'+(d+1),(review?'이어서 복습 · Review more':chapters[d+1].join(' · '))+ic('next'),'primary'):''}
+ ${more?btn(review?'redo':'chapter:'+(index+1),(review?'이어서 복습 · Review more':upcoming.ko+' · '+upcoming.en)+ic('next'),'primary'):''}
  ${btn('atlas','챕터 목록 · Chapters',more?'secondary wide':'primary')}
  ${!review&&left?btn('redo',`복습 · Review ${left}`,'pill'):''}</div></div>`)
 }
 function routeAction(op,n){
+ if(op==='startLine'){trip.waiting=false;paintTrip();if(store.voice)talk('q'+trip.id);return}
+ if(op==='map'){cityMap();return}
+ if(op==='zone'){district=districts[n];atlas();return}
  if(op==='atlas'){atlas();return}
  if(op==='level'){store.level=n;atlas();return}
  if(op==='chapter'||op==='redo'){takeTrip(n,op==='redo');return}
@@ -1069,13 +1204,18 @@ function routeAction(op,n){
  if(op==='captions'){
   store.listen=!store.listen;paintTrip();if(store.listen)talk('q'+id);return
  }
- if(op==='onward'){if(++trip.pos===trip.ids.length)endTrip();else beginStop();return}
+ if(op==='onward'&&trip.paid){
+  if(++trip.pos<trip.ids.length)beginStop();
+  else if(trip.guided)arrival(false);
+  else endTrip();
+  return
+ }
  if(op==='pick'||op==='discard'){
   if(op==='pick')pick.push(n);else pick.splice(n,1);
   effect('tap');paintTrip();return
  }
  if(op==='answer'){
-  const ok=bank[n]===(store.level?c.chunks.join(' '):c.en);
+  const ok=bank[n]===(levelNow()?c.chunks.join(' '):c.en);
   if(!ok)trip.wrong.push(n);
   scoreLine(ok)
  }
@@ -1097,7 +1237,7 @@ function act(command){
    Object.assign(store,store.lastSound||{voice:true,fx:true,music:false});
    if(g){g.translated=false;ambience();if(!g.paid)autoSpeak()}
   }
-  if(view==='street'){paintTrip();if(store.voice&&!trip.paid)talk('q'+trip.id)}
+  if(view==='street'){paintTrip();if(store.voice&&!trip.paid&&!trip.waiting)talk('q'+trip.id)}
   else if(g)paint();else home();
   return
  }
@@ -1152,7 +1292,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)pauseScene(
 window.addEventListener('pagehide',pauseScene);
 function entry(){
  if(sheet.open)closeSheet();
- if(location.hash==='#100')atlas();else home()
+ if(location.hash==='#shops')home();else arrival(true)
 }
 document.addEventListener('DOMContentLoaded',()=>{
  window.addEventListener('hashchange',entry);
